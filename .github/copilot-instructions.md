@@ -1,0 +1,1 @@
+Start with [AGENTS.md](../AGENTS.md) and the [engineering standards and local checks](../README.md#engineering-standards). Record what was verified in the PR; fixture output is not a production deployment.
