@@ -1,6 +1,10 @@
 # erp4us website
 
-The organization website is an Astro static build. Use the Node version in `.nvmrc`, npm and Python 3. Run `npm ci` then `npm run dev`. Before submitting run `npm run format && npm run lint && npm test && npm run check && GITHUB_SNAPSHOT=tests/fixtures/github.json npm run build && npm run links`. To format changes use `npx prettier --write .`. No server, API key, external fonts or translation service is needed at runtime. See the [community launch and maintenance guide](docs/community-launch.md) for live data, editorial approvals and optional browser checks.
+The organization website is an Astro static build. Use the Node version in `.nvmrc`, npm and Python 3. Run `npm ci` then `npm run dev`. Before submitting run `npm audit --audit-level=high`, `npm run verify` and `GITHUB_SNAPSHOT=tests/fixtures/github.json npm run build && npm run links`. To format changes use `npx prettier --write <files>`. No server, API key, external fonts or translation service is needed at runtime. See the [community launch and maintenance guide](docs/community-launch.md) for live data, editorial approvals and optional browser checks.
+
+## Engineering standards
+
+Use the [canonical engineering standards at the reviewed application revision](https://github.com/erp4us-org/erp4us/blob/ffe1fd2d1e48d82ab5b68810d0127dd2dbdd76fd/docs/engineering/README.md). Apply the common principles, TypeScript and Astro guidance, dependency/security policy and review workflow. Angular and Rust tooling do not apply to this repository. This site retains its Astro strict configuration, existing Prettier plugin, catalog and fixture checks; no policy is fetched or executed by the build. Review the upstream diff, pin the accepted application commit, and validate local checks when updating the link.
 
 ## Content and translations
 
