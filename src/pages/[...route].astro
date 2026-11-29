@@ -14,6 +14,7 @@ import {
   path,
   policies,
   repo,
+  sponsors,
   translate,
   type Locale,
   type Page,
@@ -339,6 +340,12 @@ const entries = page === "devlog" ? await posts(locale) : [];
           </p>
         </section>
         <ProjectData {locale} section="opportunities" />
+        <section class="panel" aria-labelledby="sponsor-title">
+          <h2 id="sponsor-title">{t("sponsor.title")}</h2>
+          <div class="buttons">
+            <a href={sponsors}>{t("sponsor.action")}</a>
+          </div>
+        </section>
       </>
     )}
     {page === "community" && (
