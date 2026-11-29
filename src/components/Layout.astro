@@ -4,6 +4,7 @@ import {
   organization,
   path,
   repo,
+  sponsors,
   translate,
   type Locale,
   type Page,
@@ -220,6 +221,7 @@ const schema = article
         <a href={path(locale, "community")}>{t("nav.community")}</a>
         <a href={`${repo}/tree/main/docs`}>{t("docs")}</a>
         <a href={organization}>{t("github")} ↗</a>
+        <a href={sponsors}>{t("sponsor.footer")}</a>
       </nav>
     </footer>
     <script>

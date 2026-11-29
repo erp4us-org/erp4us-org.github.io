@@ -19,6 +19,7 @@ export const path = (l: Locale, p: Page) =>
   `/${l === "en" ? "" : l + "/"}${p === "home" ? "" : p + "/"}`;
 export const repo = "https://github.com/erp4us-org/erp4us";
 export const organization = "https://github.com/erp4us-org";
+export const sponsors = "https://github.com/sponsors/erp4us-org";
 const forum = repo + "/discussions";
 const guide = repo + "/blob/main/CONTRIBUTING.md";
 export const actions = {
