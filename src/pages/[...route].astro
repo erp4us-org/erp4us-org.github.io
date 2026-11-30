@@ -237,6 +237,22 @@ const entries = page === "devlog" ? await posts(locale) : [];
           </ul>
           <h3>{t("active")}</h3>
           <p>{t("stack.activeNote")}</p>
+          <h4 id="deployment-lifecycle">{t("stack.deployment.heading")}</h4>
+          <p>{t("stack.deployment.detail")}</p>
+          <ul>
+            <li>
+              <a
+                href={`${repo}/blob/b6686ac74b10d73960ec116d31cf647be7d53eea/docs/development/erpctl.md`}
+              >
+                {t("stack.deployment.guide")}
+              </a>
+            </li>
+            <li>
+              <a href={`${repo}/issues/140`}>
+                {t("stack.deployment.progress")}
+              </a>
+            </li>
+          </ul>
           <h3>{t("stack.planned")}</h3>
           <ul class="cards">
             {["identity", "storage", "kubernetes", "mcp"].map((key) => (
