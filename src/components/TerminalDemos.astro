@@ -49,12 +49,11 @@ const guide = `${repo}/blob/9a8be4802dca29f9f779fedaca3da92a9071f028/docs/develo
 
 <section
   class="panel terminal-demos"
-  id="deployment-lifecycle"
-  aria-labelledby="terminal-demos-title"
+  id="proof-of-concept"
+  aria-labelledby="proof-of-concept-title"
 >
-  <p class="eyebrow">{t("erpctl.eyebrow")}</p>
-  <h2 id="terminal-demos-title">{t("stack.deployment.heading")}</h2>
-  <p class="lead">{t("erpctl.subtitle")}</p>
+  <h2 id="proof-of-concept-title">{t("nav.proofOfConcept")}</h2>
+  <h3>{t("stack.deployment.heading")}</h3>
   <p class="section-note">{t("stack.deployment.detail")}</p>
   <p class="demo-links">
     <a href={guide}>
@@ -71,10 +70,11 @@ const guide = `${repo}/blob/9a8be4802dca29f9f779fedaca3da92a9071f028/docs/develo
       const alternative = t(`erpctl.${id}.alt`);
       return (
         <li class="demo">
-          <h3>{title}</h3>
+          <h4>{title}</h4>
           <p>{t(`erpctl.${id}.description`)}</p>
           <video
             controls
+            loop
             playsinline
             preload="none"
             width="1200"
@@ -132,7 +132,7 @@ const guide = `${repo}/blob/9a8be4802dca29f9f779fedaca3da92a9071f028/docs/develo
     border-radius: var(--radius-lg);
     background: var(--bg);
   }
-  .demo h3 {
+  .demo h4 {
     margin: 0 0 0.25rem;
   }
   .demo video {

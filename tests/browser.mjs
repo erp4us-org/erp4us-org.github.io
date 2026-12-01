@@ -144,8 +144,9 @@ try {
         assert.match(text, /12 (missing|fehlen)/);
         assert.match(text, /120 (of|von) 160/);
       }
-      if (route === "/architecture/") {
-        const demos = page.locator("#deployment-lifecycle");
+      const demos = page.locator("#proof-of-concept");
+      assert.equal(await demos.count(), route === "/development/" ? 1 : 0);
+      if (route === "/development/") {
         const players = demos.locator("video");
         assert.equal(await players.count(), 5);
         assert.ok(
@@ -155,6 +156,7 @@ try {
                 player.paused &&
                 !player.autoplay &&
                 player.controls &&
+                player.loop &&
                 player.preload === "none" &&
                 player.hasAttribute("aria-label"),
             ),
