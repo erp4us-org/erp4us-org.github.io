@@ -80,7 +80,8 @@ and operation times will vary.
 
 1. Watch each staged GIF and inspect its `.txt` capture for expected output,
    clipped text and sensitive data. The GIFs are standalone downloads; the
-   website shows still frames until a visitor chooses to play the video.
+   Development → Proof of Concept section starts with still frames. Once
+   started, the videos loop until the visitor pauses them.
 2. Copy the reviewed `.gif`, `.webm`, and `.webp` files from `STAGING` to
    `public/demos/erpctl/`. Keep the `.txt` captures, test keys and fixture
    data out of Git.

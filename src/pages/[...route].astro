@@ -130,11 +130,6 @@ const entries = page === "devlog" ? await posts(locale) : [];
           <p>
             <a href={path(locale, "roadmap")}>{t("nav.roadmap")} →</a>
           </p>
-          <p>
-            <a href={`${path(locale, "architecture")}#deployment-lifecycle`}>
-              {t("erpctl.watch")} <span aria-hidden="true">→</span>
-            </a>
-          </p>
         </aside>
       )}
     </section>
@@ -227,7 +222,6 @@ const entries = page === "devlog" ? await posts(locale) : [];
             ))}
           </ol>
         </figure>
-        <TerminalDemos {locale} />
         <section class="panel" aria-labelledby="technology-stack">
           <h2 id="technology-stack">{t("stack.heading")}</h2>
           <h3>{t("stack.local")}</h3>
@@ -407,6 +401,7 @@ const entries = page === "devlog" ? await posts(locale) : [];
             <a href={path(locale, "devlog")}>{t("nav.devlog")} →</a>
           </p>
         </section>
+        <TerminalDemos {locale} />
       </>
     )}
     {page === "devlog" && (
