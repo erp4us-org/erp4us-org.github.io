@@ -300,11 +300,25 @@ const entries = page === "devlog" ? await posts(locale) : [];
       <>
         <section class="panel">
           <h2>{t("road.phases")}</h2>
-          <ol class="steps">
-            {group("phase").map((key) => (
-              <li>{t(key)}</li>
+          <ul class="entry-list">
+            {[
+              ["foundation", 2],
+              ["business", 4],
+              ["order", 3],
+              ["manufacturing", 5],
+              ["workspace", 6],
+              ["engineering", 7],
+              ["preview", 1],
+              ["deployment", 8],
+            ].map(([key, milestone]) => (
+              <li>
+                <a href={`${repo}/milestone/${milestone}`}>
+                  {t(`phase.${key}.title`)} ↗
+                </a>
+                <p>{t(`phase.${key}`)}</p>
+              </li>
             ))}
-          </ol>
+          </ul>
           <p>
             <a href={`${repo}/issues/16`}>{t("road.workflow")} ↗</a> ·{" "}
             <a href={`${path(locale, "community")}#questions`}>
