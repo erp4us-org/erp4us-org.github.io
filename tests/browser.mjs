@@ -21,6 +21,7 @@ try {
     const context = await browser.newContext({
       viewport: { width, height },
       colorScheme,
+      reducedMotion: width <= 390 ? "reduce" : "no-preference",
     });
     const page = await context.newPage();
     const errors = [];
@@ -142,6 +143,51 @@ try {
         assert.match(text, /8 (reserved|reserviert)/);
         assert.match(text, /12 (missing|fehlen)/);
         assert.match(text, /120 (of|von) 160/);
+      }
+      if (route === "/architecture/") {
+        const demos = page.locator("#deployment-lifecycle");
+        const players = demos.locator("video");
+        assert.equal(await players.count(), 5);
+        assert.ok(
+          await players.evaluateAll((elements) =>
+            elements.every(
+              (player) =>
+                player.paused &&
+                !player.autoplay &&
+                player.controls &&
+                player.preload === "none" &&
+                player.hasAttribute("aria-label"),
+            ),
+          ),
+        );
+        assert.ok(
+          await page.evaluate(
+            () =>
+              !performance
+                .getEntriesByType("resource")
+                .some((entry) => /\.(webm|gif)$/.test(entry.name)),
+          ),
+          "Animated media fetched before playback",
+        );
+        const transcript = demos.locator("summary").first();
+        await transcript.focus();
+        await page.keyboard.press("Enter");
+        assert.ok(
+          await transcript.locator("..").evaluate((detail) => detail.open),
+        );
+        assert.match(
+          await transcript.locator("..").locator("code").innerText(),
+          /erpctl --root \.\/config doctor/,
+        );
+        await page.keyboard.press("Enter");
+        if (width === 1440 || width === 390) {
+          await players.first().evaluate(async (player) => {
+            await player.play();
+            if (player.videoWidth !== 1200 || player.videoHeight !== 650)
+              throw Error("Unexpected terminal recording dimensions");
+            player.pause();
+          });
+        }
       }
       if (
         route === "/contribute/" &&

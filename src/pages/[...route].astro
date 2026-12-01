@@ -4,6 +4,7 @@ import ProjectData from "../components/ProjectData.astro";
 import ContributorWall from "../components/ContributorWall.astro";
 import Article from "../components/Article.astro";
 import AnswerFirst from "../components/AnswerFirst.astro";
+import TerminalDemos from "../components/TerminalDemos.astro";
 import type { CollectionEntry } from "astro:content";
 import { posts, articlePath } from "../devlog";
 import {
@@ -129,6 +130,11 @@ const entries = page === "devlog" ? await posts(locale) : [];
           <p>
             <a href={path(locale, "roadmap")}>{t("nav.roadmap")} →</a>
           </p>
+          <p>
+            <a href={`${path(locale, "architecture")}#deployment-lifecycle`}>
+              {t("erpctl.watch")} <span aria-hidden="true">→</span>
+            </a>
+          </p>
         </aside>
       )}
     </section>
@@ -221,6 +227,7 @@ const entries = page === "devlog" ? await posts(locale) : [];
             ))}
           </ol>
         </figure>
+        <TerminalDemos {locale} />
         <section class="panel" aria-labelledby="technology-stack">
           <h2 id="technology-stack">{t("stack.heading")}</h2>
           <h3>{t("stack.local")}</h3>
@@ -237,22 +244,6 @@ const entries = page === "devlog" ? await posts(locale) : [];
           </ul>
           <h3>{t("active")}</h3>
           <p>{t("stack.activeNote")}</p>
-          <h4 id="deployment-lifecycle">{t("stack.deployment.heading")}</h4>
-          <p>{t("stack.deployment.detail")}</p>
-          <ul>
-            <li>
-              <a
-                href={`${repo}/blob/b6686ac74b10d73960ec116d31cf647be7d53eea/docs/development/erpctl.md`}
-              >
-                {t("stack.deployment.guide")}
-              </a>
-            </li>
-            <li>
-              <a href={`${repo}/issues/140`}>
-                {t("stack.deployment.progress")}
-              </a>
-            </li>
-          </ul>
           <h3>{t("stack.planned")}</h3>
           <ul class="cards">
             {["identity", "storage", "kubernetes", "mcp"].map((key) => (

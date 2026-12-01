@@ -16,6 +16,8 @@ The [application roadmap](https://github.com/erp4us-org/erp4us/blob/main/ROADMAP
 
 Pull requests validate offline with fixtures; only a validated main build with a successful public GitHub refresh uploads and deploys to GitHub Pages. Preview: https://erp4us-org.github.io/. [Custom domain runbook](docs/domain.md). [Brand assets](public/brand/README.md).
 
+The [erpctl recording guide](demos/erpctl/README.md) explains how to regenerate and review the terminal demos with VHS.
+
 ## Dependencies
 
 Follow the [monthly review and critical-fix process](https://github.com/erp4us-org/.github/blob/main/docs/dependency-maintenance.md). Group Astro, checker and compatible TypeScript versions in a reviewed maintenance PR; keep `package-lock.json` and `.nvmrc`. Run `npm ci`, `npm audit --audit-level=high` (including build dependencies), and the full validation sequence above. Review new packages, licenses, Node engine and deployment compatibility before a manual merge.
