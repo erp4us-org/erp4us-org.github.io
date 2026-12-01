@@ -16,7 +16,7 @@ class Links(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.ids.add(attrs.get('id'))
-        self.refs.extend(attrs[k] for k in ('src', 'href') if attrs.get(k))
+        self.refs.extend(attrs[k] for k in ('src', 'href', 'poster') if attrs.get(k))
         if tag == 'html':
             self.lang = attrs.get('lang')
         if tag == 'meta':

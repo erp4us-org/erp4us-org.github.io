@@ -1,0 +1,165 @@
+---
+import { repo, translate, type Locale } from "../site";
+
+const { locale } = Astro.props as { locale: Locale };
+const t = (key: string) => translate(locale, key);
+const demos = [
+  {
+    id: "configure",
+    commands: [
+      "erpctl --root ./config init --profile development",
+      "erpctl --root ./config config validate",
+      "erpctl --root ./config doctor",
+    ],
+  },
+  {
+    id: "install",
+    commands: [
+      'erpctl release validate release.json --signature release.sig --public-key "$RELEASE_KEY" --sha256 "$RELEASE_SHA"',
+      'erpctl --root ./dev install --manifest release.json --signature release.sig --public-key "$RELEASE_KEY" --port "$DEMO_PORT"',
+    ],
+  },
+  {
+    id: "readiness",
+    commands: [
+      "erpctl --root ./dev stop",
+      "erpctl --root ./dev status",
+      "erpctl --root ./dev start",
+      "erpctl --root ./dev status --require-ready",
+    ],
+  },
+  {
+    id: "backup",
+    commands: [
+      "erpctl --root ./dev backup create",
+      "erpctl backup verify ./dev/backups/*",
+    ],
+  },
+  {
+    id: "update",
+    commands: [
+      'erpctl --root ./dev update plan --from "$INSTALLED_VERSION" --manifest candidate.json --signature candidate.sig --public-key "$RELEASE_KEY"',
+      'erpctl --root ./dev update download --manifest candidate.json --signature candidate.sig --public-key "$RELEASE_KEY"',
+      "erpctl --root ./dev update status",
+    ],
+  },
+];
+const guide = `${repo}/blob/9a8be4802dca29f9f779fedaca3da92a9071f028/docs/development/erpctl.md`;
+---
+
+<section
+  class="panel terminal-demos"
+  id="deployment-lifecycle"
+  aria-labelledby="terminal-demos-title"
+>
+  <p class="eyebrow">{t("erpctl.eyebrow")}</p>
+  <h2 id="terminal-demos-title">{t("stack.deployment.heading")}</h2>
+  <p class="lead">{t("erpctl.subtitle")}</p>
+  <p class="section-note">{t("stack.deployment.detail")}</p>
+  <p class="demo-links">
+    <a href={guide}>
+      {t("stack.deployment.guide")} <span aria-hidden="true">↗</span>
+    </a>
+    <a href={`${repo}/issues/140`}>
+      {t("stack.deployment.progress")} <span aria-hidden="true">↗</span>
+    </a>
+  </p>
+  <ul class="demo-grid">
+    {demos.map(({ id, commands }) => {
+      const title = t(`erpctl.${id}.title`);
+      const asset = `/demos/erpctl/${id}`;
+      const alternative = t(`erpctl.${id}.alt`);
+      return (
+        <li class="demo">
+          <h3>{title}</h3>
+          <p>{t(`erpctl.${id}.description`)}</p>
+          <video
+            controls
+            playsinline
+            preload="none"
+            width="1200"
+            height="650"
+            poster={`${asset}.webp`}
+            aria-label={alternative}
+          >
+            <source src={`${asset}.webm`} type="video/webm" />
+            <img
+              src={`${asset}.webp`}
+              alt={alternative}
+              width="1200"
+              height="650"
+              loading="lazy"
+              decoding="async"
+            />
+          </video>
+          <details>
+            <summary>{t("erpctl.transcript")}</summary>
+            <pre><code>{commands.join("\n")}</code></pre>
+            <p>{alternative}</p>
+          </details>
+          <a
+            href={`${asset}.gif`}
+            download
+            aria-label={`${t("erpctl.gif")}: ${title}`}
+          >
+            {t("erpctl.gif")}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<style>
+  .demo-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin-block: 0.8rem 1.4rem;
+  }
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .demo {
+    min-width: 0;
+    padding: clamp(0.7rem, 2vw, 1rem);
+    border: 1px solid var(--edge);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+  }
+  .demo h3 {
+    margin: 0 0 0.25rem;
+  }
+  .demo video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 650;
+    margin-block: 0.75rem;
+    border-radius: var(--radius);
+    background: #11151b;
+  }
+  .demo img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  .demo summary {
+    cursor: pointer;
+  }
+  .demo pre {
+    font: 0.87rem/1.5 var(--font-mono);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .demo > a {
+    display: inline-block;
+    margin-block-start: 0.3rem;
+    font-size: 0.9rem;
+  }
+</style>
