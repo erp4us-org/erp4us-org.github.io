@@ -25,6 +25,12 @@ jobs:
       - run: npm ci
       - run: npm audit --audit-level=high
       - run: npm run verify
+      - name: Show exact formatter diff on validation failure
+        if: failure() && github.event_name == 'pull_request'
+        run: |
+          route='src/pages/[...route].astro'
+          ./node_modules/.bin/prettier --stdin-filepath "$route" < "$route" > "$RUNNER_TEMP/route.formatted.astro"
+          diff -u "$route" "$RUNNER_TEMP/route.formatted.astro" || test "$?" -eq 1
       - if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
         run: GITHUB_SNAPSHOT=tests/fixtures/github.json npm run build && npm run links
       - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
