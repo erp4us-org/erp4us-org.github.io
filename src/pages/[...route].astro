@@ -222,6 +222,32 @@ const entries = page === "devlog" ? await posts(locale) : [];
             ))}
           </ol>
         </figure>
+        <section
+          class="panel"
+          id="repositories"
+          aria-labelledby="repositories-title"
+        >
+          <h2 id="repositories-title">{t("repositories.title")}</h2>
+          <p>{t("repositories.intro")}</p>
+          <ul class="cards">
+            {[
+              ["erp4us", "core"],
+              ["erp4us-ui", "ui"],
+              ["erp4us-sdk", "sdk"],
+              ["erp4us-platform", "platform"],
+            ].map(([name, key]) => (
+              <li>
+                <a href={`${organization}/${name}`}>
+                  <strong>{name}</strong>
+                </a>
+                <p>{t(`repositories.${key}`)}</p>
+              </li>
+            ))}
+          </ul>
+          <p>
+            <a href={`${repo}/issues/190`}>{t("repositories.progress")} ↗</a>
+          </p>
+        </section>
         <section class="panel" aria-labelledby="technology-stack">
           <h2 id="technology-stack">{t("stack.heading")}</h2>
           <h3>{t("stack.local")}</h3>
@@ -339,6 +365,12 @@ const entries = page === "devlog" ? await posts(locale) : [];
         <section class="panel" aria-labelledby="find-role">
           <h2 id="find-role">{t("founding.areas")}</h2>
           <p>{t("founding.note")}</p>
+          <p>{t("repositories.contribute")}</p>
+          <p>
+            <a href={`${path(locale, "architecture")}#repositories`}>
+              {t("repositories.map")} →
+            </a>
+          </p>
           <ul class="entry-list area-list">
             {Object.entries(areaLinks).map(([key, href]) => (
               <li>
@@ -392,6 +424,16 @@ const entries = page === "devlog" ? await posts(locale) : [];
     {page === "development" && (
       <>
         <ProjectData {locale} section="activity" />
+        <section class="panel">
+          <h2>{t("repositories.map")}</h2>
+          <p>{t("repositories.dev")}</p>
+          <p>
+            <a href={`${repo}#run-the-first-slice`}>{t("stack.quickstart")}</a> ·{" "}
+            <a href={`${path(locale, "architecture")}#repositories`}>
+              {t("repositories.map")} →
+            </a>
+          </p>
+        </section>
         <section class="panel">
           <h2>{t("human.title")}</h2>
           <p>{t("human.intro")}</p>
