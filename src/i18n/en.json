@@ -333,5 +333,15 @@
   "domain.trace": "Recipes, material transformations, batches, serial numbers and traceability",
   "domain.records": "Digital product records, projects and quality management",
   "domain.finance": "Finance, localization and translation",
-  "domain.ai": "AI and agent integration through authorized operations"
+  "domain.ai": "AI and agent integration through authorized operations",
+  "repositories.title": "One ERP, independently developed repositories",
+  "repositories.intro": "The repository split is being prepared under the public migration plan. These are intended responsibilities, not a released distribution. The existing application quickstart remains the supported development entry point during the transition.",
+  "repositories.core": "Business services, product requirements, architecture and roadmap.",
+  "repositories.ui": "Angular workspace, design system and browser tests.",
+  "repositories.sdk": "Shared technical libraries, language-neutral protocol contracts and compatibility fixtures.",
+  "repositories.platform": "Public installation, erpctl lifecycle tooling, integration tests and versioned distribution manifests.",
+  "repositories.progress": "Follow the repository migration",
+  "repositories.contribute": "For cross-repository changes, start with a linked issue in the owning repository and coordinate requirements and contract changes through the central project. Until cutover, follow the current contribution instructions.",
+  "repositories.dev": "The candidate repositories are not a production release. Continue using the current source quickstart; artifact-only installation, upgrade and recovery instructions will be updated after integration validation.",
+  "repositories.map": "Repository responsibilities and migration status"
 }
