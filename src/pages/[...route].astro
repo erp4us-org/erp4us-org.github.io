@@ -439,9 +439,8 @@ const entries = page === "devlog" ? await posts(locale) : [];
           <h2>{t("repositories.map")}</h2>
           <p>{t("repositories.dev")}</p>
           <p>
-            <a href={`${repo}#run-the-first-slice`}>
-              {t("stack.quickstart")}
-            </a> ·{" "}
+            <a href={`${repo}#run-the-first-slice`}>{t("stack.quickstart")}</a>{" "}
+            ·{" "}
             <a href={`${path(locale, "architecture")}#repositories`}>
               {t("repositories.map")} →
             </a>
