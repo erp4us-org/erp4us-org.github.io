@@ -6,6 +6,10 @@ The organization website is an Astro static build. Use the Node version in `.nvm
 
 Use the [canonical engineering standards at the reviewed application revision](https://github.com/erp4us-org/erp4us/blob/ffe1fd2d1e48d82ab5b68810d0127dd2dbdd76fd/docs/engineering/README.md). Apply the common principles, TypeScript and Astro guidance, dependency/security policy and review workflow. Angular and Rust tooling do not apply to this repository. This site retains its Astro strict configuration, existing Prettier plugin, catalog and fixture checks; no policy is fetched or executed by the build. Review the upstream diff, pin the accepted application commit, and validate local checks when updating the link.
 
+## Repository migration
+
+The public repository split is tracked in [erp4us#190](https://github.com/erp4us-org/erp4us/issues/190). The architecture page describes intended ownership and links to the public repositories. Keep the existing source quickstart and terminal demonstrations until the replacement public distribution is verified. Do not describe candidate branches as released software. Update both locale catalogs, installation links and examples after the coordinated cutover; keep strategic requirements in the central application repository.
+
 ## Content and translations
 
 English at `/` is the source catalog. Locale pages such as `/de/architecture/` are rendered at build time; links preserve the current page. Add a matching `src/i18n/<locale>.json`, then register the catalog and language name in `src/site.ts`. Keep keys stable. The renderer falls back to English and the catalog lint flags omissions before publishing. For assisted translation, pass only public source strings and keys to an optional external API or offline assistant, review terminology and meaning with a speaker, then submit the resulting JSON in a normal PR. No provider code or credentials belong in the build.
