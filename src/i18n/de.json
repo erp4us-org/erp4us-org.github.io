@@ -333,5 +333,15 @@
   "domain.trace": "Rezepturen, Materialumwandlungen, Chargen, Seriennummern und Rückverfolgbarkeit",
   "domain.records": "Digitale Produktakten, Projekte und Qualitätsmanagement",
   "domain.finance": "Finanzen, Lokalisierung und Übersetzung",
-  "domain.ai": "KI- und Agentenanbindung über autorisierte Vorgänge"
+  "domain.ai": "KI- und Agentenanbindung über autorisierte Vorgänge",
+  "repositories.title": "Ein ERP, unabhängig entwickelte Repositories",
+  "repositories.intro": "Die Repository-Aufteilung wird gemäß dem öffentlichen Migrationsplan vorbereitet. Hier stehen die vorgesehenen Zuständigkeiten, nicht eine veröffentlichte Distribution. Der bisherige Schnellstart der Anwendung bleibt während der Umstellung der Einstieg in die Entwicklung.",
+  "repositories.core": "Fachdienste, Produktanforderungen, Architektur und Roadmap.",
+  "repositories.ui": "Angular-Arbeitsoberfläche, Designsystem und Browsertests.",
+  "repositories.sdk": "Gemeinsame technische Bibliotheken, sprachneutrale Protokollverträge und Kompatibilitätstests.",
+  "repositories.platform": "Öffentliche Installation, Lebenszykluswerkzeuge mit erpctl, Integrationstests und versionierte Distributionsmanifeste.",
+  "repositories.progress": "Repository-Migration verfolgen",
+  "repositories.contribute": "Beginne repositoryübergreifende Änderungen mit einem verknüpften Issue im zuständigen Repository und stimme Anforderungen und Vertragsänderungen über das zentrale Projekt ab. Bis zur Umstellung gelten die bisherigen Beitragsanleitungen.",
+  "repositories.dev": "Die neuen Repositories sind noch keine Produktionsdistribution. Nutze weiterhin den bisherigen Schnellstart aus dem Quellcode. Anleitungen zur reinen Artefaktinstallation, Aktualisierung und Wiederherstellung folgen nach erfolgreicher Integrationsprüfung.",
+  "repositories.map": "Repository-Zuständigkeiten und Migrationsstand"
 }
