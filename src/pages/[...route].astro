@@ -230,19 +230,30 @@ const entries = page === "devlog" ? await posts(locale) : [];
           <h2 id="repositories-title">{t("repositories.title")}</h2>
           <p>{t("repositories.intro")}</p>
           <ul class="cards">
-            {[
-              ["erp4us", "core"],
-              ["erp4us-ui", "ui"],
-              ["erp4us-sdk", "sdk"],
-              ["erp4us-platform", "platform"],
-            ].map(([name, key]) => (
-              <li>
-                <a href={`${organization}/${name}`}>
-                  <strong>{name}</strong>
-                </a>
-                <p>{t(`repositories.${key}`)}</p>
-              </li>
-            ))}
+            <li>
+              <a href={`${organization}/erp4us`}>
+                <strong>erp4us</strong>
+              </a>
+              <p>{t("repositories.core")}</p>
+            </li>
+            <li>
+              <a href={`${organization}/erp4us-ui`}>
+                <strong>erp4us-ui</strong>
+              </a>
+              <p>{t("repositories.ui")}</p>
+            </li>
+            <li>
+              <a href={`${organization}/erp4us-sdk`}>
+                <strong>erp4us-sdk</strong>
+              </a>
+              <p>{t("repositories.sdk")}</p>
+            </li>
+            <li>
+              <a href={`${organization}/erp4us-platform`}>
+                <strong>erp4us-platform</strong>
+              </a>
+              <p>{t("repositories.platform")}</p>
+            </li>
           </ul>
           <p>
             <a href={`${repo}/issues/190`}>{t("repositories.progress")} ↗</a>
