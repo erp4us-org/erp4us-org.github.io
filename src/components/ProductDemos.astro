@@ -11,40 +11,36 @@ const scenarios = [
 ---
 
 <p class="section-note">{t("instructions")}</p>
-{
-  scenarios.map(({ key, issue }) => (
-    <section
-      class="panel walkthrough"
-      id={key}
-      aria-labelledby={`${key}-title`}
-    >
-      <p class="eyebrow">{t("concept")}</p>
-      <h2 id={`${key}-title`}>{t(`${key}.title`)}</h2>
-      <div class="prompt">{t(`${key}.prompt`)}</div>
-      <ol class="walkthrough-steps">
-        {[1, 2, 3].map((step) => (
-          <li>
-            <details>
-              <summary>{t(`${key}.step${step}`)}</summary>
-              <div class="step-answer">
-                <p>{t(`${key}.answer${step}`)}</p>
-              </div>
-            </details>
-          </li>
-        ))}
-      </ol>
-      <div class="walkthrough-actions">
-        <button type="button" class="reset" hidden>{t("reset")}</button>
-        <a href={`${repo}/issues/${issue}`}>{t("source")} ↗</a>
-        {key === "compliance" && (
-          <a href="https://eur-lex.europa.eu/eli/reg/2023/1230/en">
-            {t("compliance.law")} ↗
-          </a>
-        )}
-      </div>
-    </section>
-  ))
-}
+{scenarios.map(({ key, issue }) => (
+  <section class="panel walkthrough" id={key} aria-labelledby={`${key}-title`}>
+    <p class="eyebrow">{t("concept")}</p>
+    <h2 id={`${key}-title`}>{t(`${key}.title`)}</h2>
+    <div class="prompt">{t(`${key}.prompt`)}</div>
+    <ol class="walkthrough-steps">
+      {[1, 2, 3].map((step) => (
+        <li>
+          <details>
+            <summary>{t(`${key}.step${step}`)}</summary>
+            <div class="step-answer">
+              <p>{t(`${key}.answer${step}`)}</p>
+            </div>
+          </details>
+        </li>
+      ))}
+    </ol>
+    <div class="walkthrough-actions">
+      <button type="button" class="reset" hidden>
+        {t("reset")}
+      </button>
+      <a href={`${repo}/issues/${issue}`}>{t("source")} ↗</a>
+      {key === "compliance" && (
+        <a href="https://eur-lex.europa.eu/eli/reg/2023/1230/en">
+          {t("compliance.law")} ↗
+        </a>
+      )}
+    </div>
+  </section>
+))}
 <section class="panel" id="recordings" aria-labelledby="recordings-title">
   <h2 id="recordings-title">{t("recordings.title")}</h2>
   <p>{t("recordings.intro")}</p>

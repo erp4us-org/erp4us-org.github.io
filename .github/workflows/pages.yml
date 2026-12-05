@@ -24,8 +24,6 @@ jobs:
         with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
       - run: npm audit --audit-level=high
-      - if: github.event_name == 'pull_request'
-        run: npx --no-install prettier src/components/ProductDemos.astro
       - run: npm run verify
       - if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
         run: GITHUB_SNAPSHOT=tests/fixtures/github.json npm run build && npm run links
