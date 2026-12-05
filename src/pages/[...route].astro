@@ -83,6 +83,64 @@ const intro = t(
   home ? "subtitle" : page === "roadmap" ? "roadintro" : `${page}.intro`,
 );
 const entries = page === "devlog" ? await posts(locale) : [];
+const knowledge =
+  locale === "de"
+    ? {
+        title: "Architektur und Wissensanbindung",
+        intro:
+          "Zielbild: Die Geschäftsfunktionen bleiben auch ohne KI nutzbar. Die Wissensanbindung ist ein Vorschlag, keine bereits verfügbare Funktion.",
+        flow: "Logischer Datenfluss (Zielbild)",
+        layers: [
+          "Angular · REST · MCP · E-Mail und Dokumente",
+          "API / Agent Gateway · OIDC · Mandant und Berechtigungen",
+          "Intent / Solution Routing: autorisierte Funktionen und optionaler Wissenszugang",
+        ],
+        branches: [
+          {
+            title: "ERP-Daten und Funktionen",
+            state: "Entwicklungsbaselines vorhanden",
+            detail: "Rust · MongoDB · NATS / JetStream",
+            note: "S3-kompatible Dokumentablage: ausgewählte Technologie. Geschäftsdaten bleiben im zuständigen Service.",
+          },
+          {
+            title: "Optionale KI und Wissensquellen",
+            state: "Vorgeschlagene Erweiterung",
+            detail:
+              "Unabhängige Modellprofile (lokal, extern, OpenAI-kompatibel oder LiteLLM) und mehrere RAG-Profile (REST / MCP).",
+            note: "DMS, Wiki, Altdaten und Dokumente → Connectoren → abgeleitete Such-/Vektorindizes. Quellen und Zugriffsrechte bleiben nachvollziehbar.",
+          },
+        ],
+        authority:
+          "Aktuelle Bestände und Preise kommen weiterhin aus autorisierten ERP-Funktionen; ein RAG-Index ersetzt keine führende Datenquelle.",
+      }
+    : {
+        title: "Architecture and knowledge connectivity",
+        intro:
+          "Target architecture: business functions work without AI. Knowledge connectivity is proposed, not currently available.",
+        flow: "Logical data flow (target)",
+        layers: [
+          "Angular · REST · MCP · email and documents",
+          "API / Agent Gateway · OIDC · tenant and authorization",
+          "Intent / solution routing: authorized functions and optional knowledge retrieval",
+        ],
+        branches: [
+          {
+            title: "ERP data and functions",
+            state: "Development baselines exist",
+            detail: "Rust · MongoDB · NATS / JetStream",
+            note: "S3-compatible document storage: selected technology. Business records remain with their owning service.",
+          },
+          {
+            title: "Optional AI and knowledge sources",
+            state: "Proposed extension",
+            detail:
+              "Independent model profiles (local, external, OpenAI-compatible or LiteLLM) and multiple RAG profiles (REST / MCP).",
+            note: "DMS, wiki, legacy data and documents → connectors → derived search/vector indexes. Sources and access rights remain traceable.",
+          },
+        ],
+        authority:
+          "Current stock and prices still come from authorized ERP functions; a RAG index never replaces a system of record.",
+      };
 ---
 
 {entry ? (
@@ -238,44 +296,50 @@ const entries = page === "devlog" ? await posts(locale) : [];
     {page === "demos" && <ProductDemos {locale} />}
     {page === "architecture" && (
       <>
-        <section class="panel" id="knowledge-architecture" aria-labelledby="knowledge-title">
-          <h2 id="knowledge-title">
-            {locale === "de" ? "Architektur und Wissensanbindung" : "Architecture and knowledge connectivity"}
-          </h2>
-          <p>
-            {locale === "de"
-              ? "Zielbild: Die Geschäftsfunktionen bleiben auch ohne KI nutzbar. Die Wissensanbindung ist ein Vorschlag, keine bereits verfügbare Funktion."
-              : "Target architecture: business functions work without AI. Knowledge connectivity is proposed, not currently available."}
-          </p>
+        <section
+          class="panel"
+          id="knowledge-architecture"
+          aria-labelledby="knowledge-title"
+        >
+          <h2 id="knowledge-title">{knowledge.title}</h2>
+          <p>{knowledge.intro}</p>
           <figure class="architecture">
-            <figcaption>{locale === "de" ? "Logischer Datenfluss (Zielbild)" : "Logical data flow (target)"}</figcaption>
+            <figcaption>{knowledge.flow}</figcaption>
             <ol class="diagram">
-              <li>Angular · REST · MCP · {locale === "de" ? "E-Mail und Dokumente" : "email and documents"}</li>
-              <li>API / Agent Gateway · OIDC · {locale === "de" ? "Mandant und Berechtigungen" : "tenant and authorization"}</li>
-              <li>{locale === "de" ? "Intent / Solution Routing: autorisierte Funktionen und optionaler Wissenszugang" : "Intent / solution routing: authorized functions and optional knowledge retrieval"}</li>
+              {knowledge.layers.map((layer) => (
+                <li>{layer}</li>
+              ))}
             </ol>
-            <div class="cards">
-              <div>
-                <h3>{locale === "de" ? "ERP-Daten und Funktionen" : "ERP data and functions"}</h3>
-                <p>{locale === "de" ? "Entwicklungsbaselines vorhanden" : "Development baselines exist"}</p>
-                <p>Rust · MongoDB · NATS / JetStream</p>
-                <p>{locale === "de" ? "S3-kompatible Dokumentablage: ausgewählte Technologie. Geschäftsdaten bleiben im zuständigen Service." : "S3-compatible document storage: selected technology. Business records remain with their owning service."}</p>
-              </div>
-              <div>
-                <h3>{locale === "de" ? "Optionale KI und Wissensquellen" : "Optional AI and knowledge sources"}</h3>
-                <p>{locale === "de" ? "Vorgeschlagene Erweiterung" : "Proposed extension"}</p>
-                <p>{locale === "de" ? "Unabhängige Modellprofile (lokal, extern, OpenAI-kompatibel oder LiteLLM) und mehrere RAG-Profile (REST / MCP)." : "Independent model profiles (local, external, OpenAI-compatible or LiteLLM) and multiple RAG profiles (REST / MCP)."}</p>
-                <p>{locale === "de" ? "DMS, Wiki, Altdaten und Dokumente → Connectoren → abgeleitete Such-/Vektorindizes. Quellen und Zugriffsrechte bleiben nachvollziehbar." : "DMS, wiki, legacy data and documents → connectors → derived search/vector indexes. Sources and access rights remain traceable."}</p>
-              </div>
-            </div>
+            <ul class="cards">
+              {knowledge.branches.map(({ title, state, detail, note }) => (
+                <li>
+                  <h3>{title}</h3>
+                  <p>{state}</p>
+                  <p>{detail}</p>
+                  <p>{note}</p>
+                </li>
+              ))}
+            </ul>
           </figure>
-          <p>{locale === "de" ? "Aktuelle Bestände und Preise kommen weiterhin aus autorisierten ERP-Funktionen; ein RAG-Index ersetzt keine führende Datenquelle." : "Current stock and prices still come from authorized ERP functions; a RAG index never replaces a system of record."}</p>
-          <p>
-            <a href={`${repo}/blob/main/docs/architecture/baseline.md`}>Architecture baseline ↗</a>{" "}·{" "}
-            <a href={`${repo}/blob/main/docs/architecture/technology.md`}>Technology stack ↗</a>{" "}·{" "}
-            <a href={`${repo}/issues/235`}>Model RFC #235 ↗</a>{" "}·{" "}
-            <a href={`${repo}/issues/248`}>RAG RFC #248 ↗</a>
-          </p>
+          <p>{knowledge.authority}</p>
+          <ul>
+            <li>
+              <a href={`${repo}/blob/main/docs/architecture/baseline.md`}>
+                Architecture baseline ↗
+              </a>
+            </li>
+            <li>
+              <a href={`${repo}/blob/main/docs/architecture/technology.md`}>
+                Technology stack ↗
+              </a>
+            </li>
+            <li>
+              <a href={`${repo}/issues/235`}>Model RFC #235 ↗</a>
+            </li>
+            <li>
+              <a href={`${repo}/issues/248`}>RAG RFC #248 ↗</a>
+            </li>
+          </ul>
         </section>
         <figure class="architecture">
           <figcaption>{t("path")}</figcaption>
@@ -499,8 +563,12 @@ const entries = page === "devlog" ? await posts(locale) : [];
       <>
         <ProjectData {locale} section="activity" />
         <section class="panel">
-          <h2>{locale === "de" ? "Technische Architektur" : "Technical architecture"}</h2>
-          <p><a href={`${path(locale, "architecture")}#knowledge-architecture`}>{locale === "de" ? "Architektur, Technologie-Stack und Wissensanbindung" : "Architecture, technology stack and knowledge connectivity"} →</a></p>
+          <h2>{knowledge.title}</h2>
+          <p>
+            <a href={`${path(locale, "architecture")}#knowledge-architecture`}>
+              {knowledge.title} →
+            </a>
+          </p>
         </section>
         <section class="panel">
           <h2>{t("repositories.map")}</h2>
