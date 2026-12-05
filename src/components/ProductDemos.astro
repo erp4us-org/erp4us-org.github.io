@@ -23,10 +23,9 @@ const de = locale === "de";
 const businessScenarios = [
   {
     title: de ? "Lagerbestand und Reichweite" : "Inventory and coverage",
-    prompt:
-      de
-        ? "Reichen unsere Motoren für die nächsten Aufträge?"
-        : "Do we have enough motors for upcoming orders?",
+    prompt: de
+      ? "Reichen unsere Motoren für die nächsten Aufträge?"
+      : "Do we have enough motors for upcoming orders?",
     issue: 126,
     rows: [
       {
@@ -39,10 +38,9 @@ const businessScenarios = [
         label: de ? "Zugeordnet" : "Allocated",
         value: 64,
         display: "64",
-        note:
-          de
-            ? "Stück verfügbar für diese Aufträge"
-            : "units allocated to these orders",
+        note: de
+          ? "Stück verfügbar für diese Aufträge"
+          : "units allocated to these orders",
       },
       {
         label: de ? "Fehlmenge" : "Shortage",
@@ -51,17 +49,15 @@ const businessScenarios = [
         note: de ? "Stück fehlen" : "units short",
       },
     ],
-    outcome:
-      de
-        ? "20 weitere Stück sind bestellt, aber noch nicht eingegangen. Nach Eingang und Zuteilung verbleiben 16 Stück Fehlmenge. Prüfe Liefertermine und bereite einen Einkaufsentwurf vor."
-        : "20 more units are ordered but not received. After receipt and allocation, 16 units remain short. Review delivery dates and prepare a purchase draft.",
+    outcome: de
+      ? "20 weitere Stück sind bestellt, aber noch nicht eingegangen. Nach Eingang und Zuteilung verbleiben 16 Stück Fehlmenge. Prüfe Liefertermine und bereite einen Einkaufsentwurf vor."
+      : "20 more units are ordered but not received. After receipt and allocation, 16 units remain short. Review delivery dates and prepare a purchase draft.",
   },
   {
     title: de ? "Kalkulation und Kostenprognose" : "Cost estimate and forecast",
-    prompt:
-      de
-        ? "Was kostet uns der Auftrag am Ende?"
-        : "What will this job cost at completion?",
+    prompt: de
+      ? "Was kostet uns der Auftrag am Ende?"
+      : "What will this job cost at completion?",
     issue: 129,
     rows: [
       {
@@ -80,10 +76,9 @@ const businessScenarios = [
         label: de ? "Restprognose" : "Remaining forecast",
         value: 42.5,
         display: "4,800 EUR",
-        note:
-          de
-            ? "Inklusive 2.000 EUR gebundener Kosten"
-            : "includes EUR 2,000 committed cost",
+        note: de
+          ? "Inklusive 2.000 EUR gebundener Kosten"
+          : "includes EUR 2,000 committed cost",
       },
       {
         label: de ? "Endkostenprognose" : "Completion forecast",
@@ -92,17 +87,15 @@ const businessScenarios = [
         note: "+13% vs. baseline",
       },
     ],
-    outcome:
-      de
-        ? "Die Prognose liegt 1.300 EUR über Plan. Prüfe Materialpreise und Reststunden, bevor du den Auftrag neu kalkulierst. Gebundene Kosten werden nicht doppelt gezählt."
-        : "The forecast exceeds baseline by EUR 1,300. Review material prices and remaining hours before revising the estimate. Commitments are not counted twice.",
+    outcome: de
+      ? "Die Prognose liegt 1.300 EUR über Plan. Prüfe Materialpreise und Reststunden, bevor du den Auftrag neu kalkulierst. Gebundene Kosten werden nicht doppelt gezählt."
+      : "The forecast exceeds baseline by EUR 1,300. Review material prices and remaining hours before revising the estimate. Commitments are not counted twice.",
   },
   {
     title: de ? "Ressourcen und Kapazitäten" : "Resource and capacity planning",
-    prompt:
-      de
-        ? "Können wir den Auftrag nächste Woche fertigen?"
-        : "Can we manufacture this order next week?",
+    prompt: de
+      ? "Können wir den Auftrag nächste Woche fertigen?"
+      : "Can we manufacture this order next week?",
     issue: 127,
     rows: [
       {
@@ -121,16 +114,14 @@ const businessScenarios = [
         label: de ? "Fachpersonal" : "Qualified staff",
         value: 70,
         display: "28 / 40 h",
-        note:
-          de
-            ? "12 Stunden frei; Qualifikation prüfen"
-            : "12 hours free; verify qualifications",
+        note: de
+          ? "12 Stunden frei; Qualifikation prüfen"
+          : "12 hours free; verify qualifications",
       },
     ],
-    outcome:
-      de
-        ? "Der Prüfstand ist der Engpass. Schlage einen alternativen Termin vor und prüfe Prüfstand und qualifiziertes Personal gemeinsam. Es wird keine Ressource automatisch gebucht."
-        : "The test bench is the bottleneck. Propose another slot and check both bench and qualified staff availability. No resource is booked automatically.",
+    outcome: de
+      ? "Der Prüfstand ist der Engpass. Schlage einen alternativen Termin vor und prüfe Prüfstand und qualifiziertes Personal gemeinsam. Es wird keine Ressource automatisch gebucht."
+      : "The test bench is the bottleneck. Propose another slot and check both bench and qualified staff availability. No resource is booked automatically.",
   },
 ];
 const scenarios = [
@@ -188,7 +179,8 @@ const scenarios = [
       {rows.map(({ label, value, display, note }) => (
         <div class="demo-row">
           <div class="demo-row-heading">
-            <strong>{label}</strong><strong>{display}</strong>
+            <strong>{label}</strong>
+            <strong>{display}</strong>
           </div>
           <div class="demo-track" aria-hidden="true">
             <div class="demo-fill" style={`--target: ${value}%`}></div>
@@ -197,7 +189,9 @@ const scenarios = [
         </div>
       ))}
       <div class="demo-outcome">
-        <strong>{de ? "Nächster sinnvoller Schritt" : "Suggested next action"}</strong>
+        <strong>
+          {de ? "Nächster sinnvoller Schritt" : "Suggested next action"}
+        </strong>
         <p>{outcome}</p>
       </div>
     </div>
@@ -207,16 +201,16 @@ const scenarios = [
 <section class="panel" id="recordings" aria-labelledby="recordings-title">
   <h2 id="recordings-title">{t("recordings.title")}</h2>
   <p>
-    {
-      locale === "de"
-        ? "Echte Angular-Oberfläche mit synthetischen Testdaten. Die Aufnahmen sind stumm und englisch beschriftet; sie zeigen keine live angebundenen ERP-Dienste."
-        : "Real Angular UI with synthetic browser fixtures. Silent recordings with English captions; not a live connected ERP."
-    }
+    {locale === "de"
+      ? "Echte Angular-Oberfläche mit synthetischen Testdaten. Die Aufnahmen sind stumm und englisch beschriftet; sie zeigen keine live angebundenen ERP-Dienste."
+      : "Real Angular UI with synthetic browser fixtures. Silent recordings with English captions; not a live connected ERP."}
   </p>
   <div class="recording-grid">
     {recordings.map(({ key, title, duration }) => (
       <article>
-        <h3>{title} · {duration}</h3>
+        <h3>
+          {title} · {duration}
+        </h3>
         <video
           controls
           playsinline
@@ -226,13 +220,24 @@ const scenarios = [
           width="1280"
           height="800"
         >
-          <source src={`${mediaRoot}/${key}/walkthrough.webm`} type="video/webm" />
+          <source
+            src={`${mediaRoot}/${key}/walkthrough.webm`}
+            type="video/webm"
+          />
           <a href={`${mediaRoot}/${key}/walkthrough.webm`}>{title}</a>
         </video>
         <p>
-          <a href={`${mediaRoot}/${key}/walkthrough.webm`}>{locale === "de" ? "Video direkt öffnen" : "Open video directly"}</a> ·{" "}
-          <a href={`${mediaRoot}/${key}/transcript.md`}>{locale === "de" ? "Transkript" : "Transcript"}</a> ·{" "}
-          <a href={`${mediaRoot}/${key}/provenance.json`}>{locale === "de" ? "Herkunft" : "Provenance"}</a>
+          <a href={`${mediaRoot}/${key}/walkthrough.webm`}>
+            {locale === "de" ? "Video direkt öffnen" : "Open video directly"}
+          </a>{" "}
+          ·{" "}
+          <a href={`${mediaRoot}/${key}/transcript.md`}>
+            {locale === "de" ? "Transkript" : "Transcript"}
+          </a>{" "}
+          ·{" "}
+          <a href={`${mediaRoot}/${key}/provenance.json`}>
+            {locale === "de" ? "Herkunft" : "Provenance"}
+          </a>
         </p>
       </article>
     ))}
