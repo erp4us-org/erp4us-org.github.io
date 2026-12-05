@@ -140,7 +140,9 @@ const scenarios = [
       <strong>{t("workspace")}</strong>
       <div class="workspace-progress" hidden>
         <progress value="0" max="3" aria-label={t("progress")}></progress>
-        <span class="progress-count" aria-hidden="true">0 / 3</span>
+        <span class="progress-count" aria-hidden="true">
+          0 / 3
+        </span>
       </div>
     </div>
     <div class="prompt">{t(`${key}.prompt`)}</div>
@@ -308,8 +310,9 @@ const scenarios = [
       walkthrough.querySelector<HTMLButtonElement>(".walkthrough-pause");
     const progress = walkthrough.querySelector<HTMLProgressElement>("progress");
     const count = walkthrough.querySelector<HTMLElement>(".progress-count");
-    const progressGroup =
-      walkthrough.querySelector<HTMLElement>(".workspace-progress");
+    const progressGroup = walkthrough.querySelector<HTMLElement>(
+      ".workspace-progress",
+    );
     if (!reset || !play || !pause || !progress || !count || !progressGroup)
       continue;
 
