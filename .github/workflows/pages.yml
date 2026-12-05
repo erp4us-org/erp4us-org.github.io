@@ -24,6 +24,11 @@ jobs:
         with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
       - run: npm audit --audit-level=high
+      - name: Diagnose formatting on this draft only
+        if: github.event_name == 'pull_request'
+        run: |
+          npx prettier --write src/components/ProductDemos.astro
+          git diff --exit-code -- src/components/ProductDemos.astro
       - run: npm run verify
       - if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
         run: GITHUB_SNAPSHOT=tests/fixtures/github.json npm run build && npm run links
