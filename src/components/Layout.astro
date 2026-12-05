@@ -141,7 +141,7 @@ const schema = article
       </a>
       <nav aria-label={t("nav.site")}>
         <details class="nav-group">
-          <summary>{t("nav.project")}</summary>
+          <summary>{t("showcase.vision")}</summary>
           <div>
             {(["vision", "architecture", "industries", "roadmap"] as const).map(
               (p) => (
@@ -155,23 +155,14 @@ const schema = article
             )}
           </div>
         </details>
+        <a
+          href={path(locale, "demos")}
+          aria-current={page === "demos" ? "page" : undefined}
+        >
+          {t("nav.demos")}
+        </a>
         <details class="nav-group">
-          <summary>{t("nav.community")}</summary>
-          <div>
-            <a href={path(locale, "contribute")}>{t("nav.contribute")}</a>
-            <a href={`${path(locale, "contribute")}#opportunities`}>
-              {t("nav.opportunities")}
-            </a>
-            <a href={`${path(locale, "community")}#questions`}>
-              {t("nav.questions")}
-            </a>
-            <a href={`${path(locale, "community")}#governance`}>
-              {t("nav.governance")}
-            </a>
-          </div>
-        </details>
-        <details class="nav-group">
-          <summary>{t("nav.development")}</summary>
+          <summary>{t("showcase.developer")}</summary>
           <div>
             <a href={path(locale, "development")}>{t("nav.activity")}</a>
             <a href={`${path(locale, "development")}#proof-of-concept`}>
@@ -185,15 +176,23 @@ const schema = article
             </a>
             <a href={`${repo}/tree/main/docs`}>{t("docs")} ↗</a>
             <a href={organization}>{t("github")} ↗</a>
+            <a
+              href={path(locale, "contribute")}
+              aria-current={page === "contribute" ? "page" : undefined}
+            >
+              {t("nav.contribute")}
+            </a>
+            <a href={`${path(locale, "contribute")}#opportunities`}>
+              {t("nav.opportunities")}
+            </a>
+            <a href={`${path(locale, "community")}#questions`}>
+              {t("nav.questions")}
+            </a>
+            <a href={`${path(locale, "community")}#governance`}>
+              {t("nav.governance")}
+            </a>
           </div>
         </details>
-        <a
-          class="header-cta"
-          href={path(locale, "contribute")}
-          aria-current={page === "contribute" ? "page" : undefined}
-        >
-          {t("nav.contribute")}
-        </a>
       </nav>
       <nav class="utility" aria-label={t("language")}>
         {(Object.entries(languages) as [Locale, string][]).map(([l, name]) => (

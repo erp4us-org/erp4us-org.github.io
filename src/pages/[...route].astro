@@ -5,6 +5,7 @@ import ContributorWall from "../components/ContributorWall.astro";
 import Article from "../components/Article.astro";
 import AnswerFirst from "../components/AnswerFirst.astro";
 import TerminalDemos from "../components/TerminalDemos.astro";
+import ProductDemos from "../components/ProductDemos.astro";
 import type { CollectionEntry } from "astro:content";
 import { posts, articlePath } from "../devlog";
 import {
@@ -97,6 +98,9 @@ const entries = page === "devlog" ? await posts(locale) : [];
           <>
             <p class="section-note">{t("hero.stage")}</p>
             <div class="buttons">
+              <a href={path(locale, "demos")}>
+                {t("nav.demos")} <span aria-hidden="true">→</span>
+              </a>
               <a href={path(locale, "contribute")}>
                 {t("join")} <span aria-hidden="true">→</span>
               </a>
@@ -136,6 +140,25 @@ const entries = page === "devlog" ? await posts(locale) : [];
 
     {home && (
       <>
+        <section class="panel" aria-labelledby="showcase-title">
+          <h2 id="showcase-title">{t("showcase.start")}</h2>
+          <ul class="cards">
+            <li>
+              <a href={path(locale, "vision")}>{t("showcase.vision")} →</a>
+              <p>{t("showcase.visionText")}</p>
+            </li>
+            <li>
+              <a href={path(locale, "demos")}>{t("nav.demos")} →</a>
+              <p>{t("showcase.demoText")}</p>
+            </li>
+            <li>
+              <a href={path(locale, "development")}>
+                {t("showcase.developer")} →
+              </a>
+              <p>{t("showcase.developerText")}</p>
+            </li>
+          </ul>
+        </section>
         <section class="panel mission" aria-labelledby="mission-title">
           <p class="eyebrow">{t("mission.label")}</p>
           <h2 id="mission-title">{t("mission.title")}</h2>
@@ -212,6 +235,7 @@ const entries = page === "devlog" ? await posts(locale) : [];
         </section>
       </>
     )}
+    {page === "demos" && <ProductDemos {locale} />}
     {page === "architecture" && (
       <>
         <figure class="architecture">
