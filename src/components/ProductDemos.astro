@@ -3,6 +3,11 @@ import { path, repo, translate, type Locale } from "../site";
 
 const { locale } = Astro.props as { locale: Locale };
 const t = (key: string) => translate(locale, `demos.${key}`);
+const recordings = [
+  { key: "global-article-search-v1", title: locale === "de" ? "Artikelsuche" : "Article search", duration: "18 s" },
+  { key: "manual-purchase-draft-v1", title: locale === "de" ? "Einkaufsentwurf in natürlicher Sprache" : "Natural-language purchase draft", duration: "25 s" },
+];
+const mediaRoot = "/demo-recordings";
 const scenarios = [
   { key: "search", issue: 126 },
   { key: "purchase", issue: 192 },
@@ -43,7 +48,19 @@ const scenarios = [
 ))}
 <section class="panel" id="recordings" aria-labelledby="recordings-title">
   <h2 id="recordings-title">{t("recordings.title")}</h2>
-  <p>{t("recordings.intro")}</p>
+  <p>{locale === "de" ? "Echte Angular-Oberfläche mit synthetischen Testdaten. Die Aufnahmen sind stumm und englisch beschriftet; sie zeigen keine live angebundenen ERP-Dienste." : "Real Angular UI with synthetic browser fixtures. Silent recordings with English captions; not a live connected ERP."}</p>
+  <div class="recording-grid">
+    {recordings.map(({ key, title, duration }) => (
+      <article>
+        <h3>{title} · {duration}</h3>
+        <video controls playsinline preload="none" poster={`${mediaRoot}/${key}/poster.png`} aria-label={title} width="1280" height="800">
+          <source src={`${mediaRoot}/${key}/walkthrough.webm`} type="video/webm" />
+          <a href={`${mediaRoot}/${key}/walkthrough.webm`}>{title}</a>
+        </video>
+        <p><a href={`${mediaRoot}/${key}/walkthrough.webm`}>{locale === "de" ? "Video direkt öffnen" : "Open video directly"}</a> · <a href={`${mediaRoot}/${key}/transcript.md`}>{locale === "de" ? "Transkript" : "Transcript"}</a> · <a href={`${mediaRoot}/${key}/provenance.json`}>{locale === "de" ? "Herkunft" : "Provenance"}</a></p>
+      </article>
+    ))}
+  </div>
   <p class="section-note">
     <a href="https://github.com/erp4us-org/erp4us-ui/issues/19">
       {t("recordings.progress")} ↗
@@ -70,6 +87,9 @@ const scenarios = [
 </script>
 
 <style>
+  .recording-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1rem; }
+  .recording-grid video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; background: #101820; border-radius: 0.5rem; }
+
   .walkthrough {
     margin-block-start: var(--space-4);
   }
