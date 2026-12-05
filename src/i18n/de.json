@@ -353,7 +353,7 @@
   "showcase.developerText": "Entdecke Architektur, Terminalaufnahmen, Entwicklungsfortschritt und Möglichkeiten zur Mitarbeit.",
   "demos.intro": "Erlebe, wie die Arbeit mit erp4us aussehen könnte. Diese geführten Beispiele verwenden fiktive Daten und sind nicht mit einem laufenden ERP verbunden.",
   "demos.concept": "Interaktives Konzept · Fiktive Daten · Keine verfügbare Funktion",
-  "demos.instructions": "Öffne die Schritte in deinem eigenen Tempo. Du kannst jederzeit aufhören, Schritte schließen oder den Ablauf zurücksetzen. Nichts wird gesendet oder gespeichert.",
+  "demos.instructions": "Öffne die Schritte in deinem eigenen Tempo oder spiele den geführten Ablauf ab. Du kannst jederzeit pausieren, fortsetzen oder zurücksetzen. Nichts wird gesendet oder gespeichert.",
   "demos.reset": "Ablauf erneut starten",
   "demos.source": "Zum zugehörigen Produktvorschlag",
   "demos.search.title": "Die Antwort finden, nicht die Tabelle",
@@ -384,5 +384,10 @@
   "demos.recordings.title": "Aufnahmen der echten Software",
   "demos.recordings.intro": "Die UI-Aufnahmen sind ein eigener Arbeitsschritt, getrennt von den Konzeptsimulationen oben. Videos erscheinen hier erst nach Prüfung der tatsächlichen Aufnahme und ihres Quellcode-Stands. Eine gehostete Live-Demo steht hier noch nicht zur Verfügung.",
   "demos.recordings.progress": "Fortschritt der UI-Aufnahmen verfolgen",
-  "demos.recordings.cli": "Bestehende Terminaldemonstrationen ansehen"
+  "demos.recordings.cli": "Bestehende Terminaldemonstrationen ansehen",
+  "demos.workspace": "Beispiel-Arbeitsbereich",
+  "demos.progress": "Geöffnete Schritte",
+  "demos.play": "Ablauf abspielen",
+  "demos.pause": "Pause",
+  "demos.resume": "Fortsetzen"
 }

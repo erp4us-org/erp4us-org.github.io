@@ -353,7 +353,7 @@
   "showcase.developerText": "Explore the architecture, terminal recordings, development progress and ways to contribute.",
   "demos.intro": "Explore what working with erp4us could feel like. These guided examples use fictional data and do not connect to a running ERP.",
   "demos.concept": "Interactive concept · Fictional data · Not a live feature",
-  "demos.instructions": "Open each step at your own pace. You can stop at any point, close steps or reset the walkthrough. Nothing is sent or saved.",
+  "demos.instructions": "Open each step at your own pace or play the guided sequence. Pause, resume or reset at any time. Nothing is sent or saved.",
   "demos.reset": "Replay from the beginning",
   "demos.source": "Read the related product proposal",
   "demos.search.title": "Find the answer, not the table",
@@ -384,5 +384,10 @@
   "demos.recordings.title": "Recorded software walkthroughs",
   "demos.recordings.intro": "The UI recording task is separate from the concept simulations above. Videos will appear here only after the actual recording and its source revision have been reviewed. No live hosted demo is available here.",
   "demos.recordings.progress": "Follow the UI walkthrough work",
-  "demos.recordings.cli": "Watch the existing terminal demonstrations"
+  "demos.recordings.cli": "Watch the existing terminal demonstrations",
+  "demos.workspace": "Example workspace",
+  "demos.progress": "Steps opened",
+  "demos.play": "Play walkthrough",
+  "demos.pause": "Pause",
+  "demos.resume": "Resume"
 }
