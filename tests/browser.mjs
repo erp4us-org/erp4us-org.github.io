@@ -216,6 +216,55 @@ try {
         );
       }
     }
+    const demoResponse = await page.goto(`${base}${prefix}/demos/`);
+    assert.equal(demoResponse.status(), 200);
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      `Demo layout overflows at ${width}px`,
+    );
+    const walkthroughs = page.locator(".walkthrough");
+    assert.equal(await walkthroughs.count(), 3);
+    for (const walkthrough of await walkthroughs.all()) {
+      const progress = walkthrough.locator("progress");
+      const summary = walkthrough.locator("summary").first();
+      await summary.focus();
+      await page.keyboard.press("Enter");
+      assert.equal(await progress.evaluate((element) => element.value), 1);
+      await walkthrough.locator(".reset").click();
+      assert.equal(await progress.evaluate((element) => element.value), 0);
+      await walkthrough.locator(".walkthrough-play").click();
+      assert.equal(await progress.evaluate((element) => element.value), 1);
+      const pause = walkthrough.locator(".walkthrough-pause");
+      await pause.click();
+      assert.match(await pause.innerText(), /Resume|Fortsetzen/);
+      await pause.click();
+      assert.match(await pause.innerText(), /Pause/);
+      await walkthrough.locator(".reset").click();
+      assert.equal(await progress.evaluate((element) => element.value), 0);
+      assert.ok(await pause.isDisabled());
+    }
+    if (width === 1440 || width === 390) {
+      const search = page.locator("#search");
+      await search.locator(".walkthrough-play").click();
+      await page.waitForFunction(
+        () => document.querySelector("#search progress").value === 3,
+        undefined,
+        { timeout: 15000 },
+      );
+      assert.ok(await search.locator(".walkthrough-pause").isDisabled());
+      const recordings = page.locator("#recordings video");
+      assert.equal(await recordings.count(), 2);
+      for (const recording of await recordings.all()) {
+        await recording.evaluate(async (player) => {
+          await player.play();
+          if (player.videoWidth !== 1280 || player.videoHeight !== 800)
+            throw Error("Unexpected UI recording dimensions");
+          player.pause();
+        });
+      }
+    }
     assert.deepEqual(errors, []);
     await context.close();
   }

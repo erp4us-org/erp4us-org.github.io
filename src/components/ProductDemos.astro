@@ -136,7 +136,30 @@ const scenarios = [
   <section class="panel walkthrough" id={key} aria-labelledby={`${key}-title`}>
     <p class="eyebrow">{t("concept")}</p>
     <h2 id={`${key}-title`}>{t(`${key}.title`)}</h2>
+    <div class="workspace-chrome">
+      <strong>{t("workspace")}</strong>
+      <div class="workspace-progress" hidden>
+        <progress value="0" max="3" aria-label={t("progress")}></progress>
+        <span class="progress-count" aria-hidden="true">
+          0 / 3
+        </span>
+      </div>
+    </div>
     <div class="prompt">{t(`${key}.prompt`)}</div>
+    <div class="walkthrough-controls">
+      <button type="button" class="walkthrough-play" hidden>
+        {t("play")}
+      </button>
+      <button
+        type="button"
+        class="walkthrough-pause"
+        data-pause={t("pause")}
+        data-resume={t("resume")}
+        hidden
+      >
+        {t("pause")}
+      </button>
+    </div>
     <ol class="walkthrough-steps">
       {[1, 2, 3].map((step) => (
         <li>
@@ -277,12 +300,82 @@ const scenarios = [
   }
 
   for (const walkthrough of document.querySelectorAll(".walkthrough")) {
-    const steps = walkthrough.querySelectorAll<HTMLDetailsElement>("details");
+    const steps = Array.from(
+      walkthrough.querySelectorAll<HTMLDetailsElement>("details"),
+    );
     const reset = walkthrough.querySelector<HTMLButtonElement>(".reset");
-    if (!reset) continue;
+    const play =
+      walkthrough.querySelector<HTMLButtonElement>(".walkthrough-play");
+    const pause =
+      walkthrough.querySelector<HTMLButtonElement>(".walkthrough-pause");
+    const progress = walkthrough.querySelector<HTMLProgressElement>("progress");
+    const count = walkthrough.querySelector<HTMLElement>(".progress-count");
+    const progressGroup = walkthrough.querySelector<HTMLElement>(
+      ".workspace-progress",
+    );
+    if (!reset || !play || !pause || !progress || !count || !progressGroup)
+      continue;
+
     reset.hidden = false;
-    reset.addEventListener("click", () => {
+    play.hidden = false;
+    pause.hidden = false;
+    progressGroup.hidden = false;
+    progress.max = steps.length;
+
+    let timer: number | undefined;
+    let next = 0;
+    let paused = false;
+    const updateProgress = () => {
+      const completed = steps.filter((step) => step.open).length;
+      progress.value = completed;
+      count.textContent = `${completed} / ${steps.length}`;
+    };
+    const stop = () => {
+      window.clearTimeout(timer);
+      timer = undefined;
+      paused = false;
+      pause.disabled = true;
+      pause.textContent = pause.dataset.pause ?? "";
+    };
+    const advance = () => {
+      const step = steps[next];
+      if (!step) {
+        stop();
+        return;
+      }
+      step.open = true;
+      next += 1;
+      updateProgress();
+      if (next === steps.length) stop();
+      else timer = window.setTimeout(advance, 4500);
+    };
+
+    stop();
+    updateProgress();
+    for (const step of steps) {
+      step.addEventListener("toggle", updateProgress);
+      // A person opening or closing a step takes control of the sequence.
+      step.querySelector("summary")?.addEventListener("click", stop);
+    }
+    play.addEventListener("click", () => {
+      stop();
       for (const step of steps) step.open = false;
+      next = 0;
+      pause.disabled = false;
+      advance();
+    });
+    pause.addEventListener("click", () => {
+      paused = !paused;
+      window.clearTimeout(timer);
+      pause.textContent = paused
+        ? (pause.dataset.resume ?? "")
+        : (pause.dataset.pause ?? "");
+      if (!paused) timer = window.setTimeout(advance, 4500);
+    });
+    reset.addEventListener("click", () => {
+      stop();
+      for (const step of steps) step.open = false;
+      updateProgress();
       steps[0]?.querySelector("summary")?.focus();
     });
   }
@@ -389,6 +482,52 @@ const scenarios = [
 
   .walkthrough {
     margin-block-start: var(--space-4);
+  }
+  .workspace-chrome {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    border-block-end: 1px solid var(--edge);
+    padding-block-end: var(--space-2);
+    color: var(--ink);
+  }
+  .workspace-progress {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .workspace-progress[hidden] {
+    display: none;
+  }
+  .workspace-progress progress {
+    width: 7rem;
+    accent-color: #3478c8;
+  }
+  .progress-count {
+    font-variant-numeric: tabular-nums;
+  }
+  .walkthrough-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block: var(--space-3);
+  }
+  .walkthrough-controls button {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--edge-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  .walkthrough-controls button:disabled {
+    cursor: default;
+  }
+  .walkthrough-steps details[open] {
+    border-inline-start: 0.25rem solid #3478c8;
   }
   .prompt {
     margin-block-start: var(--space-3);
