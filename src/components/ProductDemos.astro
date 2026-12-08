@@ -131,6 +131,13 @@ const scenarios = [
 ] as const;
 ---
 
+<section class="panel" aria-labelledby="live-demo-title">
+  <h2 id="live-demo-title">{t("live.title")}</h2>
+  <p>{t("live.intro")}</p>
+  <p>
+    <a href="https://demo.erp4us.cloud/">{t("live.open")}</a>
+  </p>
+</section>
 <p class="section-note">{t("instructions")}</p>
 {scenarios.map(({ key, issue }) => (
   <section class="panel walkthrough" id={key} aria-labelledby={`${key}-title`}>
