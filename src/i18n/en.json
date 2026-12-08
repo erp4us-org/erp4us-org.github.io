@@ -46,7 +46,7 @@
   "layer3": "Business services",
   "layer4": "Service-owned data",
   "path": "Target request path",
-  "roadintro": "Development checkpoint, 8 December 2026: the Alpha.2 demo is public. The nightly reset and broader update and recovery acceptance are still open. The central roadmap and linked GitHub issues provide the scope and evidence.",
+  "roadintro": "Development checkpoint, 8 December 2026: the Alpha.2 demo is public according to the operator report. Nightly reset and verified update and recovery remain open. The next business priority is exact quantities, units, conversions and price bases (WP1), followed by an owner-backed order-to-procurement workflow. The central roadmap records the approved 16-stage delivery sequence and supporting evidence.",
   "github": "GitHub",
   "forum": "Join the discussion",
   "industryKnowledge": "Share your industry knowledge",
