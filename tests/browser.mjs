@@ -231,7 +231,7 @@ try {
       const summary = walkthrough.locator("summary").first();
       await summary.focus();
       await page.keyboard.press("Enter");
-      assert.equal(await progress.evaluate((element) => element.value), 1);
+      await walkthrough.locator('progress[value="1"]').waitFor();
       await walkthrough.locator(".reset").click();
       assert.equal(await progress.evaluate((element) => element.value), 0);
       await walkthrough.locator(".walkthrough-play").click();
