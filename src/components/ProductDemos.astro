@@ -1,5 +1,5 @@
 ---
-import { path, repo, translate, type Locale } from "../site";
+import { liveDemo, path, repo, translate, type Locale } from "../site";
 
 const { locale } = Astro.props as { locale: Locale };
 const t = (key: string) => translate(locale, `demos.${key}`);
@@ -131,14 +131,83 @@ const scenarios = [
 ] as const;
 ---
 
-<section class="panel" aria-labelledby="live-demo-title">
+<section class="panel live-demo" aria-labelledby="live-demo-title">
   <h2 id="live-demo-title">{t("live.title")}</h2>
   <p>{t("live.intro")}</p>
-  <p>{t("live.try")}</p>
+  <div class="buttons">
+    <a href={liveDemo}>{t("live.open")} ↗</a>
+  </div>
+  <ul class="cards role-cards">
+    {[
+      { key: "viewer", account: "demo" },
+      { key: "production", account: "production" },
+    ].map(({ key, account }) => (
+      <li>
+        <h3>{t(`live.${key}`)}</h3>
+        <p><code>{account} / {account}</code></p>
+        <p class="section-note">{t(`live.${key}.task`)}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="section-note">{t("live.switch")}</p>
+</section>
+<section class="panel" id="recordings" aria-labelledby="recordings-title">
+  <h2 id="recordings-title">{t("recordings.title")}</h2>
   <p>
-    <a href="https://demo.erp4us.cloud/">{t("live.open")}</a>
+    {locale === "de"
+      ? "Echte Angular-Oberfläche mit synthetischen Testdaten. Die Aufnahmen sind stumm und englisch beschriftet; sie zeigen keine live angebundenen ERP-Dienste."
+      : "Real Angular UI with synthetic browser fixtures. Silent recordings with English captions; not a live connected ERP."}
+  </p>
+  <div class="recording-grid">
+    {recordings.map(({ key, title, duration }) => (
+      <article>
+        <h3>
+          {title} · {duration}
+        </h3>
+        <video
+          controls
+          playsinline
+          preload="none"
+          poster={`${mediaRoot}/${key}/poster.png`}
+          aria-label={title}
+          width="1280"
+          height="800"
+        >
+          <source
+            src={`${mediaRoot}/${key}/walkthrough.webm`}
+            type="video/webm"
+          />
+          <a href={`${mediaRoot}/${key}/walkthrough.webm`}>{title}</a>
+        </video>
+        <p>
+          <a href={`${mediaRoot}/${key}/walkthrough.webm`}>
+            {locale === "de" ? "Video direkt öffnen" : "Open video directly"}
+          </a>{" "}
+          ·{" "}
+          <a href={`${mediaRoot}/${key}/transcript.md`}>
+            {locale === "de" ? "Transkript" : "Transcript"}
+          </a>{" "}
+          ·{" "}
+          <a href={`${mediaRoot}/${key}/provenance.json`}>
+            {locale === "de" ? "Herkunft" : "Provenance"}
+          </a>
+        </p>
+      </article>
+    ))}
+  </div>
+  <p class="section-note">
+    <a href="https://github.com/erp4us-org/erp4us-ui/issues/19">
+      {t("recordings.progress")} ↗
+    </a>
+  </p>
+  <p class="section-note">
+    <a href={`${path(locale, "development")}#proof-of-concept`}>
+      {t("recordings.cli")} →
+    </a>
   </p>
 </section>
+<h2>{t("live.concepts")}</h2>
+<p>{t("live.concepts.note")}</p>
 <p class="section-note">{t("instructions")}</p>
 {scenarios.map(({ key, issue }) => (
   <section class="panel walkthrough" id={key} aria-labelledby={`${key}-title`}>
@@ -229,61 +298,7 @@ const scenarios = [
     <a href={`${repo}/issues/${issue}`}>{t("source")} ↗</a>
   </section>
 ))}
-<section class="panel" id="recordings" aria-labelledby="recordings-title">
-  <h2 id="recordings-title">{t("recordings.title")}</h2>
-  <p>
-    {locale === "de"
-      ? "Echte Angular-Oberfläche mit synthetischen Testdaten. Die Aufnahmen sind stumm und englisch beschriftet; sie zeigen keine live angebundenen ERP-Dienste."
-      : "Real Angular UI with synthetic browser fixtures. Silent recordings with English captions; not a live connected ERP."}
-  </p>
-  <div class="recording-grid">
-    {recordings.map(({ key, title, duration }) => (
-      <article>
-        <h3>
-          {title} · {duration}
-        </h3>
-        <video
-          controls
-          playsinline
-          preload="none"
-          poster={`${mediaRoot}/${key}/poster.png`}
-          aria-label={title}
-          width="1280"
-          height="800"
-        >
-          <source
-            src={`${mediaRoot}/${key}/walkthrough.webm`}
-            type="video/webm"
-          />
-          <a href={`${mediaRoot}/${key}/walkthrough.webm`}>{title}</a>
-        </video>
-        <p>
-          <a href={`${mediaRoot}/${key}/walkthrough.webm`}>
-            {locale === "de" ? "Video direkt öffnen" : "Open video directly"}
-          </a>{" "}
-          ·{" "}
-          <a href={`${mediaRoot}/${key}/transcript.md`}>
-            {locale === "de" ? "Transkript" : "Transcript"}
-          </a>{" "}
-          ·{" "}
-          <a href={`${mediaRoot}/${key}/provenance.json`}>
-            {locale === "de" ? "Herkunft" : "Provenance"}
-          </a>
-        </p>
-      </article>
-    ))}
-  </div>
-  <p class="section-note">
-    <a href="https://github.com/erp4us-org/erp4us-ui/issues/19">
-      {t("recordings.progress")} ↗
-    </a>
-  </p>
-  <p class="section-note">
-    <a href={`${path(locale, "development")}#proof-of-concept`}>
-      {t("recordings.cli")} →
-    </a>
-  </p>
-</section>
+
 
 <script>
   for (const demo of document.querySelectorAll<HTMLElement>(".business-demo")) {
