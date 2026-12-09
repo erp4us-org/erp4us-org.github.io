@@ -79,7 +79,7 @@ const group = (g: string) =>
 const home = page === "home";
 const flowSteps = ["order", "material", "purchase", "production", "delivery"];
 const captureProvenance =
-  "/demo-recordings/manual-purchase-draft-v1/provenance.json";
+  "https://github.com/erp4us-org/erp4us-ui/tree/07b8b70a4d5eeff22ec2d7ed48c10b6985058c50/docs/ui-evidence/161";
 const title = t(
   home ? "hero" : page === "contribute" ? "founding.title" : `nav.${page}`,
 );
@@ -92,8 +92,8 @@ const functionalStages: {
   issue: number;
   evidence?: string;
 }[] = [
-  { status: "development", issue: 42, evidence: "erp4us/pull/403" },
-  { status: "partial", issue: 39, evidence: "erp4us-platform/pull/137" },
+  { status: "development", issue: 42, evidence: "erp4us/pull/410" },
+  { status: "partial", issue: 39, evidence: "erp4us-platform/pull/139" },
   { status: "partial", issue: 24, evidence: "erp4us/pull/289" },
   { status: "partial", issue: 27, evidence: "erp4us/pull/120" },
   { status: "partial", issue: 23, evidence: "erp4us-platform/pull/129" },
@@ -242,14 +242,14 @@ const knowledge =
           </div>
           <figure>
             <img
-              src="/demo-recordings/manual-purchase-draft-v1/poster.png"
+              src="/ui-evidence/2026-12-09/global-search.png"
               alt={t("product.capture.alt")}
-              width="1280"
-              height="800"
+              width="1440"
+              height="900"
               loading="lazy"
             />
             <figcaption>
-              <a href={captureProvenance}>UI a6dfab36 · 2026-12-05 ↗</a>
+              <a href={captureProvenance}>UI c36a80fd · 2026-12-09 ↗</a>
             </figcaption>
           </figure>
         </section>
