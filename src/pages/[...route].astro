@@ -83,6 +83,38 @@ const intro = t(
   home ? "subtitle" : page === "roadmap" ? "roadintro" : `${page}.intro`,
 );
 const entries = page === "devlog" ? await posts(locale) : [];
+const functionalStages: {
+  status: "planned" | "development" | "partial" | "accepted";
+  issue: number;
+  evidence?: string;
+}[] = [
+  { status: "development", issue: 42, evidence: "erp4us/pull/378" },
+  { status: "partial", issue: 39, evidence: "erp4us/pull/376" },
+  { status: "partial", issue: 24, evidence: "erp4us/pull/289" },
+  { status: "partial", issue: 27, evidence: "erp4us/pull/120" },
+  { status: "partial", issue: 23, evidence: "erp4us-platform/pull/129" },
+  { status: "partial", issue: 46, evidence: "erp4us/pull/349" },
+  { status: "partial", issue: 51, evidence: "erp4us/pull/120" },
+  { status: "planned", issue: 127 },
+  { status: "planned", issue: 123 },
+  { status: "planned", issue: 48 },
+  { status: "planned", issue: 49 },
+  { status: "planned", issue: 47 },
+  { status: "planned", issue: 50 },
+  { status: "planned", issue: 17 },
+  { status: "planned", issue: 239 },
+  { status: "planned", issue: 189 },
+];
+const roadmapRevision = "3db4982009e77c76df2ade412b49838fa073f026";
+const roadmapSource = `${repo}/blob/${roadmapRevision}/ROADMAP.md`;
+const stageTitle = (index: number) =>
+  `${String(index + 1).padStart(2, "0")} · ${t(`road.stage.${index + 1}.title`)}`;
+const stageClasses = {
+  planned: "planned",
+  development: "active",
+  partial: "experimental",
+  accepted: "available",
+};
 const knowledge =
   locale === "de"
     ? {
@@ -447,6 +479,41 @@ const knowledge =
     )}
     {page === "roadmap" && (
       <>
+        <section class="panel" aria-labelledby="functional-stages">
+          <h2 id="functional-stages">{t("road.stages.title")}</h2>
+          <p>{t("road.stages.note")}</p>
+          <p>{t("road.stages.legend")}</p>
+          <p>
+            <a href={roadmapSource}>{t("road.stages.source")} ↗</a>
+          </p>
+          <ol class="entry-list">
+            {functionalStages.map(({ status, issue, evidence }, index) => (
+              <li>
+                <h3>{stageTitle(index)}</h3>
+                <p>
+                  <span class:list={["capability", stageClasses[status]]}>
+                    {t(`road.stage.status.${status}`)}
+                  </span>
+                </p>
+                <p>{t(`road.stage.${index + 1}.detail`)}</p>
+                <a href={`${repo}/issues/${issue}`}>
+                  {t("road.stages.tracker")} #{issue} ↗
+                </a>
+                {evidence && (
+                  <>
+                    {" · "}
+                    <a href={`${organization}/${evidence}`}>
+                      {t("road.stages.evidence")} ↗
+                    </a>
+                  </>
+                )}
+              </li>
+            ))}
+          </ol>
+          <h3>{t("road.alpha3.title")}</h3>
+          <p>{t("road.alpha3.scope")}</p>
+          <a href={`${repo}/issues/387`}>{t("road.alpha3.tracker")} ↗</a>
+        </section>
         <section class="panel">
           <h2>{t("road.phases")}</h2>
           <ul class="entry-list">
@@ -479,23 +546,6 @@ const knowledge =
           </p>
         </section>
         <ProjectData {locale} section="milestones" />
-        <section class="capabilities">
-          <h2>{t("domains")}</h2>
-          <p>{t("status")}</p>
-          <dl>
-            {[
-              ["available", "now"],
-              ["active", "working"],
-              ["experimental", "draft"],
-              ...group("domain").map((key) => ["planned", key]),
-            ].map(([state, key]) => (
-              <div>
-                <dt>{t(key)}</dt>
-                <dd class:list={["capability", state]}>{t(state)}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
       </>
     )}
     {page === "contribute" && (
