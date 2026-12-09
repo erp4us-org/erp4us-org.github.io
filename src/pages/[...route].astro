@@ -11,6 +11,7 @@ import { posts, articlePath } from "../devlog";
 import {
   areaLinks,
   catalogs,
+  liveDemo,
   organization,
   pages,
   path,
@@ -76,6 +77,9 @@ const t = (key: string) => translate(locale, key);
 const group = (g: string) =>
   Object.keys(catalogs.en).filter((key) => key.startsWith(`${g}.`));
 const home = page === "home";
+const flowSteps = ["order", "material", "purchase", "production", "delivery"];
+const captureProvenance =
+  "/demo-recordings/manual-purchase-draft-v1/provenance.json";
 const title = t(
   home ? "hero" : page === "contribute" ? "founding.title" : `nav.${page}`,
 );
@@ -186,50 +190,69 @@ const knowledge =
         <p class="lead">{intro}</p>
         {home && (
           <>
-            <p class="section-note">{t("hero.stage")}</p>
             <div class="buttons">
-              <a href={path(locale, "demos")}>
-                {t("nav.demos")} <span aria-hidden="true">→</span>
+              <a href={liveDemo}>
+                {t("product.launch")} <span aria-hidden="true">↗</span>
               </a>
-              <a href={path(locale, "contribute")}>
-                {t("join")} <span aria-hidden="true">→</span>
-              </a>
-              <a href={organization}>
-                {t("hero.github")} <span aria-hidden="true">↗</span>
-              </a>
+              <a href={path(locale, "demos")}>{t("product.roles")} →</a>
+              <a href={organization}>{t("hero.github")} ↗</a>
             </div>
-            <p class="section-note">
-              <a href={`${path(locale, "vision")}#answer-first`}>
-                {t("explore")} <span aria-hidden="true">→</span>
-              </a>
-            </p>
+            <p class="section-note">{t("product.alpha")}</p>
+            <p class="section-note">{t("hero.stage")}</p>
           </>
         )}
       </div>
       {home && (
-        <aside class="hero-status" aria-labelledby="project-now">
-          <p class="eyebrow">{t("home.status")}</p>
-          <h2 id="project-now">{t("home.foundation")}</h2>
-          <p>{t("stack.localNote")}</p>
-          <dl>
-            <div>
-              <dt>{t("available")}</dt>
-              <dd>{t("now")}</dd>
-            </div>
-            <div>
-              <dt>{t("active")}</dt>
-              <dd>{t("home.next")}</dd>
-            </div>
-          </dl>
+        <figure class="product-flow">
+          <h2>{t("product.flow.title")}</h2>
+          <ol class="flow-steps">
+            {flowSteps.map((step, index) => (
+              <li>
+                <span class="flow-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <strong>{t(`product.flow.${step}`)}</strong>
+              </li>
+            ))}
+          </ol>
+          <figcaption>{t("product.flow.caption")}</figcaption>
           <p>
-            <a href={path(locale, "roadmap")}>{t("nav.roadmap")} →</a>
+            <a href={`${organization}/erp4us-platform/pull/133`}>
+              {t("product.proof")} ↗
+            </a>
           </p>
-        </aside>
+        </figure>
       )}
     </section>
 
     {home && (
       <>
+        <section class="panel product-capture" aria-labelledby="capture-title">
+          <div>
+            <h2 id="capture-title">{t("product.capture.title")}</h2>
+            <p>{t("product.capture.caption")}</p>
+            <p class="section-note">
+              <a href={`${path(locale, "demos")}#recordings`}>
+                {t("product.capture.link")} →
+              </a>
+            </p>
+            <div class="buttons">
+              <a href={liveDemo}>{t("product.launch")} ↗</a>
+            </div>
+          </div>
+          <figure>
+            <img
+              src="/demo-recordings/manual-purchase-draft-v1/poster.png"
+              alt={t("product.capture.alt")}
+              width="1280"
+              height="800"
+              loading="lazy"
+            />
+            <figcaption>
+              <a href={captureProvenance}>UI a6dfab36 · 2026-12-05 ↗</a>
+            </figcaption>
+          </figure>
+        </section>
         <section class="panel" aria-labelledby="showcase-title">
           <h2 id="showcase-title">{t("showcase.start")}</h2>
           <ul class="cards">
@@ -242,14 +265,13 @@ const knowledge =
               <p>{t("showcase.demoText")}</p>
             </li>
             <li>
-              <a href={path(locale, "development")}>
-                {t("showcase.developer")} →
-              </a>
-              <p>{t("showcase.developerText")}</p>
+              <a href={path(locale, "roadmap")}>{t("product.roadmap")} →</a>
+              <p>{t("product.release")}</p>
             </li>
           </ul>
         </section>
-        <section class="panel mission" aria-labelledby="mission-title">
+        <details class="panel mission" aria-labelledby="mission-title">
+          <summary>{t("product.more")}</summary>
           <p class="eyebrow">{t("mission.label")}</p>
           <h2 id="mission-title">{t("mission.title")}</h2>
           <p class="lead">{t("mission.intro")}</p>
@@ -292,7 +314,7 @@ const knowledge =
             )}
           </dl>
           <p class="statement">{t("mission.statement")}</p>
-        </section>
+        </details>
         <section class="panel" aria-labelledby="free-use-title">
           <h2 id="free-use-title">{t("home.freeUse.question")}</h2>
           <p>{t("home.freeUse.answer")}</p>
@@ -482,11 +504,14 @@ const knowledge =
         <section class="panel" aria-labelledby="functional-stages">
           <h2 id="functional-stages">{t("road.stages.title")}</h2>
           <p>{t("road.stages.note")}</p>
-          <p>{t("road.stages.legend")}</p>
           <p>
             <a href={roadmapSource}>{t("road.stages.source")} ↗</a>
           </p>
-          <ol class="entry-list">
+          <p class="section-note">{t("road.stages.legend")}</p>
+          <h3>{t("road.alpha3.title")}</h3>
+          <p>{t("road.alpha3.scope")}</p>
+          <a href={`${repo}/issues/387`}>{t("road.alpha3.tracker")} ↗</a>
+          <ol class="entry-list stage-grid">
             {functionalStages.map(({ status, issue, evidence }, index) => (
               <li>
                 <h3>{stageTitle(index)}</h3>
@@ -510,11 +535,9 @@ const knowledge =
               </li>
             ))}
           </ol>
-          <h3>{t("road.alpha3.title")}</h3>
-          <p>{t("road.alpha3.scope")}</p>
-          <a href={`${repo}/issues/387`}>{t("road.alpha3.tracker")} ↗</a>
         </section>
-        <section class="panel">
+        <details class="panel">
+          <summary>{t("product.engineering")}</summary>
           <h2>{t("road.phases")}</h2>
           <ul class="entry-list">
             {[
@@ -544,8 +567,8 @@ const knowledge =
           <p>
             <a href={`${repo}/blob/main/ROADMAP.md`}>{t("source")} ↗</a>
           </p>
-        </section>
-        <ProjectData {locale} section="milestones" />
+          <ProjectData {locale} section="milestones" />
+        </details>
       </>
     )}
     {page === "contribute" && (

@@ -539,3 +539,105 @@ nav a.header-cta {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Product landing and live demo: use the existing brand and theme tokens. */
+header nav a.header-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius-sm);
+}
+header nav a.header-cta:hover {
+  background: var(--accent-hover);
+  color: var(--on-accent);
+}
+.product-flow {
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-lg);
+  background: var(--accent-soft);
+}
+.flow-steps {
+  display: grid;
+  gap: 0.6rem;
+  list-style: none;
+  padding: 0;
+  margin-block: 1rem;
+}
+.flow-steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 3rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.flow-number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: var(--on-accent);
+  background: var(--accent);
+  font: 700 0.85rem var(--font-mono);
+}
+.product-capture {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+.product-capture figure {
+  margin: 0;
+  min-width: 0;
+}
+.product-capture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+}
+.role-cards h3 {
+  margin-block: 0 0.5rem;
+}
+.role-cards code {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+  margin-block: 1.25rem 0;
+}
+.stage-grid > li {
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 1rem;
+}
+.stage-grid h3 {
+  font-size: 1.1rem;
+}
+.stage-grid .capability {
+  display: inline-block;
+  margin-block: 0.4rem;
+  border: 1px solid var(--edge);
+}
+@media (max-width: 760px) {
+  .product-capture {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
