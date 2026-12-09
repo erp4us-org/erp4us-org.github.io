@@ -105,8 +105,10 @@ const functionalStages: {
   { status: "planned", issue: 239 },
   { status: "planned", issue: 189 },
 ];
-const roadmapRevision = "431c3de824d356f8aea4c4538919c187b70365bd";
-const roadmapSource = `${repo}/blob/${roadmapRevision}/ROADMAP.md#delivery-sequence`;
+const roadmapRevision = "3db4982009e77c76df2ade412b49838fa073f026";
+const roadmapSource = `${repo}/blob/${roadmapRevision}/ROADMAP.md`;
+const stageTitle = (index: number) =>
+  `${String(index + 1).padStart(2, "0")} · ${t(`road.stage.${index + 1}.title`)}`;
 const stageClasses = {
   planned: "planned",
   development: "active",
@@ -482,17 +484,12 @@ const knowledge =
           <p>{t("road.stages.note")}</p>
           <p>{t("road.stages.legend")}</p>
           <p>
-            <a href={roadmapSource}>
-              {t("road.stages.source")} ↗
-            </a>
+            <a href={roadmapSource}>{t("road.stages.source")} ↗</a>
           </p>
           <ol class="entry-list">
             {functionalStages.map(({ status, issue, evidence }, index) => (
               <li>
-                <h3>
-                  {String(index + 1).padStart(2, "0")} ·{" "}
-                  {t(`road.stage.${index + 1}.title`)}
-                </h3>
+                <h3>{stageTitle(index)}</h3>
                 <p>
                   <span class:list={["capability", stageClasses[status]]}>
                     {t(`road.stage.status.${status}`)}
