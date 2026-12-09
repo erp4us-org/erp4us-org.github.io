@@ -507,20 +507,10 @@ const knowledge =
         <section class="panel" aria-labelledby="functional-stages">
           <h2 id="functional-stages">{t("road.stages.title")}</h2>
           <p>{t("road.stages.note")}</p>
-          <div class="stage-overview" aria-label={t("road.stages.title")}>
-            {functionalStages.map(({ status }, index) => (
-              <span class:list={["stage-tile", stageClasses[status]]}>
-                <strong>{String(index + 1).padStart(2, "0")}</strong>
-                <span>{t(`road.stage.status.${status}`)}</span>
-              </span>
-            ))}
-          </div>
-          <details class="section-note">
-            <summary>{t("road.stages.legend")}</summary>
-            <p>
-              <a href={roadmapSource}>{t("road.stages.source")} ↗</a>
-            </p>
-          </details>
+          <p>
+            <a href={roadmapSource}>{t("road.stages.source")} ↗</a>
+          </p>
+          <p class="section-note">{t("road.stages.legend")}</p>
           <h3>{t("road.alpha3.title")}</h3>
           <p>{t("road.alpha3.scope")}</p>
           <a href={`${repo}/issues/387`}>{t("road.alpha3.tracker")} ↗</a>
