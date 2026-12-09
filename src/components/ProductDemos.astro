@@ -144,7 +144,9 @@ const scenarios = [
     ].map(({ key, account }) => (
       <li>
         <h3>{t(`live.${key}`)}</h3>
-        <p><code>{account} / {account}</code></p>
+        <p>
+          <code>{account} / {account}</code>
+        </p>
         <p class="section-note">{t(`live.${key}.task`)}</p>
       </li>
     ))}
@@ -298,7 +300,6 @@ const scenarios = [
     <a href={`${repo}/issues/${issue}`}>{t("source")} ↗</a>
   </section>
 ))}
-
 
 <script>
   for (const demo of document.querySelectorAll<HTMLElement>(".business-demo")) {
