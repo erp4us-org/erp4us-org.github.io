@@ -106,6 +106,13 @@ const functionalStages: {
   { status: "planned", issue: 189 },
 ];
 const roadmapRevision = "431c3de824d356f8aea4c4538919c187b70365bd";
+const roadmapSource = `${repo}/blob/${roadmapRevision}/ROADMAP.md#delivery-sequence`;
+const stageClasses = {
+  planned: "planned",
+  development: "active",
+  partial: "experimental",
+  accepted: "available",
+};
 const knowledge =
   locale === "de"
     ? {
@@ -475,7 +482,7 @@ const knowledge =
           <p>{t("road.stages.note")}</p>
           <p>{t("road.stages.legend")}</p>
           <p>
-            <a href={`${repo}/blob/${roadmapRevision}/ROADMAP.md#delivery-sequence`}>
+            <a href={roadmapSource}>
               {t("road.stages.source")} ↗
             </a>
           </p>
@@ -487,18 +494,7 @@ const knowledge =
                   {t(`road.stage.${index + 1}.title`)}
                 </h3>
                 <p>
-                  <span
-                    class:list={[
-                      "capability",
-                      status === "development"
-                        ? "active"
-                        : status === "partial"
-                          ? "experimental"
-                          : status === "accepted"
-                            ? "available"
-                            : "planned",
-                    ]}
-                  >
+                  <span class:list={["capability", stageClasses[status]]}>
                     {t(`road.stage.status.${status}`)}
                   </span>
                 </p>
