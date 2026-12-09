@@ -19,6 +19,10 @@ const recordings = [
   },
 ];
 const mediaRoot = "/demo-recordings";
+const roles = [
+  { key: "viewer", account: "demo" },
+  { key: "production", account: "production" },
+];
 const de = locale === "de";
 const businessScenarios = [
   {
@@ -138,14 +142,11 @@ const scenarios = [
     <a href={liveDemo}>{t("live.open")} ↗</a>
   </div>
   <ul class="cards role-cards">
-    {[
-      { key: "viewer", account: "demo" },
-      { key: "production", account: "production" },
-    ].map(({ key, account }) => (
+    {roles.map(({ key, account }) => (
       <li>
         <h3>{t(`live.${key}`)}</h3>
         <p>
-          <code>{account} / {account}</code>
+          <code>{`${account} / ${account}`}</code>
         </p>
         <p class="section-note">{t(`live.${key}.task`)}</p>
       </li>
