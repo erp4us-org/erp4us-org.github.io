@@ -77,6 +77,9 @@ const t = (key: string) => translate(locale, key);
 const group = (g: string) =>
   Object.keys(catalogs.en).filter((key) => key.startsWith(`${g}.`));
 const home = page === "home";
+const flowSteps = ["order", "material", "purchase", "production", "delivery"];
+const captureProvenance =
+  "/demo-recordings/manual-purchase-draft-v1/provenance.json";
 const title = t(
   home ? "hero" : page === "contribute" ? "founding.title" : `nav.${page}`,
 );
@@ -203,16 +206,14 @@ const knowledge =
         <figure class="product-flow">
           <h2>{t("product.flow.title")}</h2>
           <ol class="flow-steps">
-            {["order", "material", "purchase", "production", "delivery"].map(
-              (step, index) => (
-                <li>
-                  <span class="flow-number" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <strong>{t(`product.flow.${step}`)}</strong>
-                </li>
-              ),
-            )}
+            {flowSteps.map((step, index) => (
+              <li>
+                <span class="flow-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <strong>{t(`product.flow.${step}`)}</strong>
+              </li>
+            ))}
           </ol>
           <figcaption>{t("product.flow.caption")}</figcaption>
           <p>
@@ -226,10 +227,7 @@ const knowledge =
 
     {home && (
       <>
-        <section
-          class="panel product-capture"
-          aria-labelledby="capture-title"
-        >
+        <section class="panel product-capture" aria-labelledby="capture-title">
           <div>
             <h2 id="capture-title">{t("product.capture.title")}</h2>
             <p>{t("product.capture.caption")}</p>
@@ -251,9 +249,7 @@ const knowledge =
               loading="lazy"
             />
             <figcaption>
-              <a
-                href="/demo-recordings/manual-purchase-draft-v1/provenance.json"
-              >
+              <a href={captureProvenance}>
                 UI a6dfab36 · 2026-12-05 ↗
               </a>
             </figcaption>
