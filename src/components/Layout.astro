@@ -1,6 +1,7 @@
 ---
 import {
   languages,
+  liveDemo,
   organization,
   path,
   repo,
@@ -160,6 +161,9 @@ const schema = article
           aria-current={page === "demos" ? "page" : undefined}
         >
           {t("nav.demos")}
+        </a>
+        <a class="header-cta" href={liveDemo}>
+          {t("product.launch")} ↗
         </a>
         <details class="nav-group">
           <summary>{t("showcase.developer")}</summary>
