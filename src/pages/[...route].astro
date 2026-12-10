@@ -6,6 +6,7 @@ import Article from "../components/Article.astro";
 import AnswerFirst from "../components/AnswerFirst.astro";
 import TerminalDemos from "../components/TerminalDemos.astro";
 import ProductDemos from "../components/ProductDemos.astro";
+import CardIcon from "../components/CardIcon.astro";
 import type { CollectionEntry } from "astro:content";
 import { posts, articlePath } from "../devlog";
 import {
@@ -341,7 +342,10 @@ const knowledge =
           <h2>{t("principles")}</h2>
           <ul class="cards">
             {group("principle").map((key) => (
-              <li>{t(key)}</li>
+              <li>
+                <CardIcon name={key} />
+                {t(key)}
+              </li>
             ))}
           </ul>
         </section>
@@ -495,7 +499,10 @@ const knowledge =
     {page === "industries" && (
       <ul class="cards">
         {group("industry").map((key) => (
-          <li>{t(key)}</li>
+          <li>
+            <CardIcon name={key} />
+            {t(key)}
+          </li>
         ))}
       </ul>
     )}
