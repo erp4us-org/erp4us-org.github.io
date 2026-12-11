@@ -94,12 +94,12 @@ const functionalStages: {
   evidence?: string;
 }[] = [
   { status: "development", issue: 42, evidence: "erp4us-sdk/pull/119" },
-  { status: "partial", issue: 39, evidence: "erp4us-platform/pull/143" },
+  { status: "partial", issue: 39, evidence: "erp4us/pull/468" },
   { status: "partial", issue: 24, evidence: "erp4us-platform/pull/164" },
   { status: "partial", issue: 27, evidence: "erp4us/pull/120" },
   { status: "partial", issue: 23, evidence: "erp4us-platform/pull/162" },
   { status: "partial", issue: 46, evidence: "erp4us-platform/pull/164" },
-  { status: "partial", issue: 51, evidence: "erp4us-platform/pull/164" },
+  { status: "partial", issue: 51, evidence: "erp4us-platform/pull/166" },
   { status: "planned", issue: 127 },
   { status: "planned", issue: 123 },
   { status: "planned", issue: 48 },
@@ -110,7 +110,7 @@ const functionalStages: {
   { status: "planned", issue: 239 },
   { status: "planned", issue: 189 },
 ];
-const roadmapRevision = "a75a62d3806da9e042a912772e5c2090853fd4d9";
+const roadmapRevision = "6fdd25ed743b586fec29d81bea84c71c62971ec2";
 const roadmapSource = `${repo}/blob/${roadmapRevision}/ROADMAP.md`;
 const stageTitle = (index: number) =>
   `${String(index + 1).padStart(2, "0")} · ${t(`road.stage.${index + 1}.title`)}`;
