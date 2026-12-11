@@ -5,9 +5,12 @@ const { locale } = Astro.props as { locale: Locale };
 const t = (key: string) => translate(locale, `demos.${key}`);
 const recordings = [
   {
-    key: "global-article-search-v1",
-    title: locale === "de" ? "Artikelsuche" : "Article search",
-    duration: "18 s",
+    key: "workspace-search-v2",
+    title:
+      locale === "de"
+        ? "Fehlertolerante Artikelsuche"
+        : "Typo-tolerant Article search",
+    duration: "35 s",
   },
   {
     key: "manual-purchase-draft-v1",
@@ -16,6 +19,22 @@ const recordings = [
         ? "Einkaufsentwurf in natürlicher Sprache"
         : "Natural-language purchase draft",
     duration: "25 s",
+  },
+  {
+    key: "novamotion-purchasing-v1",
+    title:
+      locale === "de"
+        ? "NovaMotion: Einkauf und Wareneingangsstatus"
+        : "NovaMotion: purchasing and receipt status",
+    duration: "49 s",
+  },
+  {
+    key: "novamotion-execution-v1",
+    title:
+      locale === "de"
+        ? "NovaMotion: gespeicherte Fertigung und Versand"
+        : "NovaMotion: saved production and dispatch",
+    duration: "41 s",
   },
 ];
 const mediaRoot = "/demo-recordings";
@@ -158,8 +177,8 @@ const scenarios = [
   <h2 id="recordings-title">{t("recordings.title")}</h2>
   <p>
     {locale === "de"
-      ? "Echte Angular-Oberfläche mit synthetischen Testdaten. Die Aufnahmen sind stumm und englisch beschriftet; sie zeigen keine live angebundenen ERP-Dienste."
-      : "Real Angular UI with synthetic browser fixtures. Silent recordings with English captions; not a live connected ERP."}
+      ? "Echte Angular-Oberfläche mit synthetischen Testdaten. Die Aufnahmen sind stumm und englisch beschriftet; sie zeigen keine live angebundenen ERP-Dienste. Einkaufs- und Fertigungsvideos lesen vorbereitete Vorgänge und lösen keine echten Buchungen aus."
+      : "Real Angular UI with synthetic browser fixtures. Silent recordings with English captions; not a live connected ERP. The purchasing and execution clips read prepared records and do not post live transactions."}
   </p>
   <div class="recording-grid">
     {recordings.map(({ key, title, duration }) => (
