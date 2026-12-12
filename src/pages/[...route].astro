@@ -512,7 +512,8 @@ const knowledge =
           <h2 id="functional-stages">{t("road.stages.title")}</h2>
           <p>{t("road.stages.note")}</p>
           <p>
-            <a href={roadmapSource}>{t("road.stages.source")} ↗</a>
+            <a href={roadmapSource}>{t("road.stages.source")} ↗</a> ·{" "}
+            <a href={`${repo}/issues/322`}>{t("road.stages.mapping")} ↗</a>
           </p>
           <p class="section-note">{t("road.stages.legend")}</p>
           <h3>{t("road.alpha3.title")}</h3>
@@ -544,24 +545,20 @@ const knowledge =
           </ol>
         </section>
         <details class="panel">
-          <summary>{t("product.engineering")}</summary>
-          <h2>{t("road.phases")}</h2>
+          <summary>{t("road.workstreams.title")}</summary>
+          <p>{t("road.workstreams.note")}</p>
           <ul class="entry-list">
             {[
-              ["foundation", 2],
-              ["business", 4],
-              ["order", 3],
-              ["manufacturing", 5],
-              ["workspace", 6],
-              ["engineering", 7],
-              ["preview", 1],
-              ["deployment", 8],
+              ["X01", 25],
+              ["X02", 8],
+              ["X03", 6],
+              ["X04", 26],
             ].map(([key, milestone]) => (
               <li>
                 <a href={`${repo}/milestone/${milestone}`}>
-                  {t(`phase.${key}.title`)} ↗
+                  {key} · {t(`road.workstream.${key}.title`)} ↗
                 </a>
-                <p>{t(`phase.${key}`)}</p>
+                <p>{t(`road.workstream.${key}.detail`)}</p>
               </li>
             ))}
           </ul>
@@ -574,7 +571,6 @@ const knowledge =
           <p>
             <a href={`${repo}/blob/main/ROADMAP.md`}>{t("source")} ↗</a>
           </p>
-          <ProjectData {locale} section="milestones" />
         </details>
       </>
     )}
