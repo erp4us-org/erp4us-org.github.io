@@ -1,0 +1,81 @@
+---
+import { translate, type Locale } from "../site";
+
+const { locale } = Astro.props as { locale: Locale };
+const t = (key: string) => translate(locale, `design.${key}`);
+const source =
+  "https://github.com/erp4us-org/erp4us-ui/tree/c8d0b4aba2298fbba0e110c7c8c30ab40c72a3f1/docs/design/references";
+const concepts = [
+  { file: "search-01-collapsed", key: "search1", width: 1200, height: 900 },
+  { file: "search-02-suggestions", key: "search2", width: 1200, height: 900 },
+  { file: "search-03-assistant-expanded", key: "search3", width: 1200, height: 900 },
+  { file: "user-menu-01-tenant-switcher", key: "menu", width: 1200, height: 900 },
+  { file: "process-workspace", key: "process", width: 960, height: 600 },
+];
+---
+
+<section class="panel" id="design-concepts" aria-labelledby="design-title">
+  <h2 id="design-title">{t("title")}</h2>
+  <p>{t("intro")}</p>
+  <p class="section-note">{t("language")}</p>
+  <div class="concept-grid">
+    {
+      concepts.map(({ file, key, width, height }) => (
+        <figure>
+          <h3>{t(key)}</h3>
+          <a href={`/design-references/${file}.svg`}>
+            <img
+              src={`/design-references/${file}.svg`}
+              alt={t(`${key}.detail`)}
+              {width}
+              {height}
+              loading="lazy"
+            />
+            <span>{t("open")} — {t(key)}</span>
+          </a>
+          <figcaption>{t(`${key}.detail`)}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+  <p><a href={source}>{t("source")} ↗</a></p>
+  <p>{t("progress")}</p>
+  <ul>
+    <li>
+      <a href="https://github.com/erp4us-org/erp4us-sdk/pull/151">
+        {t("runtime")} ↗
+      </a>
+    </li>
+    <li>
+      <a href="https://github.com/erp4us-org/erp4us/pull/545">
+        {t("ai")} ↗
+      </a>
+    </li>
+  </ul>
+</section>
+
+<style>
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+    gap: 1.5rem;
+  }
+
+  figure {
+    margin: 0;
+    min-width: 0;
+  }
+
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius-sm);
+    background: white;
+  }
+
+  figure figcaption {
+    margin-block-start: 0.5rem;
+  }
+</style>

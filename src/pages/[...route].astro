@@ -6,6 +6,7 @@ import Article from "../components/Article.astro";
 import AnswerFirst from "../components/AnswerFirst.astro";
 import TerminalDemos from "../components/TerminalDemos.astro";
 import ProductDemos from "../components/ProductDemos.astro";
+import DesignReferences from "../components/DesignReferences.astro";
 import CardIcon from "../components/CardIcon.astro";
 import type { CollectionEntry } from "astro:content";
 import { posts, articlePath } from "../devlog";
@@ -94,11 +95,11 @@ const functionalStages: {
   evidence?: string;
 }[] = [
   { status: "development", issue: 42, evidence: "erp4us-sdk/pull/119" },
-  { status: "partial", issue: 39, evidence: "erp4us/pull/480" },
-  { status: "partial", issue: 24, evidence: "erp4us-platform/pull/164" },
+  { status: "partial", issue: 39, evidence: "erp4us/pull/551" },
+  { status: "partial", issue: 24, evidence: "erp4us/pull/548" },
   { status: "partial", issue: 27, evidence: "erp4us/pull/120" },
   { status: "partial", issue: 23, evidence: "erp4us-platform/pull/162" },
-  { status: "partial", issue: 46, evidence: "erp4us-platform/pull/164" },
+  { status: "partial", issue: 46, evidence: "erp4us/pull/546" },
   { status: "partial", issue: 51, evidence: "erp4us-platform/pull/166" },
   { status: "planned", issue: 127 },
   { status: "planned", issue: 123 },
@@ -338,6 +339,7 @@ const knowledge =
     {page === "vision" && (
       <>
         <AnswerFirst {locale} />
+        <DesignReferences {locale} />
         <section class="panel">
           <h2>{t("principles")}</h2>
           <ul class="cards">
@@ -351,7 +353,12 @@ const knowledge =
         </section>
       </>
     )}
-    {page === "demos" && <ProductDemos {locale} />}
+    {page === "demos" && (
+      <>
+        <DesignReferences {locale} />
+        <ProductDemos {locale} />
+      </>
+    )}
     {page === "architecture" && (
       <>
         <section
