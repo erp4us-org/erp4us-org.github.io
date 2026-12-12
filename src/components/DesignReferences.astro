@@ -8,8 +8,18 @@ const source =
 const concepts = [
   { file: "search-01-collapsed", key: "search1", width: 1200, height: 900 },
   { file: "search-02-suggestions", key: "search2", width: 1200, height: 900 },
-  { file: "search-03-assistant-expanded", key: "search3", width: 1200, height: 900 },
-  { file: "user-menu-01-tenant-switcher", key: "menu", width: 1200, height: 900 },
+  {
+    file: "search-03-assistant-expanded",
+    key: "search3",
+    width: 1200,
+    height: 900,
+  },
+  {
+    file: "user-menu-01-tenant-switcher",
+    key: "menu",
+    width: 1200,
+    height: 900,
+  },
   { file: "process-workspace", key: "process", width: 960, height: 600 },
 ];
 ---
@@ -31,14 +41,18 @@ const concepts = [
               {height}
               loading="lazy"
             />
-            <span>{t("open")} — {t(key)}</span>
+            <span>
+              {t("open")} — {t(key)}
+            </span>
           </a>
           <figcaption>{t(`${key}.detail`)}</figcaption>
         </figure>
       ))
     }
   </div>
-  <p><a href={source}>{t("source")} ↗</a></p>
+  <p>
+    <a href={source}>{t("source")} ↗</a>
+  </p>
   <p>{t("progress")}</p>
   <ul>
     <li>
