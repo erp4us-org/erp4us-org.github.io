@@ -6,21 +6,11 @@ const t = (key: string) => translate(locale, `design.${key}`);
 const source =
   "https://github.com/erp4us-org/erp4us-ui/tree/c8d0b4aba2298fbba0e110c7c8c30ab40c72a3f1/docs/design/references";
 const concepts = [
-  { file: "search-01-collapsed", key: "search1", width: 1200, height: 900 },
-  { file: "search-02-suggestions", key: "search2", width: 1200, height: 900 },
-  {
-    file: "search-03-assistant-expanded",
-    key: "search3",
-    width: 1200,
-    height: 900,
-  },
-  {
-    file: "user-menu-01-tenant-switcher",
-    key: "menu",
-    width: 1200,
-    height: 900,
-  },
-  { file: "process-workspace", key: "process", width: 960, height: 600 },
+  { file: "search-01-collapsed", key: "search1" },
+  { file: "search-02-suggestions", key: "search2" },
+  { file: "search-03-assistant-expanded", key: "search3" },
+  { file: "user-menu-01-tenant-switcher", key: "menu" },
+  { file: "process-workspace", key: "process" },
 ];
 ---
 
@@ -29,26 +19,22 @@ const concepts = [
   <p>{t("intro")}</p>
   <p class="section-note">{t("language")}</p>
   <div class="concept-grid">
-    {
-      concepts.map(({ file, key, width, height }) => (
-        <figure>
-          <h3>{t(key)}</h3>
-          <a href={`/design-references/${file}.svg`}>
-            <img
-              src={`/design-references/${file}.svg`}
-              alt={t(`${key}.detail`)}
-              {width}
-              {height}
-              loading="lazy"
-            />
-            <span>
-              {t("open")} — {t(key)}
-            </span>
-          </a>
-          <figcaption>{t(`${key}.detail`)}</figcaption>
-        </figure>
-      ))
-    }
+    {concepts.map(({ file, key }) => (
+      <figure>
+        <h3>{t(key)}</h3>
+        <a href={`/design-references/${file}.svg`}>
+          <img
+            src={`/design-references/${file}.svg`}
+            alt={t(`${key}.detail`)}
+            width={key === "process" ? 960 : 1200}
+            height={key === "process" ? 600 : 900}
+            loading="lazy"
+          />
+          <span>{`${t("open")} — ${t(key)}`}</span>
+        </a>
+        <figcaption>{t(`${key}.detail`)}</figcaption>
+      </figure>
+    ))}
   </div>
   <p>
     <a href={source}>{t("source")} ↗</a>
