@@ -1,5 +1,5 @@
 ---
-import { organization, translate, type Locale } from "../site";
+import { path, translate, type Locale } from "../site";
 
 interface Props {
   locale: Locale;
@@ -7,7 +7,7 @@ interface Props {
 }
 const { locale, class: className } = Astro.props;
 const t = (key: string) => translate(locale, key);
-const flowSteps = ["order", "material", "purchase", "production", "delivery"];
+const flowSteps = ["quotation", "order", "purchase", "receipt", "shipment"];
 ---
 
 <figure class:list={["product-flow", className]}>
@@ -24,8 +24,6 @@ const flowSteps = ["order", "material", "purchase", "production", "delivery"];
   </ol>
   <figcaption>{t("product.flow.caption")}</figcaption>
   <p>
-    <a href={`${organization}/erp4us-platform/pull/133`}>
-      {t("product.proof")} ↗
-    </a>
+    <a href={path(locale, "roadmap")}>{t("product.proof")} →</a>
   </p>
 </figure>
