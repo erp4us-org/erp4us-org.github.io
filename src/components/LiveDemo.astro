@@ -1,0 +1,30 @@
+---
+import { liveDemo, translate, type Locale } from "../site";
+
+const { locale } = Astro.props as { locale: Locale };
+const t = (key: string) => translate(locale, `demos.${key}`);
+const roles = [
+  { key: "viewer", account: "demo" },
+  { key: "production", account: "production" },
+];
+---
+
+<section class="panel live-demo" aria-labelledby="live-demo-title">
+  <h2 id="live-demo-title">{t("live.title")}</h2>
+  <p>{t("live.intro")}</p>
+  <div class="buttons">
+    <a href={liveDemo}>{t("live.open")} ↗</a>
+  </div>
+  <ul class="cards role-cards">
+    {roles.map(({ key, account }) => (
+      <li>
+        <h3>{t(`live.${key}`)}</h3>
+        <p>
+          <code>{`${account} / ${account}`}</code>
+        </p>
+        <p class="section-note">{t(`live.${key}.task`)}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="section-note">{t("live.switch")}</p>
+</section>
