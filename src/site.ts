@@ -31,7 +31,6 @@ export const actions = {
   guide,
   issues: repo + "/issues",
   prs: repo + "/pulls",
-  rfc: repo + "/blob/main/GOVERNANCE.md",
 };
 export const translate = (locale: Locale, key: string) =>
   (catalogs[locale] as Record<string, string>)[key] ??
@@ -54,7 +53,6 @@ export const policies = {
   security: `${repo}/blob/main/SECURITY.md`,
   license: `${repo}/blob/main/LICENSE`,
   agents: `${repo}/blob/main/AGENTS.md`,
-  governance: actions.rfc,
   decisions: `${repo}/tree/main/docs/adr`,
   discussions: forum,
   projects: `${organization.replace("github.com/", "github.com/orgs/")}/projects`,

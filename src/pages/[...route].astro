@@ -90,54 +90,17 @@ const intro = t(
   home ? "subtitle" : page === "roadmap" ? "roadintro" : `${page}.intro`,
 );
 const entries = page === "devlog" ? await posts(locale) : [];
-const functionalStages: {
-  status: "planned" | "development" | "partial" | "accepted";
-  issue: number;
-  milestone: number;
-  evidence?: string;
-}[] = [
-  {
-    status: "development",
-    issue: 42,
-    milestone: 10,
-    evidence: "erp4us-sdk/pull/119",
-  },
-  { status: "partial", issue: 39, milestone: 11, evidence: "erp4us/pull/551" },
-  { status: "partial", issue: 24, milestone: 12, evidence: "erp4us/pull/548" },
-  { status: "partial", issue: 27, milestone: 13, evidence: "erp4us/pull/588" },
-  {
-    status: "partial",
-    issue: 23,
-    milestone: 14,
-    evidence: "erp4us-platform/pull/162",
-  },
-  { status: "partial", issue: 46, milestone: 5, evidence: "erp4us/pull/546" },
-  {
-    status: "partial",
-    issue: 51,
-    milestone: 15,
-    evidence: "erp4us-ui/pull/273",
-  },
-  { status: "planned", issue: 127, milestone: 16 },
-  { status: "planned", issue: 123, milestone: 17 },
-  { status: "planned", issue: 48, milestone: 18 },
-  { status: "planned", issue: 49, milestone: 19 },
-  { status: "planned", issue: 47, milestone: 20 },
-  { status: "planned", issue: 50, milestone: 21 },
-  { status: "planned", issue: 17, milestone: 22, evidence: "erp4us/pull/591" },
-  { status: "planned", issue: 239, milestone: 23 },
-  { status: "planned", issue: 189, milestone: 24 },
-];
-const roadmapRevision = "4cde9b8f3442dc4760fbe787b7574138357a4603";
-const roadmapSource = `${repo}/blob/${roadmapRevision}/ROADMAP.md`;
-const stageTitle = (index: number) =>
-  `${String(index + 1).padStart(2, "0")} · ${t(`road.stage.${index + 1}.title`)}`;
-const stageClasses = {
-  planned: "planned",
-  development: "active",
-  partial: "experimental",
-  accepted: "available",
-};
+const roadmapSteps = [
+  "active",
+  "experimental",
+  "experimental",
+  "experimental",
+  "experimental",
+  "experimental",
+  "experimental",
+  "experimental",
+  "planned",
+] as const;
 const knowledge = {
   title: t("knowledge.title"),
   intro: t("knowledge.intro"),
@@ -452,78 +415,33 @@ const knowledge = {
       </ul>
     )}
     {page === "roadmap" && (
-      <>
-        <section class="panel" aria-labelledby="functional-stages">
-          <h2 id="functional-stages">{t("road.stages.title")}</h2>
-          <p>{t("road.stages.note")}</p>
-          <p>
-            <a href={roadmapSource}>{t("road.stages.source")} ↗</a> ·{" "}
-            <a href={`${repo}/issues/322`}>{t("road.stages.mapping")} ↗</a>
-          </p>
-          <p class="section-note">{t("road.stages.legend")}</p>
-          <h3>{t("road.alpha3.title")}</h3>
-          <p>{t("road.alpha3.scope")}</p>
-          <a href={`${repo}/issues/387`}>{t("road.alpha3.tracker")} ↗</a>
-          <ol class="entry-list stage-grid">
-            {functionalStages.map(
-              ({ status, issue, milestone, evidence }, index) => (
-                <li>
-                  <h3>{stageTitle(index)}</h3>
-                  <p>
-                    <span class:list={["capability", stageClasses[status]]}>
-                      {t(`road.stage.status.${status}`)}
-                    </span>
-                  </p>
-                  <p>{t(`road.stage.${index + 1}.detail`)}</p>
-                  <a href={`${repo}/milestone/${milestone}`}>
-                    {t("road.stages.milestone")} ↗
-                  </a>
-                  {" · "}
-                  <a href={`${repo}/issues/${issue}`}>
-                    {t("road.stages.tracker")} #{issue} ↗
-                  </a>
-                  {evidence && (
-                    <>
-                      {" · "}
-                      <a href={`${organization}/${evidence}`}>
-                        {t("road.stages.evidence")} ↗
-                      </a>
-                    </>
-                  )}
-                </li>
-              ),
-            )}
-          </ol>
-        </section>
-        <details class="panel">
-          <summary>{t("road.workstreams.title")}</summary>
-          <p>{t("road.workstreams.note")}</p>
-          <ul class="entry-list">
-            {[
-              ["X01", 25],
-              ["X02", 8],
-              ["X03", 6],
-              ["X04", 26],
-            ].map(([key, milestone]) => (
-              <li>
-                <a href={`${repo}/milestone/${milestone}`}>
-                  {key} · {t(`road.workstream.${key}.title`)} ↗
-                </a>
-                <p>{t(`road.workstream.${key}.detail`)}</p>
-              </li>
-            ))}
-          </ul>
-          <p>
-            <a href={`${repo}/issues/16`}>{t("road.workflow")} ↗</a> ·{" "}
-            <a href={`${path(locale, "community")}#questions`}>
-              {t("nav.questions")} →
-            </a>
-          </p>
-          <p>
-            <a href={`${repo}/blob/main/ROADMAP.md`}>{t("source")} ↗</a>
-          </p>
-        </details>
-      </>
+      <section class="panel" aria-labelledby="first-goal">
+        <h2 id="first-goal">{t("road.goal.title")}</h2>
+        <p>{t("road.goal.intro")}</p>
+        <ol class="entry-list stage-grid">
+          {roadmapSteps.map((state, index) => (
+            <li>
+              <h3>
+                {index} · {t(`road.step.${index}.title`)}
+              </h3>
+              <p>
+                <span class:list={["capability", state]}>
+                  {t(`road.step.${index}.state`)}
+                </span>
+              </p>
+              <p>{t(`road.step.${index}.detail`)}</p>
+            </li>
+          ))}
+        </ol>
+        <h3>{t("road.later.title")}</h3>
+        <p>{t("road.later.text")}</p>
+        <p>
+          <a href={`${repo}/blob/main/ROADMAP.md`}>{t("road.source")} ↗</a> ·{" "}
+          <a href={`${path(locale, "community")}#questions`}>
+            {t("nav.questions")} →
+          </a>
+        </p>
+      </section>
     )}
     {page === "contribute" && (
       <>
@@ -611,7 +529,6 @@ const knowledge = {
         <section class="panel">
           <h2>{t("human.title")}</h2>
           <p>{t("human.intro")}</p>
-          <p class="section-note">{t("human.review")}</p>
           <p class="section-note">
             <a href={policies.agents}>{t("policy.agents")} ↗</a> ·{" "}
             <a href={path(locale, "devlog")}>{t("nav.devlog")} →</a>

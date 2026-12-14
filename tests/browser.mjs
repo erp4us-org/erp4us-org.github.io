@@ -193,11 +193,7 @@ try {
       }
       if (route === "/roadmap/") {
         const stages = page.locator(".stage-grid > li");
-        assert.equal(await stages.count(), 16);
-        assert.equal(
-          await stages.locator('a[href*="/erp4us/milestone/"]').count(),
-          16,
-        );
+        assert.equal(await stages.count(), 9);
       }
       const demos = page.locator("#proof-of-concept");
       assert.equal(await demos.count(), route === "/development/" ? 1 : 0);
