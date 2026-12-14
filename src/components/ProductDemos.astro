@@ -4,7 +4,6 @@ import { liveDemo, path, repo, translate, type Locale } from "../site";
 const { locale } = Astro.props as { locale: Locale };
 const t = (key: string) => translate(locale, `demos.${key}`);
 const recordings = [
-  { key: "workspace-search-v2", duration: "35 s" },
   { key: "manual-purchase-draft-v1", duration: "25 s" },
   { key: "novamotion-purchasing-v1", duration: "49 s" },
   { key: "novamotion-execution-v1", duration: "41 s" },
