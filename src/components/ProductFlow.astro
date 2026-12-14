@@ -1,0 +1,31 @@
+---
+import { organization, translate, type Locale } from "../site";
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+const { locale, class: className } = Astro.props;
+const t = (key: string) => translate(locale, key);
+const flowSteps = ["order", "material", "purchase", "production", "delivery"];
+---
+
+<figure class:list={["product-flow", className]}>
+  <h2>{t("product.flow.title")}</h2>
+  <ol class="flow-steps">
+    {flowSteps.map((step, index) => (
+      <li>
+        <span class="flow-number" aria-hidden="true">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <strong>{t(`product.flow.${step}`)}</strong>
+      </li>
+    ))}
+  </ol>
+  <figcaption>{t("product.flow.caption")}</figcaption>
+  <p>
+    <a href={`${organization}/erp4us-platform/pull/133`}>
+      {t("product.proof")} ↗
+    </a>
+  </p>
+</figure>

@@ -124,6 +124,20 @@ try {
           opposite,
         );
         await page.locator("#site-theme").selectOption("system");
+        assert.equal(
+          await page.evaluate(() => {
+            const flow = [...document.querySelectorAll(".product-flow")].filter(
+              (element) => element.checkVisibility(),
+            );
+            const search = document.querySelector("#central-search");
+            return flow.length === 1 &&
+              search.compareDocumentPosition(flow[0]) &
+                Node.DOCUMENT_POSITION_FOLLOWING
+              ? "search-first"
+              : "flow-first";
+          }),
+          width <= 760 ? "search-first" : "flow-first",
+        );
         const search = page.locator("#central-search");
         const stage = search.locator(".cs-stage");
         assert.equal(await stage.getAttribute("aria-hidden"), "true");
@@ -176,6 +190,14 @@ try {
         assert.match(text, /8 (reserved|reserviert)/);
         assert.match(text, /12 (missing|fehlen)/);
         assert.match(text, /120 (of|von) 160/);
+      }
+      if (route === "/roadmap/") {
+        const stages = page.locator(".stage-grid > li");
+        assert.equal(await stages.count(), 16);
+        assert.equal(
+          await stages.locator('a[href*="/erp4us/milestone/"]').count(),
+          16,
+        );
       }
       const demos = page.locator("#proof-of-concept");
       assert.equal(await demos.count(), route === "/development/" ? 1 : 0);

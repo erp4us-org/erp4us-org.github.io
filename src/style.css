@@ -561,6 +561,18 @@ header nav a.header-cta:hover {
   border-radius: var(--radius-lg);
   background: var(--accent-soft);
 }
+.product-flow.flow-narrow {
+  display: none;
+  margin-block-end: 1.25rem;
+}
+@media (max-width: 760px) {
+  .product-flow.flow-wide {
+    display: none;
+  }
+  .product-flow.flow-narrow {
+    display: block;
+  }
+}
 .flow-steps {
   display: grid;
   gap: 0.6rem;

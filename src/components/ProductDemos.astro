@@ -4,149 +4,39 @@ import { liveDemo, path, repo, translate, type Locale } from "../site";
 const { locale } = Astro.props as { locale: Locale };
 const t = (key: string) => translate(locale, `demos.${key}`);
 const recordings = [
-  {
-    key: "workspace-search-v2",
-    title:
-      locale === "de"
-        ? "Fehlertolerante Artikelsuche"
-        : "Typo-tolerant Article search",
-    duration: "35 s",
-  },
-  {
-    key: "manual-purchase-draft-v1",
-    title:
-      locale === "de"
-        ? "Einkaufsentwurf in natürlicher Sprache"
-        : "Natural-language purchase draft",
-    duration: "25 s",
-  },
-  {
-    key: "novamotion-purchasing-v1",
-    title:
-      locale === "de"
-        ? "NovaMotion: Einkauf und Wareneingangsstatus"
-        : "NovaMotion: purchasing and receipt status",
-    duration: "49 s",
-  },
-  {
-    key: "novamotion-execution-v1",
-    title:
-      locale === "de"
-        ? "NovaMotion: gespeicherte Fertigung und Versand"
-        : "NovaMotion: saved production and dispatch",
-    duration: "41 s",
-  },
-];
+  { key: "workspace-search-v2", duration: "35 s" },
+  { key: "manual-purchase-draft-v1", duration: "25 s" },
+  { key: "novamotion-purchasing-v1", duration: "49 s" },
+  { key: "novamotion-execution-v1", duration: "41 s" },
+].map((recording) => ({
+  ...recording,
+  title: t(`recording.${recording.key}`),
+}));
 const mediaRoot = "/demo-recordings";
 const roles = [
   { key: "viewer", account: "demo" },
   { key: "production", account: "production" },
 ];
-const de = locale === "de";
+// Bar lengths are relative to the largest value in each fictional scenario.
 const businessScenarios = [
-  {
-    title: de ? "Lagerbestand und Reichweite" : "Inventory and coverage",
-    prompt: de
-      ? "Reichen unsere Motoren für die nächsten Aufträge?"
-      : "Do we have enough motors for upcoming orders?",
-    issue: 126,
-    rows: [
-      {
-        label: de ? "Bedarf" : "Demand",
-        value: 100,
-        display: "100",
-        note: de ? "Stück benötigt" : "units required",
-      },
-      {
-        label: de ? "Zugeordnet" : "Allocated",
-        value: 64,
-        display: "64",
-        note: de
-          ? "Stück verfügbar für diese Aufträge"
-          : "units allocated to these orders",
-      },
-      {
-        label: de ? "Fehlmenge" : "Shortage",
-        value: 36,
-        display: "36",
-        note: de ? "Stück fehlen" : "units short",
-      },
-    ],
-    outcome: de
-      ? "20 weitere Stück sind bestellt, aber noch nicht eingegangen. Nach Eingang und Zuteilung verbleiben 16 Stück Fehlmenge. Prüfe Liefertermine und bereite einen Einkaufsentwurf vor."
-      : "20 more units are ordered but not received. After receipt and allocation, 16 units remain short. Review delivery dates and prepare a purchase draft.",
-  },
-  {
-    title: de ? "Kalkulation und Kostenprognose" : "Cost estimate and forecast",
-    prompt: de
-      ? "Was kostet uns der Auftrag am Ende?"
-      : "What will this job cost at completion?",
-    issue: 129,
-    rows: [
-      {
-        label: de ? "Freigegebener Plan" : "Approved baseline",
-        value: 88.5,
-        display: "10,000 EUR",
-        note: de ? "Ursprüngliche Kalkulation" : "original estimate",
-      },
-      {
-        label: de ? "Ist-Kosten" : "Actual cost",
-        value: 57.5,
-        display: "6,500 EUR",
-        note: de ? "Bisher angefallen" : "incurred to date",
-      },
-      {
-        label: de ? "Restprognose" : "Remaining forecast",
-        value: 42.5,
-        display: "4,800 EUR",
-        note: de
-          ? "Inklusive 2.000 EUR gebundener Kosten"
-          : "includes EUR 2,000 committed cost",
-      },
-      {
-        label: de ? "Endkostenprognose" : "Completion forecast",
-        value: 100,
-        display: "11,300 EUR",
-        note: "+13% vs. baseline",
-      },
-    ],
-    outcome: de
-      ? "Die Prognose liegt 1.300 EUR über Plan. Prüfe Materialpreise und Reststunden, bevor du den Auftrag neu kalkulierst. Gebundene Kosten werden nicht doppelt gezählt."
-      : "The forecast exceeds baseline by EUR 1,300. Review material prices and remaining hours before revising the estimate. Commitments are not counted twice.",
-  },
-  {
-    title: de ? "Ressourcen und Kapazitäten" : "Resource and capacity planning",
-    prompt: de
-      ? "Können wir den Auftrag nächste Woche fertigen?"
-      : "Can we manufacture this order next week?",
-    issue: 127,
-    rows: [
-      {
-        label: de ? "Prüfstand: bestehende Last" : "Test bench: existing load",
-        value: 90,
-        display: "36 / 40 h",
-        note: de ? "Geplante Belegung" : "scheduled load",
-      },
-      {
-        label: de ? "Zusätzlicher Bedarf" : "Additional demand",
-        value: 25,
-        display: "10 h",
-        note: de ? "6 Stunden fehlen" : "6-hour shortfall",
-      },
-      {
-        label: de ? "Fachpersonal" : "Qualified staff",
-        value: 70,
-        display: "28 / 40 h",
-        note: de
-          ? "12 Stunden frei; Qualifikation prüfen"
-          : "12 hours free; verify qualifications",
-      },
-    ],
-    outcome: de
-      ? "Der Prüfstand ist der Engpass. Schlage einen alternativen Termin vor und prüfe Prüfstand und qualifiziertes Personal gemeinsam. Es wird keine Ressource automatisch gebucht."
-      : "The test bench is the bottleneck. Propose another slot and check both bench and qualified staff availability. No resource is booked automatically.",
-  },
-];
+  { key: "inventory", issue: 126, values: [100, 64, 36] },
+  { key: "costing", issue: 129, values: [88.5, 57.5, 42.5, 100] },
+  { key: "capacity", issue: 127, values: [90, 25, 70] },
+].map(({ key, issue, values }) => {
+  const s = (part: string) => t(`scenario.${key}.${part}`);
+  return {
+    issue,
+    title: s("title"),
+    prompt: s("prompt"),
+    outcome: s("outcome"),
+    rows: values.map((value, index) => ({
+      value,
+      label: s(`row${index + 1}.label`),
+      display: s(`row${index + 1}.value`),
+      note: s(`row${index + 1}.note`),
+    })),
+  };
+});
 const scenarios = [
   { key: "search", issue: 126 },
   { key: "purchase", issue: 192 },
@@ -287,10 +177,10 @@ const scenarios = [
     <div class="prompt">{prompt}</div>
     <div class="demo-controls">
       <button type="button" class="demo-play" hidden>
-        {de ? "Analyse abspielen" : "Play analysis"}
+        {t("scenario.play")}
       </button>
       <button type="button" class="demo-pause" hidden>
-        {de ? "Pause" : "Pause"}
+        {t("scenario.pause")}
       </button>
     </div>
     <div class="demo-results">
@@ -307,9 +197,7 @@ const scenarios = [
         </div>
       ))}
       <div class="demo-outcome">
-        <strong>
-          {de ? "Nächster sinnvoller Schritt" : "Suggested next action"}
-        </strong>
+        <strong>{t("scenario.next")}</strong>
         <p>{outcome}</p>
       </div>
     </div>
