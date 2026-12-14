@@ -175,11 +175,7 @@ const scenarios = [
 </section>
 <section class="panel" id="recordings" aria-labelledby="recordings-title">
   <h2 id="recordings-title">{t("recordings.title")}</h2>
-  <p>
-    {locale === "de"
-      ? "Echte Angular-Oberfläche mit synthetischen Testdaten. Die Aufnahmen sind stumm und englisch beschriftet; sie zeigen keine live angebundenen ERP-Dienste. Einkaufs- und Fertigungsvideos lesen vorbereitete Vorgänge und lösen keine echten Buchungen aus."
-      : "Real Angular UI with synthetic browser fixtures. Silent recordings with English captions; not a live connected ERP. The purchasing and execution clips read prepared records and do not post live transactions."}
-  </p>
+  <p>{t("recordings.intro")}</p>
   <div class="recording-grid">
     {recordings.map(({ key, title, duration }) => (
       <article>
@@ -203,15 +199,15 @@ const scenarios = [
         </video>
         <p>
           <a href={`${mediaRoot}/${key}/walkthrough.webm`}>
-            {locale === "de" ? "Video direkt öffnen" : "Open video directly"}
+            {t("recordings.open")}
           </a>{" "}
           ·{" "}
           <a href={`${mediaRoot}/${key}/transcript.md`}>
-            {locale === "de" ? "Transkript" : "Transcript"}
+            {t("recordings.transcript")}
           </a>{" "}
           ·{" "}
           <a href={`${mediaRoot}/${key}/provenance.json`}>
-            {locale === "de" ? "Herkunft" : "Provenance"}
+            {t("recordings.provenance")}
           </a>
         </p>
       </article>

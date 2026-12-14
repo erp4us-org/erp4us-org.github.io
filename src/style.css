@@ -588,23 +588,6 @@ header nav a.header-cta:hover {
   background: var(--accent);
   font: 700 0.85rem var(--font-mono);
 }
-.product-capture {
-  display: grid;
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-  align-items: center;
-  gap: clamp(1rem, 3vw, 2.5rem);
-}
-.product-capture figure {
-  margin: 0;
-  min-width: 0;
-}
-.product-capture img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--edge);
-  border-radius: var(--radius);
-}
 .role-cards h3 {
   margin-block: 0 0.5rem;
 }
@@ -635,9 +618,4 @@ header nav a.header-cta:hover {
   display: inline-block;
   margin-block: 0.4rem;
   border: 1px solid var(--edge);
-}
-@media (max-width: 760px) {
-  .product-capture {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }

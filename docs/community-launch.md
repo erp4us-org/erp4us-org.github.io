@@ -27,3 +27,7 @@ Issue eligibility uses existing GitHub labels as the contract. `good first issue
 ## Verification
 
 The validation sequence in the README checks formatting, both catalogs, the collector, Astro/TypeScript, internal links, canonical and reciprocal language URLs, Open Graph assets, structured data, both RSS feeds, and sitemap coverage. Browser checks expect a local static build served at port 18746, or set `PREVIEW_URL`. Run `node tests/browser.mjs` with Playwright installed in a separate tooling environment (`PLAYWRIGHT_PATH` can point to its module). Optional `CHROME_PATH`, `AXE_PATH` (axe-core script), and `SCREENSHOT_DIR` enable system Chrome, automated WCAG checks and screenshots without changing production dependencies.
+
+## Central search showcase
+
+The home page animation (`src/components/CentralSearch.astro`) and the screenshot gallery on Demos illustrate the central Workspace search from draft [UI PR #287](https://github.com/erp4us-org/erp4us-ui/pull/287) at `718491d`. Both are labelled as in review, not on the default branch and not in the live demo. When the PR merges or the live demo includes it, update `central.status`, `central.eyebrow` and `central.screens.intro` in both catalogs and re-pin the source commit. Keep prose-to-filters (`central.planned.*`) labelled as planned until it ships. The animation uses synthetic data, is hidden from assistive technology behind an equivalent step list, pauses on request or when off screen, and does not autoplay with reduced motion.
