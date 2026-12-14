@@ -5,6 +5,7 @@ import ContributorWall from "../components/ContributorWall.astro";
 import Article from "../components/Article.astro";
 import AnswerFirst from "../components/AnswerFirst.astro";
 import CentralSearch from "../components/CentralSearch.astro";
+import LiveDemo from "../components/LiveDemo.astro";
 import CentralSearchScreenshots from "../components/CentralSearchScreenshots.astro";
 import ProductFlow from "../components/ProductFlow.astro";
 import TerminalDemos from "../components/TerminalDemos.astro";
@@ -283,8 +284,8 @@ const knowledge = {
     )}
     {page === "demos" && (
       <>
+        <LiveDemo {locale} />
         <CentralSearchScreenshots {locale} />
-        <DesignReferences {locale} />
         <ProductDemos {locale} />
       </>
     )}

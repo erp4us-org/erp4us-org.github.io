@@ -1,10 +1,9 @@
 ---
-import { liveDemo, path, repo, translate, type Locale } from "../site";
+import { path, repo, translate, type Locale } from "../site";
 
 const { locale } = Astro.props as { locale: Locale };
 const t = (key: string) => translate(locale, `demos.${key}`);
 const recordings = [
-  { key: "workspace-search-v2", duration: "35 s" },
   { key: "manual-purchase-draft-v1", duration: "25 s" },
   { key: "novamotion-purchasing-v1", duration: "49 s" },
   { key: "novamotion-execution-v1", duration: "41 s" },
@@ -13,10 +12,6 @@ const recordings = [
   title: t(`recording.${recording.key}`),
 }));
 const mediaRoot = "/demo-recordings";
-const roles = [
-  { key: "viewer", account: "demo" },
-  { key: "production", account: "production" },
-];
 // Bar lengths are relative to the largest value in each fictional scenario.
 const businessScenarios = [
   { key: "inventory", issue: 126, values: [100, 64, 36] },
@@ -44,25 +39,6 @@ const scenarios = [
 ] as const;
 ---
 
-<section class="panel live-demo" aria-labelledby="live-demo-title">
-  <h2 id="live-demo-title">{t("live.title")}</h2>
-  <p>{t("live.intro")}</p>
-  <div class="buttons">
-    <a href={liveDemo}>{t("live.open")} ↗</a>
-  </div>
-  <ul class="cards role-cards">
-    {roles.map(({ key, account }) => (
-      <li>
-        <h3>{t(`live.${key}`)}</h3>
-        <p>
-          <code>{`${account} / ${account}`}</code>
-        </p>
-        <p class="section-note">{t(`live.${key}.task`)}</p>
-      </li>
-    ))}
-  </ul>
-  <p class="section-note">{t("live.switch")}</p>
-</section>
 <section class="panel" id="recordings" aria-labelledby="recordings-title">
   <h2 id="recordings-title">{t("recordings.title")}</h2>
   <p>{t("recordings.intro")}</p>
