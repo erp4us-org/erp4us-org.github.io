@@ -4,6 +4,9 @@ import ProjectData from "../components/ProjectData.astro";
 import ContributorWall from "../components/ContributorWall.astro";
 import Article from "../components/Article.astro";
 import AnswerFirst from "../components/AnswerFirst.astro";
+import CentralSearch from "../components/CentralSearch.astro";
+import CentralSearchScreenshots from "../components/CentralSearchScreenshots.astro";
+import ProductFlow from "../components/ProductFlow.astro";
 import TerminalDemos from "../components/TerminalDemos.astro";
 import ProductDemos from "../components/ProductDemos.astro";
 import DesignReferences from "../components/DesignReferences.astro";
@@ -79,9 +82,6 @@ const t = (key: string) => translate(locale, key);
 const group = (g: string) =>
   Object.keys(catalogs.en).filter((key) => key.startsWith(`${g}.`));
 const home = page === "home";
-const flowSteps = ["order", "material", "purchase", "production", "delivery"];
-const captureProvenance =
-  "https://github.com/erp4us-org/erp4us-ui/tree/07b8b70a4d5eeff22ec2d7ed48c10b6985058c50/docs/ui-evidence/161";
 const title = t(
   home ? "hero" : page === "contribute" ? "founding.title" : `nav.${page}`,
 );
@@ -92,26 +92,42 @@ const entries = page === "devlog" ? await posts(locale) : [];
 const functionalStages: {
   status: "planned" | "development" | "partial" | "accepted";
   issue: number;
+  milestone: number;
   evidence?: string;
 }[] = [
-  { status: "development", issue: 42, evidence: "erp4us-sdk/pull/119" },
-  { status: "partial", issue: 39, evidence: "erp4us/pull/551" },
-  { status: "partial", issue: 24, evidence: "erp4us/pull/548" },
-  { status: "partial", issue: 27, evidence: "erp4us/pull/120" },
-  { status: "partial", issue: 23, evidence: "erp4us-platform/pull/162" },
-  { status: "partial", issue: 46, evidence: "erp4us/pull/546" },
-  { status: "partial", issue: 51, evidence: "erp4us-platform/pull/166" },
-  { status: "planned", issue: 127 },
-  { status: "planned", issue: 123 },
-  { status: "planned", issue: 48 },
-  { status: "planned", issue: 49 },
-  { status: "planned", issue: 47 },
-  { status: "planned", issue: 50 },
-  { status: "planned", issue: 17 },
-  { status: "planned", issue: 239 },
-  { status: "planned", issue: 189 },
+  {
+    status: "development",
+    issue: 42,
+    milestone: 10,
+    evidence: "erp4us-sdk/pull/119",
+  },
+  { status: "partial", issue: 39, milestone: 11, evidence: "erp4us/pull/551" },
+  { status: "partial", issue: 24, milestone: 12, evidence: "erp4us/pull/548" },
+  { status: "partial", issue: 27, milestone: 13, evidence: "erp4us/pull/588" },
+  {
+    status: "partial",
+    issue: 23,
+    milestone: 14,
+    evidence: "erp4us-platform/pull/162",
+  },
+  { status: "partial", issue: 46, milestone: 5, evidence: "erp4us/pull/546" },
+  {
+    status: "partial",
+    issue: 51,
+    milestone: 15,
+    evidence: "erp4us-ui/pull/273",
+  },
+  { status: "planned", issue: 127, milestone: 16 },
+  { status: "planned", issue: 123, milestone: 17 },
+  { status: "planned", issue: 48, milestone: 18 },
+  { status: "planned", issue: 49, milestone: 19 },
+  { status: "planned", issue: 47, milestone: 20 },
+  { status: "planned", issue: 50, milestone: 21 },
+  { status: "planned", issue: 17, milestone: 22, evidence: "erp4us/pull/591" },
+  { status: "planned", issue: 239, milestone: 23 },
+  { status: "planned", issue: 189, milestone: 24 },
 ];
-const roadmapRevision = "220d70d0650643e3641ca7a4f4b37f1f51ececa6";
+const roadmapRevision = "4cde9b8f3442dc4760fbe787b7574138357a4603";
 const roadmapSource = `${repo}/blob/${roadmapRevision}/ROADMAP.md`;
 const stageTitle = (index: number) =>
   `${String(index + 1).padStart(2, "0")} · ${t(`road.stage.${index + 1}.title`)}`;
@@ -121,64 +137,19 @@ const stageClasses = {
   partial: "experimental",
   accepted: "available",
 };
-const knowledge =
-  locale === "de"
-    ? {
-        title: "Architektur und Wissensanbindung",
-        intro:
-          "Zielbild: Die Geschäftsfunktionen bleiben auch ohne KI nutzbar. Die Wissensanbindung ist ein Vorschlag, keine bereits verfügbare Funktion.",
-        flow: "Logischer Datenfluss (Zielbild)",
-        layers: [
-          "Angular · REST · MCP · E-Mail und Dokumente",
-          "API / Agent Gateway · OIDC · Mandant und Berechtigungen",
-          "Intent / Solution Routing: autorisierte Funktionen und optionaler Wissenszugang",
-        ],
-        branches: [
-          {
-            title: "ERP-Daten und Funktionen",
-            state: "Entwicklungsbaselines vorhanden",
-            detail: "Rust · MongoDB · NATS / JetStream",
-            note: "S3-kompatible Dokumentablage: ausgewählte Technologie. Geschäftsdaten bleiben im zuständigen Service.",
-          },
-          {
-            title: "Optionale KI und Wissensquellen",
-            state: "Vorgeschlagene Erweiterung",
-            detail:
-              "Unabhängige Modellprofile (lokal, extern, OpenAI-kompatibel oder LiteLLM) und mehrere RAG-Profile (REST / MCP).",
-            note: "DMS, Wiki, Altdaten und Dokumente → Connectoren → abgeleitete Such-/Vektorindizes. Quellen und Zugriffsrechte bleiben nachvollziehbar.",
-          },
-        ],
-        authority:
-          "Aktuelle Bestände und Preise kommen weiterhin aus autorisierten ERP-Funktionen; ein RAG-Index ersetzt keine führende Datenquelle.",
-      }
-    : {
-        title: "Architecture and knowledge connectivity",
-        intro:
-          "Target architecture: business functions work without AI. Knowledge connectivity is proposed, not currently available.",
-        flow: "Logical data flow (target)",
-        layers: [
-          "Angular · REST · MCP · email and documents",
-          "API / Agent Gateway · OIDC · tenant and authorization",
-          "Intent / solution routing: authorized functions and optional knowledge retrieval",
-        ],
-        branches: [
-          {
-            title: "ERP data and functions",
-            state: "Development baselines exist",
-            detail: "Rust · MongoDB · NATS / JetStream",
-            note: "S3-compatible document storage: selected technology. Business records remain with their owning service.",
-          },
-          {
-            title: "Optional AI and knowledge sources",
-            state: "Proposed extension",
-            detail:
-              "Independent model profiles (local, external, OpenAI-compatible or LiteLLM) and multiple RAG profiles (REST / MCP).",
-            note: "DMS, wiki, legacy data and documents → connectors → derived search/vector indexes. Sources and access rights remain traceable.",
-          },
-        ],
-        authority:
-          "Current stock and prices still come from authorized ERP functions; a RAG index never replaces a system of record.",
-      };
+const knowledge = {
+  title: t("knowledge.title"),
+  intro: t("knowledge.intro"),
+  flow: t("knowledge.flow"),
+  layers: [1, 2, 3].map((layer) => t(`knowledge.layer.${layer}`)),
+  branches: ["erp", "ai"].map((branch) => ({
+    title: t(`knowledge.${branch}.title`),
+    state: t(`knowledge.${branch}.state`),
+    detail: t(`knowledge.${branch}.detail`),
+    note: t(`knowledge.${branch}.note`),
+  })),
+  authority: t("knowledge.authority"),
+};
 ---
 
 {entry ? (
@@ -204,57 +175,14 @@ const knowledge =
           </>
         )}
       </div>
-      {home && (
-        <figure class="product-flow">
-          <h2>{t("product.flow.title")}</h2>
-          <ol class="flow-steps">
-            {flowSteps.map((step, index) => (
-              <li>
-                <span class="flow-number" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <strong>{t(`product.flow.${step}`)}</strong>
-              </li>
-            ))}
-          </ol>
-          <figcaption>{t("product.flow.caption")}</figcaption>
-          <p>
-            <a href={`${organization}/erp4us-platform/pull/133`}>
-              {t("product.proof")} ↗
-            </a>
-          </p>
-        </figure>
-      )}
+      {home && <ProductFlow {locale} class="flow-wide" />}
     </section>
 
     {home && (
       <>
-        <section class="panel product-capture" aria-labelledby="capture-title">
-          <div>
-            <h2 id="capture-title">{t("product.capture.title")}</h2>
-            <p>{t("product.capture.caption")}</p>
-            <p class="section-note">
-              <a href={`${path(locale, "demos")}#recordings`}>
-                {t("product.capture.link")} →
-              </a>
-            </p>
-            <div class="buttons">
-              <a href={liveDemo}>{t("product.launch")} ↗</a>
-            </div>
-          </div>
-          <figure>
-            <img
-              src="/ui-evidence/2026-12-09/global-search.png"
-              alt={t("product.capture.alt")}
-              width="1440"
-              height="900"
-              loading="lazy"
-            />
-            <figcaption>
-              <a href={captureProvenance}>UI c36a80fd · 2026-12-09 ↗</a>
-            </figcaption>
-          </figure>
-        </section>
+        <CentralSearch {locale} />
+        {/* On narrow screens the showcase precedes the process card; only one copy is rendered visibly. */}
+        <ProductFlow {locale} class="flow-narrow" />
         <section class="panel" aria-labelledby="showcase-title">
           <h2 id="showcase-title">{t("showcase.start")}</h2>
           <ul class="cards">
@@ -355,6 +283,7 @@ const knowledge =
     )}
     {page === "demos" && (
       <>
+        <CentralSearchScreenshots {locale} />
         <DesignReferences {locale} />
         <ProductDemos {locale} />
       </>
@@ -390,19 +319,21 @@ const knowledge =
           <ul>
             <li>
               <a href={`${repo}/blob/main/docs/architecture/baseline.md`}>
-                Architecture baseline ↗
+                {t("architecture.link.baseline")} ↗
               </a>
             </li>
             <li>
               <a href={`${repo}/blob/main/docs/architecture/technology.md`}>
-                Technology stack ↗
+                {t("architecture.link.technology")} ↗
               </a>
             </li>
             <li>
-              <a href={`${repo}/issues/235`}>Model RFC #235 ↗</a>
+              <a href={`${repo}/issues/235`}>
+                {t("architecture.link.model")} ↗
+              </a>
             </li>
             <li>
-              <a href={`${repo}/issues/248`}>RAG RFC #248 ↗</a>
+              <a href={`${repo}/issues/248`}>{t("architecture.link.rag")} ↗</a>
             </li>
           </ul>
         </section>
@@ -456,20 +387,26 @@ const knowledge =
           <h3>{t("stack.local")}</h3>
           <p>{t("stack.localNote")}</p>
           <ul class="cards">
-            {["angular", "rust", "mongodb", "contracts", "compose", "nats"].map(
-              (key) => (
-                <li>
-                  <strong>{t(`stack.${key}.name`)}</strong>
-                  <p>{t(`stack.${key}.detail`)}</p>
-                </li>
-              ),
-            )}
+            {[
+              "angular",
+              "rust",
+              "mongodb",
+              "contracts",
+              "compose",
+              "nats",
+              "identity",
+            ].map((key) => (
+              <li>
+                <strong>{t(`stack.${key}.name`)}</strong>
+                <p>{t(`stack.${key}.detail`)}</p>
+              </li>
+            ))}
           </ul>
           <h3>{t("active")}</h3>
           <p>{t("stack.activeNote")}</p>
           <h3>{t("stack.planned")}</h3>
           <ul class="cards">
-            {["identity", "storage", "kubernetes", "mcp"].map((key) => (
+            {["storage", "kubernetes", "mcp"].map((key) => (
               <li>
                 <strong>{t(`stack.${key}.name`)}</strong>
                 <p>{t(`stack.${key}.detail`)}</p>
@@ -527,28 +464,34 @@ const knowledge =
           <p>{t("road.alpha3.scope")}</p>
           <a href={`${repo}/issues/387`}>{t("road.alpha3.tracker")} ↗</a>
           <ol class="entry-list stage-grid">
-            {functionalStages.map(({ status, issue, evidence }, index) => (
-              <li>
-                <h3>{stageTitle(index)}</h3>
-                <p>
-                  <span class:list={["capability", stageClasses[status]]}>
-                    {t(`road.stage.status.${status}`)}
-                  </span>
-                </p>
-                <p>{t(`road.stage.${index + 1}.detail`)}</p>
-                <a href={`${repo}/issues/${issue}`}>
-                  {t("road.stages.tracker")} #{issue} ↗
-                </a>
-                {evidence && (
-                  <>
-                    {" · "}
-                    <a href={`${organization}/${evidence}`}>
-                      {t("road.stages.evidence")} ↗
-                    </a>
-                  </>
-                )}
-              </li>
-            ))}
+            {functionalStages.map(
+              ({ status, issue, milestone, evidence }, index) => (
+                <li>
+                  <h3>{stageTitle(index)}</h3>
+                  <p>
+                    <span class:list={["capability", stageClasses[status]]}>
+                      {t(`road.stage.status.${status}`)}
+                    </span>
+                  </p>
+                  <p>{t(`road.stage.${index + 1}.detail`)}</p>
+                  <a href={`${repo}/milestone/${milestone}`}>
+                    {t("road.stages.milestone")} ↗
+                  </a>
+                  {" · "}
+                  <a href={`${repo}/issues/${issue}`}>
+                    {t("road.stages.tracker")} #{issue} ↗
+                  </a>
+                  {evidence && (
+                    <>
+                      {" · "}
+                      <a href={`${organization}/${evidence}`}>
+                        {t("road.stages.evidence")} ↗
+                      </a>
+                    </>
+                  )}
+                </li>
+              ),
+            )}
           </ol>
         </section>
         <details class="panel">

@@ -1,0 +1,78 @@
+---
+import { translate, type Locale } from "../site";
+
+const { locale } = Astro.props as { locale: Locale };
+const t = (key: string) => translate(locale, `central.screens.${key}`);
+const root = "/ui-evidence/2026-12-14-central-search";
+const source =
+  "https://github.com/erp4us-org/erp4us-ui/tree/718491d4e300587a5288833fcee2c25c500a71c6/docs/ui-evidence/central-search";
+const shots = [
+  { file: "start-page", width: 1440, height: 900 },
+  { file: "sales-page-scope", width: 1440, height: 900 },
+  { file: "sales-applied", width: 1440, height: 900 },
+  { file: "preview-dark", width: 1440, height: 900 },
+  { file: "conversation", width: 1440, height: 900 },
+  { file: "mobile", width: 390, height: 844 },
+];
+---
+
+<section
+  class="panel"
+  id="central-search-screenshots"
+  aria-labelledby="central-search-screenshots-title"
+>
+  <h2 id="central-search-screenshots-title">{t("title")}</h2>
+  <p>{t("intro")}</p>
+  <div class="shot-grid">
+    {shots.map(({ file, width, height }) => (
+      <figure class:list={{ narrow: width < height }}>
+        <a href={`${root}/${file}.webp`}>
+          <img
+            src={`${root}/${file}.webp`}
+            alt={t(`${file}.alt`)}
+            {width}
+            {height}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <figcaption>{t(file)}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <p class="section-note">
+    <a href={source}>{t("source")} ↗</a> ·{" "}
+    <a href="https://github.com/erp4us-org/erp4us-ui/pull/287">
+      {translate(locale, "central.link.pr")} ↗
+    </a>
+  </p>
+</section>
+
+<style>
+  .shot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.25rem;
+    margin-block-start: 1.25rem;
+  }
+  figure {
+    margin: 0;
+    min-width: 0;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius-sm);
+  }
+  .narrow img {
+    width: auto;
+    max-width: 100%;
+    max-height: 22rem;
+    margin-inline: auto;
+  }
+  figcaption {
+    margin-block-start: 0.5rem;
+  }
+</style>

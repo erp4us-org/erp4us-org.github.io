@@ -124,6 +124,53 @@ try {
           opposite,
         );
         await page.locator("#site-theme").selectOption("system");
+        assert.equal(
+          await page.evaluate(() => {
+            const flow = [...document.querySelectorAll(".product-flow")].filter(
+              (element) => element.checkVisibility(),
+            );
+            const search = document.querySelector("#central-search");
+            return flow.length === 1 &&
+              search.compareDocumentPosition(flow[0]) &
+                Node.DOCUMENT_POSITION_FOLLOWING
+              ? "search-first"
+              : "flow-first";
+          }),
+          width <= 760 ? "search-first" : "flow-first",
+        );
+        const search = page.locator("#central-search");
+        const stage = search.locator(".cs-stage");
+        assert.equal(await stage.getAttribute("aria-hidden"), "true");
+        assert.equal(
+          await stage.locator("a, button, input, [tabindex]").count(),
+          0,
+        );
+        assert.equal(await search.locator(".cs-steps ol button").count(), 5);
+        const toggle = search.locator(".cs-toggle");
+        if (width <= 390) {
+          assert.match(await toggle.innerText(), /Play|abspielen/);
+          assert.equal(await stage.getAttribute("data-scene"), "find");
+        } else {
+          await stage.scrollIntoViewIfNeeded();
+          await page.waitForFunction(
+            () => document.querySelector(".cs-stage").dataset.scene !== "home",
+            undefined,
+            { timeout: 10000 },
+          );
+          await toggle.click();
+          assert.match(await toggle.innerText(), /Play|abspielen/);
+          const scene = await stage.getAttribute("data-scene");
+          await page.waitForTimeout(3000);
+          assert.equal(await stage.getAttribute("data-scene"), scene);
+        }
+        await search.locator(".cs-steps ol button").nth(4).click();
+        assert.equal(await stage.getAttribute("data-scene"), "talk");
+        assert.equal(
+          await search
+            .locator('.cs-steps ol button[aria-current="step"]')
+            .getAttribute("data-step"),
+          "4",
+        );
       }
       if (route === "/vision/") {
         const mockup = page.locator("#answer-first figure");
@@ -143,6 +190,14 @@ try {
         assert.match(text, /8 (reserved|reserviert)/);
         assert.match(text, /12 (missing|fehlen)/);
         assert.match(text, /120 (of|von) 160/);
+      }
+      if (route === "/roadmap/") {
+        const stages = page.locator(".stage-grid > li");
+        assert.equal(await stages.count(), 16);
+        assert.equal(
+          await stages.locator('a[href*="/erp4us/milestone/"]').count(),
+          16,
+        );
       }
       const demos = page.locator("#proof-of-concept");
       assert.equal(await demos.count(), route === "/development/" ? 1 : 0);
@@ -255,7 +310,7 @@ try {
       );
       assert.ok(await search.locator(".walkthrough-pause").isDisabled());
       const recordings = page.locator("#recordings video");
-      assert.equal(await recordings.count(), 2);
+      assert.equal(await recordings.count(), 4);
       for (const recording of await recordings.all()) {
         await recording.evaluate(async (player) => {
           await player.play();

@@ -1,5 +1,5 @@
 ---
-import { translate, type Locale } from "../site";
+import { path, translate, type Locale } from "../site";
 
 const { locale } = Astro.props as { locale: Locale };
 const t = (key: string) => translate(locale, `vision.answerFirst.${key}`);
@@ -21,6 +21,10 @@ const examples = [
   <h2 id="answer-first-title">{t("title")}</h2>
   <p class="lead">{t("intro")}</p>
   <p class="section-note">{t("workspace")}</p>
+  <p class="section-note">
+    {t("current")}{" "}
+    <a href={`${path(locale, "home")}#central-search`}>{t("currentLink")} →</a>
+  </p>
   <figure class="preview section-note">
     <figcaption>{t("example")}</figcaption>
     <div class="query">

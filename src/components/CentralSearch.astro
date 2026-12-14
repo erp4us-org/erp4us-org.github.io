@@ -1,0 +1,1304 @@
+---
+import { path, translate, type Locale } from "../site";
+
+const { locale } = Astro.props as { locale: Locale };
+const t = (key: string) => translate(locale, `central.${key}`);
+const ui = (key: string) => t(`ui.${key}`);
+// Draft UI PR whose behaviour and screenshots this illustration follows.
+const pullRequest = "https://github.com/erp4us-org/erp4us-ui/pull/287";
+const proposal =
+  "https://github.com/erp4us-org/erp4us-ui/blob/718491d4e300587a5288833fcee2c25c500a71c6/docs/owner-interface-requests.md#10-search-filters-from-prose-registry-workspace-gateway-erp4us235-248";
+const icons: Record<string, string> = {
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  back: '<path d="m12 19-7-7 7-7M19 12H5"/>',
+  close: '<path d="M18 6 6 18M6 6l12 12"/>',
+  user: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M7 19a5 5 0 0 1 10 0"/>',
+  grid: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
+  package:
+    '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',
+  building:
+    '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/>',
+  factory: '<path d="M3 21V9l6 4V9l6 4V5h6v16z"/>',
+  clipboard:
+    '<rect x="6" y="4" width="12" height="17" rx="1.5"/><path d="M9 4V3h6v1M9 10h6m-6 4h6"/>',
+  cart: '<circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M3 4h2l2.5 11h11l2-8H6.5"/>',
+  filter: '<path d="M21 4H3l7 8.5V19l4 2v-8.5z"/>',
+  sparkles:
+    '<path d="m11 3 1.8 4.7L17.5 9.5l-4.7 1.8L11 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="m18.5 14 .8 2 2 .7-2 .8-.8 2-.7-2-2-.8 2-.7z"/>',
+};
+const articles = [1, 2, 3].map((series) => ({
+  sku: `NM2-AUT-${String(series * 4 - 1).padStart(5, "0")}`,
+  name: `Absolute encoder kit for gantry positioning — Series ${String(series).padStart(3, "0")}`,
+}));
+const partners = [
+  { name: "Blue Glen Packaging Systems GmbH", code: "NM2-AUT-CUSTOMER-022" },
+  { name: "Blue Glen Motion Controls GmbH", code: "NM2-AUT-SUPPLIER-022" },
+];
+const orders = [
+  ["SO-00000022", partners[0]!.name, partners[0]!.code, "EUR 5,160.00"],
+  [
+    "SO-00000024",
+    "Blue Ridge Packaging Systems GmbH",
+    "NM2-AUT-CUSTOMER-024",
+    "EUR 7,740.00",
+  ],
+  [
+    "SO-00000031",
+    "Cedar Harbor Packaging Systems GmbH",
+    "NM2-AUT-CUSTOMER-031",
+    "EUR 3,870.00",
+  ],
+];
+const rail = [
+  ["grid", "workspace", "rail-home"],
+  ["package", "masterData", ""],
+  ["building", "warehouses", ""],
+  ["factory", "manufacturing", ""],
+  ["clipboard", "purchase", ""],
+  ["cart", "sales", "rail-sales"],
+] as const;
+const queries = {
+  find: "encoder",
+  page: "Blue Glen",
+  ask: ui("question"),
+};
+const steps = [1, 2, 3, 4, 5];
+---
+
+<section
+  class="panel central-search"
+  id="central-search"
+  aria-labelledby="central-search-title"
+>
+  <div class="cs-layout">
+    <div class="cs-intro">
+      <p class="eyebrow">{t("eyebrow")}</p>
+      <h2 id="central-search-title">{t("title")}</h2>
+      <p class="lead">{t("intro")}</p>
+      <p class="section-note cs-status">
+        <span class="capability active">{translate(locale, "active")}</span>
+        {t("status")}
+      </p>
+    </div>
+    <figure class="cs-figure">
+      <div
+        class="cs-stage"
+        aria-hidden="true"
+        data-scene="find"
+        data-bg="home"
+        data-phase="results"
+        data-sel="0"
+        data-queries={JSON.stringify(queries)}
+      >
+        <div class="cs-app">
+          <div class="cs-top">
+            <span class="cs-brand">
+              <img src="/brand/symbol.svg" alt="" width="20" height="20" />
+              <span>
+                erp<b>4</b>us
+              </span>
+            </span>
+            <span class="cs-trigger">
+              <svg viewBox="0 0 24 24" set:html={icons.search} />
+              <span class="cs-trigger-text">{ui("pagePlaceholder")}</span>
+              <kbd class="cs-key-k">Ctrl K</kbd>
+            </span>
+            <span class="cs-user">
+              <svg viewBox="0 0 24 24" set:html={icons.user} />
+            </span>
+          </div>
+          <div class="cs-main">
+            <div class="cs-rail">
+              {rail.map(([icon, label, state]) => (
+                <span class={state}>
+                  <svg viewBox="0 0 24 24" set:html={icons[icon]} />
+                  <span>{ui(label)}</span>
+                </span>
+              ))}
+            </div>
+            <div class="cs-page cs-home">
+              <strong class="cs-home-title">{ui("homeTitle")}</strong>
+              <span class="cs-muted">{ui("homeIntro")}</span>
+              <span class="cs-home-field">
+                <svg viewBox="0 0 24 24" set:html={icons.search} />
+                <span>{ui("placeholder")}</span>
+                <kbd class="cs-key-slash">/</kbd>
+              </span>
+              <span class="cs-recent">
+                <span class="cs-muted">{ui("recent")}</span>
+                <span class="cs-pill">{queries.find}</span>
+                <span class="cs-pill">{queries.page}</span>
+              </span>
+            </div>
+            <div class="cs-page cs-sales">
+              <strong class="cs-page-title">{ui("sales")}</strong>
+              <div class="cs-card">
+                <strong>{ui("savedOrders")}</strong>
+                <span class="cs-chip">
+                  <svg viewBox="0 0 24 24" set:html={icons.close} />
+                  {ui("customer")}: {partners[0]!.name}
+                </span>
+                <div class="cs-table">
+                  <span class="cs-th">{ui("customer")}</span>
+                  <span class="cs-th cs-total">{ui("total")}</span>
+                  <span class="cs-th">{ui("status")}</span>
+                  {orders.map(([number, name, code, total], index) => (
+                    <>
+                      <span class:list={["cs-td", { "cs-other": index > 0 }]}>
+                        <b>{number}</b>
+                        <span>{name}</span>
+                        <small>{code}</small>
+                      </span>
+                      <span
+                        class:list={[
+                          "cs-td cs-total",
+                          { "cs-other": index > 0 },
+                        ]}
+                      >
+                        {total}
+                      </span>
+                      <span class:list={["cs-td", { "cs-other": index > 0 }]}>
+                        <span class="cs-badge">{ui("confirmed")}</span>
+                      </span>
+                    </>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cs-dim"></div>
+        <div class="cs-center">
+          <div class="cs-head">
+            <svg class="cs-lead" viewBox="0 0 24 24" set:html={icons.search} />
+            <svg class="cs-back" viewBox="0 0 24 24" set:html={icons.back} />
+            <span class="cs-scope cs-scope-page">
+              {ui("sales")}
+              <svg viewBox="0 0 24 24" set:html={icons.close} />
+            </span>
+            <span class="cs-scope cs-scope-talk">
+              <svg viewBox="0 0 24 24" set:html={icons.sparkles} />
+              {ui("conversation")}
+            </span>
+            <span class="cs-input">
+              <span class="cs-query">{queries.find}</span>
+              <span class="cs-caret"></span>
+            </span>
+            <kbd>Esc</kbd>
+          </div>
+          <div class="cs-body">
+            <div class="cs-results">
+              <div class="cs-group cs-for-find">
+                <span class="cs-group-title">
+                  {ui("products")} · {ui("more")}
+                </span>
+                {articles.map(({ sku, name }, index) => (
+                  <span class={`cs-option cs-opt-${index}`}>
+                    <span class="cs-icon">
+                      <svg viewBox="0 0 24 24" set:html={icons.package} />
+                    </span>
+                    <span class="cs-option-text">
+                      <span>{sku}</span>
+                      <small>{name}</small>
+                    </span>
+                    <span class="cs-enter">↵</span>
+                  </span>
+                ))}
+              </div>
+              <div class="cs-group cs-for-page cs-filters">
+                <span class="cs-group-title">{ui("filterPage")}</span>
+                <span class="cs-filter-row">
+                  <span class="cs-select">
+                    <small>{ui("searchBy")}</small>
+                    <span>{ui("customerField")} ▾</span>
+                  </span>
+                  <span class="cs-button">
+                    <svg viewBox="0 0 24 24" set:html={icons.filter} />
+                    {ui("apply")}
+                  </span>
+                </span>
+              </div>
+              <div class="cs-group cs-for-page">
+                <span class="cs-group-title">{ui("onPage")}</span>
+                <span class="cs-option cs-opt-0">
+                  <span class="cs-icon">
+                    <svg viewBox="0 0 24 24" set:html={icons.filter} />
+                  </span>
+                  <span class="cs-option-text">
+                    <span>
+                      {ui("searchFor")} “{queries.page}”
+                    </span>
+                    <small>{ui("sales")}</small>
+                  </span>
+                  <span class="cs-enter">↵</span>
+                </span>
+              </div>
+              <div class="cs-group cs-for-page">
+                <span class="cs-group-title">{ui("partners")}</span>
+                {partners.map(({ name, code }) => (
+                  <span class="cs-option">
+                    <span class="cs-icon">
+                      <svg viewBox="0 0 24 24" set:html={icons.building} />
+                    </span>
+                    <span class="cs-option-text">
+                      <span>{name}</span>
+                      <small>{code}</small>
+                    </span>
+                  </span>
+                ))}
+              </div>
+              <div class="cs-group cs-for-ask">
+                <span class="cs-group-title">{ui("ask")}</span>
+                <span class="cs-option cs-opt-0">
+                  <span class="cs-icon">
+                    <svg viewBox="0 0 24 24" set:html={icons.sparkles} />
+                  </span>
+                  <span class="cs-option-text">
+                    <span>
+                      {ui("askAssistant")} “{queries.ask}”
+                    </span>
+                  </span>
+                  <span class="cs-enter">↵</span>
+                </span>
+              </div>
+              <div class="cs-turn cs-for-talk">
+                <strong>{queries.ask}</strong>
+                <span>{ui("answer")}</span>
+                <span class="cs-group-title">{ui("evidence")}</span>
+                <span class="cs-link">
+                  {partners[1]!.code} — {partners[1]!.name}
+                </span>
+                <span class="cs-link">
+                  {articles[0]!.sku} — {articles[0]!.name}
+                </span>
+                <span class="cs-link">
+                  {articles[1]!.sku} — {articles[1]!.name}
+                </span>
+              </div>
+            </div>
+            <div class="cs-preview">
+              {articles.slice(0, 2).map(({ sku, name }, index) => (
+                <span class={`cs-preview-item cs-preview-${index}`}>
+                  <span class="cs-group-title">{ui("article")}</span>
+                  <strong>{name}</strong>
+                  <span class="cs-muted">{sku}</span>
+                  <span class="cs-actions">
+                    <span class="cs-button cs-primary">{ui("open")}</span>
+                    <span class="cs-button">{ui("bom")}</span>
+                    <span class="cs-button">{ui("whereUsed")}</span>
+                  </span>
+                </span>
+              ))}
+            </div>
+          </div>
+          <div class="cs-foot">
+            <span class="cs-keys">
+              <kbd>↑</kbd>
+              <kbd>↓</kbd>
+              {ui("select")}
+            </span>
+            <span class="cs-keys">
+              <kbd>↵</kbd> {ui("openKey")}
+            </span>
+            <span class="cs-keys">
+              <kbd>Esc</kbd> {ui("back")}
+            </span>
+            <span class="cs-verified">{ui("verified")}</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>{t("caption")}</figcaption>
+    </figure>
+  </div>
+  <div class="cs-steps">
+    <div class="cs-steps-head">
+      <h3 id="central-search-steps">{t("steps")}</h3>
+      <button
+        type="button"
+        class="cs-toggle"
+        data-pause={t("pause")}
+        data-play={t("play")}
+        hidden
+      >
+        {t("play")}
+      </button>
+    </div>
+    <ol aria-labelledby="central-search-steps">
+      {steps.map((step) => (
+        <li>
+          <button
+            type="button"
+            data-step={step - 1}
+            aria-current={step === 2 ? "step" : undefined}
+          >
+            <span class="cs-step-number" aria-hidden="true">
+              {String(step).padStart(2, "0")}
+            </span>
+            <span>{t(`step.${step}`)}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <ul class="cards cs-points">
+    {["one", "page", "preview", "ask", "noai"].map((key) => (
+      <li>
+        <h3>{t(`point.${key}.title`)}</h3>
+        <p>{t(`point.${key}.text`)}</p>
+      </li>
+    ))}
+  </ul>
+  <div class="cs-planned">
+    <p>
+      <span class="capability planned">{translate(locale, "planned")}</span>
+      <strong>{t("planned.title")}</strong>
+    </p>
+    <p>{t("planned.text")}</p>
+  </div>
+  <p class="section-note cs-links">
+    <a href={pullRequest}>{t("link.pr")} ↗</a>
+    <a href={`${path(locale, "demos")}#central-search-screenshots`}>
+      {t("link.screens")} →
+    </a>
+    <a href={`${path(locale, "vision")}#answer-first`}>{t("link.vision")} →</a>
+    <a href={proposal}>{t("link.proposal")} ↗</a>
+  </p>
+</section>
+
+<script>
+  type Scene = "home" | "find" | "page" | "chip" | "ask" | "talk";
+  type Action = {
+    wait: number;
+    scene?: Scene;
+    phase?: string;
+    sel?: string;
+    type?: "find" | "page" | "ask";
+    clear?: boolean;
+  };
+  // One loop of the illustration; each action waits, then updates the stage.
+  const script: Action[] = [
+    { wait: 0, scene: "home", phase: "idle", sel: "0", clear: true },
+    { wait: 2200, phase: "key" },
+    { wait: 450, scene: "find", phase: "typing" },
+    { wait: 350, type: "find" },
+    { wait: 350, phase: "results" },
+    { wait: 1900, sel: "1" },
+    { wait: 1700, sel: "0" },
+    { wait: 1500, scene: "page", phase: "typing", clear: true },
+    { wait: 350, type: "page" },
+    { wait: 350, phase: "results" },
+    { wait: 2600, phase: "enter" },
+    { wait: 450, scene: "chip", phase: "idle" },
+    { wait: 2400, phase: "key" },
+    { wait: 450, scene: "ask", phase: "typing", clear: true },
+    { wait: 350, type: "ask" },
+    { wait: 350, phase: "results" },
+    { wait: 1500, phase: "enter" },
+    { wait: 450, scene: "talk", phase: "idle" },
+    { wait: 5500 },
+  ];
+  const stepOf: Record<Scene, number> = {
+    home: 0,
+    find: 1,
+    page: 2,
+    chip: 3,
+    ask: 4,
+    talk: 4,
+  };
+  // Final, readable state of each step for manual selection and reduced motion.
+  const stills: { action: number; state: Required<Omit<Action, "type">> }[] = [
+    {
+      action: 0,
+      state: { wait: 0, scene: "home", phase: "idle", sel: "0", clear: true },
+    },
+    {
+      action: 2,
+      state: {
+        wait: 0,
+        scene: "find",
+        phase: "results",
+        sel: "0",
+        clear: false,
+      },
+    },
+    {
+      action: 7,
+      state: {
+        wait: 0,
+        scene: "page",
+        phase: "results",
+        sel: "0",
+        clear: false,
+      },
+    },
+    {
+      action: 11,
+      state: { wait: 0, scene: "chip", phase: "idle", sel: "0", clear: false },
+    },
+    {
+      action: 13,
+      state: { wait: 0, scene: "talk", phase: "idle", sel: "0", clear: false },
+    },
+  ];
+
+  const root = document.querySelector<HTMLElement>("#central-search");
+  const stage = root?.querySelector<HTMLElement>(".cs-stage");
+  const query = stage?.querySelector<HTMLElement>(".cs-query");
+  const toggle = root?.querySelector<HTMLButtonElement>(".cs-toggle");
+  if (root && stage && query && toggle) {
+    const queries = JSON.parse(stage.dataset.queries ?? "{}") as Record<
+      string,
+      string
+    >;
+    const buttons = Array.from(
+      root.querySelectorAll<HTMLButtonElement>(".cs-steps button[data-step]"),
+    );
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    let next = 0;
+    let timer: number | undefined;
+    let playing = false;
+    let onScreen = true;
+    let visible = true;
+    let typing: string | undefined;
+
+    const show = (scene: Scene) => {
+      stage.dataset.scene = scene;
+      stage.dataset.bg =
+        scene === "home" || scene === "find" ? "home" : "sales";
+      const step = stepOf[scene];
+      buttons.forEach((button, index) =>
+        index === step
+          ? button.setAttribute("aria-current", "step")
+          : button.removeAttribute("aria-current"),
+      );
+    };
+    const apply = (action: Partial<Action>) => {
+      if (action.scene) show(action.scene);
+      if (action.phase) stage.dataset.phase = action.phase;
+      if (action.sel) stage.dataset.sel = action.sel;
+      if (action.clear) query.textContent = "";
+    };
+    const halt = () => {
+      window.clearTimeout(timer);
+      timer = undefined;
+      // An interrupted query is completed so the next scene stays coherent.
+      if (typing !== undefined) query.textContent = typing;
+      typing = undefined;
+    };
+    const schedule = () => {
+      halt();
+      if (!playing || !visible) return;
+      const action = script[next]!;
+      timer = window.setTimeout(() => run(action), action.wait);
+    };
+    const run = (action: Action) => {
+      apply(action);
+      next = (next + 1) % script.length;
+      const text = action.type && queries[action.type];
+      if (!text) return schedule();
+      if (reduce.matches) {
+        query.textContent = text;
+        return schedule();
+      }
+      let length = 0;
+      typing = text;
+      const speed = Math.min(110, 1800 / text.length);
+      const typeNext = () => {
+        length += 1;
+        query.textContent = text.slice(0, length);
+        if (length < text.length) timer = window.setTimeout(typeNext, speed);
+        else {
+          typing = undefined;
+          schedule();
+        }
+      };
+      typeNext();
+    };
+    const setPlaying = (value: boolean) => {
+      playing = value;
+      stage.dataset.playing = String(value);
+      toggle.textContent =
+        (value ? toggle.dataset.pause : toggle.dataset.play) ?? "";
+      if (value) schedule();
+      else halt();
+    };
+    const still = (step: number) => {
+      const { action, state } = stills[step]!;
+      apply(state);
+      const scene = state.scene;
+      query.textContent =
+        scene === "find"
+          ? queries.find!
+          : scene === "page"
+            ? queries.page!
+            : scene === "talk"
+              ? queries.ask!
+              : "";
+      next = action;
+    };
+
+    toggle.hidden = false;
+    for (const button of buttons)
+      button.addEventListener("click", () => {
+        // Choosing a step takes control of the sequence.
+        setPlaying(false);
+        still(Number(button.dataset.step));
+      });
+    toggle.addEventListener("click", () => setPlaying(!playing));
+    new IntersectionObserver(([entry]) => {
+      onScreen = !!entry?.isIntersecting;
+      visible = onScreen && !document.hidden;
+      if (visible) schedule();
+      else halt();
+    }).observe(stage);
+    document.addEventListener("visibilitychange", () => {
+      visible = onScreen && !document.hidden;
+      if (visible) schedule();
+      else halt();
+    });
+    if (reduce.matches) {
+      still(1);
+      setPlaying(false);
+    } else {
+      // Start from the first scene without animating away from the static state.
+      run(script[0]!);
+      void stage.offsetWidth;
+      setPlaying(true);
+    }
+  }
+</script>
+
+<style>
+  .cs-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.6rem;
+  }
+  .cs-status .capability {
+    border: 1px solid var(--edge);
+  }
+  .cs-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    align-items: start;
+    gap: clamp(1rem, 3vw, 2.25rem);
+  }
+  .cs-intro h2 {
+    margin-block-end: 0.6rem;
+  }
+  .cs-figure {
+    margin: 0;
+    min-width: 0;
+    container: cs / inline-size;
+  }
+  .cs-figure figcaption {
+    margin-block-start: 0.6rem;
+  }
+  .cs-steps {
+    margin-block: 1.25rem 1.5rem;
+  }
+  .cs-steps-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-block-end: 0.7rem;
+  }
+  .cs-steps h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .cs-steps ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .cs-steps li {
+    display: flex;
+  }
+  .cs-steps ol button {
+    display: flex;
+    gap: 0.65rem;
+    inline-size: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    text-align: start;
+    cursor: pointer;
+  }
+  .cs-steps ol button[aria-current="step"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  .cs-step-number {
+    flex: none;
+    color: var(--accent);
+    font: 700 0.85rem/1.7 var(--font-mono);
+  }
+  .cs-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid var(--edge-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .cs-points {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+  }
+  .cs-points li {
+    padding: 0.8rem 0 0;
+    border: 0;
+    border-block-start: 2px solid var(--accent);
+    border-radius: 0;
+    background: none;
+  }
+  .cs-points h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.02rem;
+  }
+  .cs-planned {
+    display: grid;
+    gap: 0.4rem;
+    padding: 1rem 1.15rem;
+    border: 1px dashed var(--edge-strong);
+    border-radius: var(--radius);
+  }
+  .cs-planned p:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.6rem;
+    color: var(--ink);
+  }
+  .cs-planned .capability {
+    border: 1px solid var(--edge);
+  }
+  .cs-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+
+  /* Miniature Workspace, built from the shared brand tokens. */
+  .cs-stage {
+    position: relative;
+    block-size: 31rem;
+    overflow: hidden;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+    box-shadow: var(--elevation);
+    color: var(--ink);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    user-select: none;
+  }
+  .cs-stage svg {
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .cs-stage kbd {
+    padding: 0 0.35em;
+    border: 1px solid var(--edge);
+    border-block-end-width: 2px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--muted);
+    font: 0.68rem var(--font-mono);
+    white-space: nowrap;
+  }
+  .cs-muted,
+  .cs-stage small {
+    color: var(--muted);
+  }
+  .cs-app {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    block-size: 100%;
+  }
+  .cs-top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0.75rem;
+    border-block-end: 1px solid var(--edge);
+    background: var(--surface);
+  }
+  .cs-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 1.05rem;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+  }
+  .cs-brand b {
+    color: var(--accent);
+  }
+  .cs-trigger {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.45rem;
+    min-inline-size: 0;
+    max-inline-size: 24rem;
+    margin-inline: auto;
+    padding: 0.32rem 0.55rem;
+    border: 1px solid var(--edge-strong);
+    border-radius: var(--radius);
+    background: var(--nav);
+    color: var(--muted);
+  }
+  .cs-trigger-text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  [data-bg="home"] .cs-trigger {
+    visibility: hidden;
+  }
+  .cs-user {
+    display: flex;
+    color: var(--muted);
+  }
+  .cs-main {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    min-block-size: 0;
+  }
+  .cs-rail {
+    display: grid;
+    align-content: start;
+    gap: 0.15rem;
+    padding: 0.6rem 0.4rem;
+    border-inline-end: 1px solid var(--edge);
+    background: var(--nav);
+  }
+  .cs-rail > span {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.32rem 0.45rem;
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  [data-bg="home"] .rail-home,
+  [data-bg="sales"] .rail-sales {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 650;
+  }
+  .cs-page {
+    display: none;
+    min-inline-size: 0;
+    padding: 1.2rem 1.4rem;
+  }
+  [data-bg="home"] .cs-home,
+  [data-bg="sales"] .cs-sales {
+    display: grid;
+  }
+  .cs-home {
+    align-content: start;
+    justify-items: center;
+    gap: 0.5rem;
+    padding-block-start: 3.2rem;
+    text-align: center;
+  }
+  .cs-home-title,
+  .cs-page-title {
+    font-size: 1.65rem;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+  }
+  .cs-home-field {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    inline-size: min(100%, 26rem);
+    margin-block-start: 0.6rem;
+    padding: 0.65rem 0.8rem;
+    border: 2px solid var(--accent);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 0.92rem;
+    text-align: start;
+  }
+  .cs-home-field > span {
+    flex: 1;
+  }
+  .cs-recent {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .cs-pill,
+  .cs-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--edge-strong);
+    border-radius: 2rem;
+    background: var(--surface);
+  }
+  .cs-sales {
+    align-content: start;
+    gap: 0.9rem;
+  }
+  .cs-card {
+    display: grid;
+    gap: 0.65rem;
+    padding: 0.9rem;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .cs-chip {
+    display: none;
+    justify-self: start;
+    max-inline-size: 100%;
+    font-weight: 650;
+  }
+  .cs-table {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0 0.9rem;
+    align-items: center;
+  }
+  .cs-th {
+    padding-block: 0.3rem;
+    border-block-end: 1px solid var(--edge);
+    font-weight: 700;
+  }
+  .cs-td {
+    display: grid;
+    padding-block: 0.4rem;
+    border-block-end: 1px solid var(--edge);
+    min-inline-size: 0;
+  }
+  .cs-td b {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  .cs-td > span,
+  .cs-td small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cs-badge {
+    padding: 0 0.4rem;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius-sm);
+    color: var(--success);
+    font-weight: 650;
+  }
+  [data-scene="chip"] .cs-chip,
+  [data-scene="ask"] .cs-chip,
+  [data-scene="talk"] .cs-chip {
+    display: inline-flex;
+  }
+  [data-scene="chip"] .cs-other,
+  [data-scene="ask"] .cs-other,
+  [data-scene="talk"] .cs-other {
+    display: none;
+  }
+
+  .cs-dim {
+    position: absolute;
+    inset: 0;
+    background: rgb(16 24 40 / 38%);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+  }
+  .cs-center {
+    position: absolute;
+    grid-template-columns: minmax(0, 1fr);
+    inset-block-start: 1.75rem;
+    inset-inline: 0;
+    display: grid;
+    inline-size: min(34rem, calc(100% - 2rem));
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: 0 1.2rem 3rem rgb(16 24 40 / 28%);
+    opacity: 0;
+    transform: translateY(-0.4rem) scale(0.98);
+    visibility: hidden;
+  }
+  [data-scene="find"] .cs-center {
+    inline-size: min(46rem, calc(100% - 2rem));
+  }
+  :is(
+      [data-scene="find"],
+      [data-scene="page"],
+      [data-scene="ask"],
+      [data-scene="talk"]
+    )
+    :is(.cs-dim, .cs-center) {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .cs-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.85rem;
+    border-block-end: 1px solid var(--edge);
+  }
+  .cs-head svg {
+    color: var(--muted);
+  }
+  .cs-back,
+  .cs-scope {
+    display: none;
+  }
+  [data-scene="talk"] .cs-lead,
+  [data-scene="page"] .cs-lead,
+  [data-scene="ask"] .cs-lead {
+    display: none;
+  }
+  [data-scene="talk"] .cs-back,
+  [data-scene="page"] .cs-back,
+  [data-scene="ask"] .cs-back {
+    display: block;
+  }
+  .cs-scope {
+    align-items: center;
+    gap: 0.3rem;
+    flex: none;
+    padding: 0.15rem 0.55rem;
+    border-radius: 2rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .cs-scope svg {
+    inline-size: 0.85rem;
+    block-size: 0.85rem;
+    color: var(--accent);
+  }
+  :is([data-scene="page"], [data-scene="ask"]) .cs-scope-page,
+  [data-scene="talk"] .cs-scope-talk {
+    display: inline-flex;
+  }
+  .cs-input {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-inline-size: 0;
+    overflow: hidden;
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
+  .cs-query {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cs-caret {
+    flex: none;
+    inline-size: 1px;
+    block-size: 1.15em;
+    margin-inline-start: 1px;
+    background: var(--accent);
+  }
+  .cs-body {
+    display: grid;
+    min-block-size: 0;
+  }
+  [data-scene="find"] .cs-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  }
+  .cs-results {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    padding: 0.6rem;
+  }
+  .cs-group,
+  .cs-turn,
+  .cs-preview {
+    display: none;
+  }
+  [data-scene="find"] .cs-for-find,
+  [data-scene="page"] .cs-for-page,
+  [data-scene="ask"] .cs-for-ask,
+  [data-scene="talk"] .cs-for-talk,
+  [data-scene="find"] .cs-preview {
+    display: grid;
+  }
+  [data-phase="typing"] .cs-group,
+  [data-phase="typing"] .cs-preview {
+    opacity: 0;
+  }
+  .cs-group {
+    gap: 0.2rem;
+  }
+  .cs-group-title {
+    padding-inline: 0.45rem;
+    color: var(--muted);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .cs-option {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.38rem 0.5rem;
+    border-radius: var(--radius-sm);
+  }
+  .cs-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1.6rem;
+    block-size: 1.6rem;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius-sm);
+    color: var(--accent);
+  }
+  .cs-option-text {
+    display: grid;
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .cs-option-text > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cs-enter {
+    visibility: hidden;
+    color: var(--muted);
+  }
+  [data-sel="0"] .cs-opt-0,
+  [data-sel="1"] .cs-opt-1 {
+    background: var(--accent-soft);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  :is([data-sel="0"] .cs-opt-0, [data-sel="1"] .cs-opt-1)
+    .cs-option-text
+    > span {
+    color: var(--accent);
+    font-weight: 650;
+  }
+  :is([data-sel="0"] .cs-opt-0, [data-sel="1"] .cs-opt-1) .cs-enter {
+    visibility: visible;
+  }
+  [data-phase="enter"] .cs-opt-0 {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .cs-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.5rem;
+    padding-inline: 0.45rem;
+  }
+  .cs-select {
+    display: grid;
+  }
+  .cs-select > span {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--edge-strong);
+    border-radius: var(--radius-sm);
+  }
+  .cs-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--edge-strong);
+    border-radius: var(--radius-sm);
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .cs-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .cs-preview {
+    align-content: start;
+    padding: 0.85rem;
+    border-inline-start: 1px solid var(--edge);
+  }
+  .cs-preview-item {
+    display: none;
+    gap: 0.3rem;
+  }
+  [data-sel="0"] .cs-preview-0,
+  [data-sel="1"] .cs-preview-1 {
+    display: grid;
+  }
+  .cs-preview-item strong {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  .cs-preview .cs-group-title {
+    padding: 0;
+  }
+  .cs-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-block-start: 0.4rem;
+  }
+  .cs-turn {
+    gap: 0.35rem;
+    padding: 0.4rem 0.5rem 0.6rem;
+  }
+  .cs-turn strong {
+    font-size: 0.92rem;
+  }
+  .cs-turn .cs-group-title {
+    margin-block-start: 0.35rem;
+    padding: 0;
+  }
+  .cs-link {
+    overflow: hidden;
+    color: var(--accent);
+    text-decoration: underline;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cs-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.8rem;
+    padding: 0.35rem 0.85rem;
+    border-block-start: 1px solid var(--edge);
+    background: var(--nav);
+    color: var(--muted);
+    font-size: 0.68rem;
+  }
+  .cs-keys {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+  }
+  .cs-verified {
+    margin-inline-start: auto;
+  }
+  [data-phase="key"] :is(.cs-key-k, .cs-key-slash) {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-playing="true"] :is(.cs-dim, .cs-center, .cs-group, .cs-preview) {
+      transition:
+        opacity 220ms ease,
+        transform 220ms ease,
+        visibility 220ms;
+    }
+    [data-playing="true"] .cs-option {
+      transition: background-color 160ms ease;
+    }
+    [data-playing="true"] .cs-caret {
+      animation: cs-blink 1s steps(2, start) infinite;
+    }
+  }
+  @keyframes cs-blink {
+    to {
+      visibility: hidden;
+    }
+  }
+
+  @container cs (max-width: 40rem) {
+    .cs-stage {
+      block-size: 27rem;
+    }
+    .cs-main {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cs-rail,
+    .cs-total,
+    .cs-keys {
+      display: none;
+    }
+    .cs-table {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    [data-scene="find"] .cs-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    [data-scene="find"] .cs-preview {
+      display: none;
+    }
+    .cs-center,
+    [data-scene="find"] .cs-center {
+      inset: 0;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      inline-size: 100%;
+      border: 0;
+      border-radius: 0;
+    }
+    .cs-verified {
+      margin-inline-start: 0;
+    }
+  }
+  @container cs (max-width: 26rem) {
+    .cs-brand > span,
+    .cs-trigger kbd {
+      display: none;
+    }
+    .cs-page {
+      padding: 1rem 0.8rem;
+    }
+    .cs-home {
+      padding-block-start: 2rem;
+    }
+    .cs-scope-page {
+      max-inline-size: 7rem;
+      overflow: hidden;
+    }
+    .cs-actions .cs-button:not(.cs-primary) {
+      display: none;
+    }
+  }
+  @media (max-width: 900px) {
+    .cs-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
