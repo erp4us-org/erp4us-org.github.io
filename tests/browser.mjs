@@ -197,53 +197,6 @@ try {
         const stages = page.locator(".stage-grid > li");
         assert.equal(await stages.count(), 9);
       }
-      const demos = page.locator("#proof-of-concept");
-      assert.equal(await demos.count(), route === "/development/" ? 1 : 0);
-      if (route === "/development/") {
-        const players = demos.locator("video");
-        assert.equal(await players.count(), 5);
-        assert.ok(
-          await players.evaluateAll((elements) =>
-            elements.every(
-              (player) =>
-                player.paused &&
-                !player.autoplay &&
-                player.controls &&
-                player.loop &&
-                player.preload === "none" &&
-                player.hasAttribute("aria-label"),
-            ),
-          ),
-        );
-        assert.ok(
-          await page.evaluate(
-            () =>
-              !performance
-                .getEntriesByType("resource")
-                .some((entry) => /\.(webm|gif)$/.test(entry.name)),
-          ),
-          "Animated media fetched before playback",
-        );
-        const transcript = demos.locator("summary").first();
-        await transcript.focus();
-        await page.keyboard.press("Enter");
-        assert.ok(
-          await transcript.locator("..").evaluate((detail) => detail.open),
-        );
-        assert.match(
-          await transcript.locator("..").locator("code").innerText(),
-          /erpctl --root \.\/config doctor/,
-        );
-        await page.keyboard.press("Enter");
-        if (width === 1440 || width === 390) {
-          await players.first().evaluate(async (player) => {
-            await player.play();
-            if (player.videoWidth !== 1200 || player.videoHeight !== 650)
-              throw Error("Unexpected terminal recording dimensions");
-            player.pause();
-          });
-        }
-      }
       if (
         route === "/contribute/" &&
         (await page.locator("#area-filter").count())

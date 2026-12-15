@@ -9,7 +9,6 @@ import CentralSearch from "../components/CentralSearch.astro";
 import LiveDemo from "../components/LiveDemo.astro";
 import CentralSearchScreenshots from "../components/CentralSearchScreenshots.astro";
 import ProductFlow from "../components/ProductFlow.astro";
-import TerminalDemos from "../components/TerminalDemos.astro";
 import ProductDemos from "../components/ProductDemos.astro";
 import DesignReferences from "../components/DesignReferences.astro";
 import CardIcon from "../components/CardIcon.astro";
@@ -565,7 +564,6 @@ const knowledge = {
             <a href={path(locale, "devlog")}>{t("nav.devlog")} →</a>
           </p>
         </section>
-        <TerminalDemos {locale} />
       </>
     )}
     {page === "docs" && (

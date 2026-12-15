@@ -50,18 +50,17 @@ Der **Kern** läuft immer. **Profile** fügen Geschäftsbereiche hinzu, wenn du 
 - **Linux-Server** mit amd64 (x86-64) und einem Benutzer, der Docker verwenden darf.
 - **Docker Engine mit dem Compose-Plugin**, über den lokalen Daemon (`/var/run/docker.sock`). Verwende eine aktuelle Compose-Version: `erpctl` nutzt `docker compose pull --policy` und `docker compose up --wait --wait-timeout`. `erpctl doctor` prüft, ob Compose und Docker erreichbar sind.
 - **Git und eine Rust-Toolchain**, um `erpctl` zu bauen. Ein fertiges `erpctl` zum Herunterladen gibt es noch nicht.
-- **Vorerst einen Checkout von [erp4us-ui](https://github.com/erp4us-org/erp4us-ui)**, weil das Image der Workspace-Oberfläche noch nicht veröffentlicht ist ([erp4us-ui#328](https://github.com/erp4us-org/erp4us-ui/issues/328)). `erpctl up` baut es aus dem Checkout; siehe [Installieren](../install/).
-- **Internetzugang** beim Installieren und Aktualisieren, um Images von ghcr.io und Docker Hub zu laden und die Oberfläche zu bauen.
+- **Internetzugang** beim Installieren und Aktualisieren, um Images von ghcr.io und Docker Hub zu laden.
 - **Einen Hostnamen**, den die Rechner deiner Nutzer auf den Server auflösen, falls nicht nur der Server selbst erp4us nutzen soll.
 
 ### Geschätzter Bedarf
 
 Das sind **Schätzungen** anhand der Dienste in `compose.yaml`, keine Messungen. Die einzige Speichergrenze in `compose.yaml` sind 1,5 GiB für das Modell-Gateway.
 
-| Ressource       | Schätzung                                                                                                               |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Arbeitsspeicher | 8 GiB RAM. Der Kern startet etwa 15 dauerhaft laufende Container; `--profile all` fügt etwa 14 hinzu.                   |
-| CPU             | 2 oder mehr Kerne. Der erste Start dauert einige Minuten.                                                               |
-| Festplatte      | 20 GB frei für Images, den Bau der Oberfläche und erste Daten. Danach wachsen vor allem MongoDB und der Objektspeicher. |
+| Ressource       | Schätzung                                                                                             |
+| --------------- | ----------------------------------------------------------------------------------------------------- |
+| Arbeitsspeicher | 8 GiB RAM. Der Kern startet etwa 15 dauerhaft laufende Container; `--profile all` fügt etwa 14 hinzu. |
+| CPU             | 2 oder mehr Kerne. Der erste Start dauert einige Minuten.                                             |
+| Festplatte      | 20 GB frei für Images und erste Daten. Danach wachsen vor allem MongoDB und der Objektspeicher.       |
 
 Weiter: [Installieren](../install/).

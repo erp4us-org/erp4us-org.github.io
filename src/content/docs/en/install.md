@@ -20,12 +20,6 @@ erpctl version
 
 Run every `erpctl` command in this directory. Elsewhere, pass `--platform-dir /path/to/erp4us-platform`.
 
-Until the Workspace UI image is published ([erp4us-ui#328](https://github.com/erp4us-org/erp4us-ui/issues/328)), also clone the UI next to it:
-
-```sh
-git clone https://github.com/erp4us-org/erp4us-ui ../erp4us-ui
-```
-
 ## 2. Generate the installation: `erpctl init`
 
 ```sh
@@ -53,8 +47,6 @@ Example for a server in the office network:
 erpctl init --host erp.example.com --listen 0.0.0.0
 ```
 
-Keep the defaults of `init --profile` and `init --channel`. They record release metadata and are not the business profiles of `erpctl up`.
-
 The settings are fixed once created. Running `erpctl init` again with the same settings changes nothing; with other settings it stops with `the stack was generated for …`. To start over on an installation without data, run `erpctl down --volumes`, delete `.erp4us/` and run `init` again.
 
 ### What init generates
@@ -76,10 +68,10 @@ The private key of the local certificate authority is not kept. The site certifi
 ## 3. Start: `erpctl up`
 
 ```sh
-erpctl up --ui-from ../erp4us-ui
+erpctl up
 ```
 
-`up` pulls the pinned images, builds the UI image from the checkout, starts the core and waits until every health check passes (up to 600 seconds; change with `--wait-timeout`). The first run takes several minutes.
+`up` pulls the images pinned in `images.lock`, starts the core and waits until every health check passes (up to 600 seconds; change with `--wait-timeout`). The first run takes several minutes.
 
 ```text
 erp4us is running at https://erp4us.localhost
@@ -87,15 +79,13 @@ Sign in as admin; the first-login password is in /srv/erp4us-platform/.erp4us/st
 To avoid browser warnings, trust /srv/erp4us-platform/.erp4us/stack/tls/ca.pem.
 ```
 
-Once the UI image is published, `erpctl up` needs no `--ui-from`.
-
 ### Profiles
 
 Add business areas with `--profile`. Repeat it or use `all`:
 
 ```sh
-erpctl up --ui-from ../erp4us-ui --profile sales --profile inventory
-erpctl up --ui-from ../erp4us-ui --profile all
+erpctl up --profile sales --profile inventory
+erpctl up --profile all
 ```
 
 Profiles: `sales`, `purchasing`, `inventory`, `manufacturing`, `diagnostics`, `all`. Pass the same options every time you run `up`. Purchasing for orders reads stock from Inventory: with `purchasing` and without `inventory`, that part answers with an error.
@@ -120,7 +110,7 @@ If you open the port to a network (`--listen 0.0.0.0`), keep the server off the 
 
 ```sh
 erpctl down                          # stop and remove the containers; data stays
-erpctl up --ui-from ../erp4us-ui     # start again, with the same options as before
+erpctl up                            # start again, with the same options as before
 erpctl compose -- ps                 # any docker compose subcommand
 erpctl compose -- logs keycloak
 ```
@@ -128,6 +118,10 @@ erpctl compose -- logs keycloak
 `erpctl down --volumes` deletes every database, document and key store. It cannot be undone.
 
 The containers restart on their own after a reboot when Docker starts, unless you stopped them.
+
+## Updates
+
+Later releases come with a newer platform checkout: `git pull`, then `erpctl update`. To update single services from the administration panel, run `erpctl agent` on the server. See [Updates and backups](../updates-and-backups/).
 
 ## More users
 

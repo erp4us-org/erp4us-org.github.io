@@ -50,18 +50,17 @@ The **core** always runs. **Profiles** add business areas when you need them.
 - **Linux server** on amd64 (x86-64), with a user that may use Docker.
 - **Docker Engine with the Compose plugin**, using the local daemon (`/var/run/docker.sock`). Use a current Compose release: `erpctl` relies on `docker compose pull --policy` and `docker compose up --wait --wait-timeout`. `erpctl doctor` checks that Compose and Docker are reachable.
 - **Git and a Rust toolchain** to build `erpctl`. There is no prebuilt `erpctl` download yet.
-- **A checkout of [erp4us-ui](https://github.com/erp4us-org/erp4us-ui)** for now, because the Workspace UI image is not published yet ([erp4us-ui#328](https://github.com/erp4us-org/erp4us-ui/issues/328)). `erpctl up` builds it from the checkout; see [Install](../install/).
-- **Internet access** while installing and updating, to pull images from ghcr.io and Docker Hub and to build the UI.
+- **Internet access** while installing and updating, to pull images from ghcr.io and Docker Hub.
 - **A host name** that your users' computers resolve to the server, if anyone other than the server itself should use erp4us.
 
 ### Size estimates
 
 These are **estimates** from the service list in `compose.yaml`, not measurements. The only memory limit in `compose.yaml` is 1.5 GiB for the model gateway.
 
-| Resource | Estimate                                                                                                                |
-| -------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Memory   | 8 GiB RAM. The core runs about 15 long-running containers; `--profile all` adds about 14 more.                          |
-| CPU      | 2 or more cores. Expect the first start to take several minutes.                                                        |
-| Disk     | 20 GB free for images, the UI build and first data. Your data grows from there, mostly in MongoDB and the object store. |
+| Resource | Estimate                                                                                                  |
+| -------- | --------------------------------------------------------------------------------------------------------- |
+| Memory   | 8 GiB RAM. The core runs about 15 long-running containers; `--profile all` adds about 14 more.            |
+| CPU      | 2 or more cores. Expect the first start to take several minutes.                                          |
+| Disk     | 20 GB free for images and first data. Your data grows from there, mostly in MongoDB and the object store. |
 
 Next: [Install](../install/).

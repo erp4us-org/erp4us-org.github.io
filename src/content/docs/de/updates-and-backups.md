@@ -1,47 +1,75 @@
 ---
 title: Updates und Sicherungen
-description: Wie du eine Installation heute aktualisierst, was noch nicht geht und wie du Daten und Geheimnisse sicher sicherst.
+description: Eine Installation mit erpctl update aktualisieren, einzelne Dienste aus der Verwaltungsoberfläche aktualisieren und die ganze Installation sichern und wiederherstellen.
 locale: de
 slug: updates-and-backups
 translationKey: updates-and-backups
 order: 5
 ---
 
-## Updates heute
+## Updates
 
-Jedes Image ist per Digest festgelegt: die erp4us-Images in `images.lock`, die Images von Drittanbietern in `compose.yaml`. Ein Update ist ein neuerer Platform-Checkout. `erpctl up` lädt dann die geänderten Images und erstellt ihre Container neu. Die Daten-Volumes bleiben.
+Jedes Image ist per Digest festgelegt: die erp4us-Images in `images.lock`, die Images von Drittanbietern in `compose.yaml`. Eine neue Version ist ein neuerer Platform-Checkout, und `erpctl update` bringt die Installation auf diesen Stand. Die Daten-Volumes bleiben.
 
-1. [Erstelle eine Sicherung](#sicherungen).
-2. Aktualisiere die Checkouts und `erpctl`:
+1. [Lege eine Sicherung an](#sicherungen).
+2. Hol die neue Version und das passende `erpctl`:
 
    ```sh
    git pull
    cargo install --locked --path crates/erpctl
-   git -C ../erp4us-ui pull
    ```
 
-3. Starte erneut mit deinen üblichen Optionen:
+3. Wende sie an:
 
    ```sh
-   erpctl up --ui-from ../erp4us-ui
+   erpctl update
    ```
+
+`update`:
+
+- ergänzt Einstellungen, die die neue Version braucht und die in deiner `.erp4us/stack/compose.env` fehlen; vorhandene Werte bleiben;
+- gibt dem Administrator `admin` die Berechtigungen der neuen Version; andere Benutzer behalten ihre;
+- lädt die Images, erstellt die Container der Profile neu, die du mit `erpctl up` gestartet hast, und wartet, bis jede Zustandsprüfung besteht (bis zu 600 Sekunden; änderbar mit `--wait-timeout`).
+
+Es meldet die neuen Einstellungen, ob sich die Berechtigungen des Administrators geändert haben und welche Images sich geändert haben.
+
+## Einzelne Dienste aus der Verwaltungsoberfläche
+
+Mit dem Profil `diagnostics` (`erpctl up --profile diagnostics` oder `--profile all`) zeigt die Verwaltungsoberfläche für jeden Dienst das installierte Image, das in `images.lock` und das vorherige. Nach einer Bestätigung kann sie einen Dienst neu starten, auf das Image in `images.lock` aktualisieren oder zurücksetzen. Dafür muss der Host-Agent auf dem Server laufen:
+
+```sh
+erpctl agent
+```
+
+Lass ihn dauerhaft laufen, zum Beispiel als systemd-Dienst des Benutzers, der `erpctl` ausführt; die [Betriebsanleitung der Platform](https://github.com/erp4us-org/erp4us-platform/blob/main/docs/operations.md#single-services-from-the-admin-panel) enthält eine Beispiel-Unit. Ohne den Agenten meldet die Oberfläche, dass der Host nicht erreichbar ist.
+
+- Der Agent läuft nur, wenn du ihn startest. Er arbeitet mit deinem Docker-Zugriff und nimmt deshalb nur Neustart, Update und Zurücksetzen an, und nur für Stammdaten, Registry, Dokumente, die Workspace-Oberfläche, Verkauf, Einkauf, Lager und Fertigung. Diagnose, Keycloak und die einmaligen Jobs folgen `erpctl update`.
+- Das Ziel-Image nimmt er aus `images.lock` oder aus dem gespeicherten vorherigen Image, nie aus der Anfrage. Führe zuerst `git pull` aus, damit `images.lock` die neuen Images nennt.
+- Er lauscht auf einem Unix-Socket in `.erp4us/stack/agent/`, nicht auf einem Netzwerkport, und lässt nur den Diagnose-Container zu.
+- Wird ein aktualisierter Dienst nicht gesund, startet der Agent wieder das vorherige Image.
+- Er protokolliert jeden Vorgang mit dem Benutzer, der ihn ausgelöst hat; die Oberfläche zeigt die letzten 50.
+- Ein späteres `erpctl up` oder `erpctl update` bringt jeden Dienst wieder auf `images.lock`.
 
 ## Aktuelle Grenzen
 
 Beachte diese Punkte, bevor du dich auf eine Installation verlässt:
 
-- **Noch kein Release.** Der `main`-Branch der Plattform ist auf getestete Image-Sätze festgelegt, aber es gibt keine Produktionsversion und keinen getesteten Weg von einer Version zur nächsten.
-- **Neue Geheimnisse.** Eine neuere `compose.yaml` kann ein Passwort oder einen Schlüssel brauchen, den deine `.erp4us/stack/compose.env` noch nicht hat, etwa für einen neuen Dienst. `erpctl up` bricht dann mit der Compose-Meldung `required variable … is missing a value: Run erpctl init` ab. Ein erneutes `erpctl init` ergänzt ihn **nicht**: Bei einer bestehenden Installation meldet es `unchanged`. Heute bleibt nur eine neue Installation mit neuem Deployment-Verzeichnis. Erfinde keine Werte von Hand.
-- **Einzelne Dienste aktualisieren** aus dem Verwaltungsbereich ist geplant: [erp4us-platform#262](https://github.com/erp4us-org/erp4us-platform/issues/262). Ein gemeinsamer, manifestgesteuerter Ablauf für Installation, Update, Sicherung und Wiederherstellung wird in [erp4us-platform#257](https://github.com/erp4us-org/erp4us-platform/issues/257) verfolgt.
+- **Noch keine Version.** Der `main`-Zweig der Platform ist auf getestete Image-Sätze festgelegt, aber es gibt noch keine Produktionsversion mit Versionsnummern.
 - **Zertifikate.** Das Zertifikat aus `erpctl init` gilt 825 Tage. Einen Befehl zum Erneuern gibt es noch nicht.
-- **Kein Zurück.** Um zurückzugehen, stellst du eine Sicherung wieder her; erpctl kennt kein Downgrade.
+- **Kein Downgrade.** Um zu einer älteren Version zurückzukehren, stellst du eine Sicherung wieder her, die mit ihr angelegt wurde.
 
 ## Sicherungen
 
-Sichere beides zusammen:
+```sh
+erpctl backup create
+```
 
-- **`.erp4us/`**, das Deployment-Verzeichnis. Es enthält alle Passwörter und Schlüssel. Ohne es sind die Daten-Volumes nicht nutzbar.
-- **Die Daten-Volumes** des Compose-Projekts `erp4us-<id>`:
+`backup create` stoppt den Stack für die Dauer der Kopie, schreibt `.erp4us/backups/ZEITSTEMPEL/` (Modus `0700`) und startet den Stack wieder. Solange es läuft, ist erp4us nicht erreichbar. Die Sicherung enthält:
+
+- `stack.tar`: die Einstellungen, Passwörter, Schlüssel und Zertifikate aus `.erp4us/stack`;
+- ein Archiv je Daten-Volume (unten);
+- die `images.lock`, mit der die Installation lief;
+- `backup.json` mit der SHA-256-Prüfsumme jeder Datei.
 
 | Volume            | Inhalt                                                   |
 | ----------------- | -------------------------------------------------------- |
@@ -52,31 +80,29 @@ Sichere beides zusammen:
 | `registry-ledger` | Das Budgetbuch des Assistenten                           |
 | `identity-keys`   | Öffentliche Anmeldeschlüssel, bei jedem Start neu geholt |
 
-`erpctl backup` deckt diesen Stack **nicht** ab. Es gehört zur separaten Stammdaten-Entwicklungsinstallation (`erpctl install`) und sichert nur deren Datenbank.
-
-### Kalte Sicherung
-
-Wenn der Stack vorher stoppt, ist die Kopie konsistent. Während der Sicherung ist erp4us nicht erreichbar.
+Eine Kopie prüfst du jederzeit, ohne Docker:
 
 ```sh
-erpctl down                                   # Container stoppen; Volumes bleiben
-docker volume ls --filter name=erp4us-        # zeigt erp4us-<id>_mongo-data usw.
-PROJECT=erp4us-0123456789abcdef0123456789abcdef  # Beispiel: Präfix aus der Liste übernehmen
-BACKUP=/srv/backup/erp4us-$(date +%F)
-mkdir -p "$BACKUP"
-for volume in mongo-data object-data keycloak-db jetstream-data registry-ledger identity-keys; do
-  docker run --rm -v "${PROJECT}_${volume}:/data:ro" -v "$BACKUP:/backup" alpine:3 \
-    tar -czf "/backup/${volume}.tar.gz" -C /data .
-done
-tar -czf "$BACKUP/erp4us-dir.tar.gz" .erp4us
-erpctl up --ui-from ../erp4us-ui              # wieder starten, mit deinen üblichen Optionen
+erpctl backup verify .erp4us/backups/ZEITSTEMPEL
 ```
 
-- Die Archive enthalten alle Geheimnisse und alle Geschäftsdaten unverschlüsselt. Verschlüssele sie und bewahre eine Kopie außerhalb des Servers auf.
+- Die Sicherung enthält jedes Geheimnis und alle Geschäftsdaten unverschlüsselt. Verschlüssle sie und bewahre eine Kopie außerhalb des Servers auf.
 - Nutze für eine Sicherung nie `erpctl down --volumes`: Das löscht die Daten.
 
 ### Wiederherstellen
 
-Ein Ablauf zum Wiederherstellen dieses Stacks ist **noch nicht dokumentiert oder getestet**. Eine Wiederherstellung braucht das Verzeichnis `.erp4us/` aus derselben Sicherung, weil die Volumes nur mit dessen Passwörtern funktionieren. Übe jede Wiederherstellung auf einem separaten Rechner, bevor du dich darauf verlässt.
+Eine Wiederherstellung geht in ein neues, leeres Deployment-Verzeichnis:
+
+```sh
+erpctl --root /srv/erp4us-restore backup restore /srv/backup/ZEITSTEMPEL
+```
+
+- Sie prüft zuerst die Sicherung.
+- Der Platform-Checkout muss dieselbe `images.lock` haben wie die Sicherung. Sonst bricht sie ab: Checke die erp4us-platform-Revision der Sicherung aus (ihre `images.lock` liegt in der Sicherung), stelle wieder her, dann `git pull` und `erpctl update`.
+- Sie lehnt ein vorhandenes Deployment-Verzeichnis oder vorhandene Volumes ab und überschreibt so nie Daten.
+- Sie stellt Einstellungen, Geheimnisse und Volumes wieder her und startet die Profile, die zur Zeit der Sicherung liefen. Benutzer melden sich mit den Passwörtern an, die sie damals hatten.
+- Gib bei jedem weiteren Befehl dasselbe `--root` an.
+
+Um auf demselben Server wiederherzustellen, führe zuerst `erpctl down` für die alte Installation aus. Ihre Daten bleiben bis `erpctl down --volumes`.
 
 Weiter: [Fehlerbehebung](../troubleshooting/).
