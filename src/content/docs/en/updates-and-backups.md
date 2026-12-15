@@ -1,47 +1,75 @@
 ---
 title: Updates and backups
-description: How to update an installation today, what doesn't work yet, and how to back up the data and secrets safely.
+description: Update an installation with erpctl update, update single services from the administration panel, and back up and restore the whole installation.
 locale: en
 slug: updates-and-backups
 translationKey: updates-and-backups
 order: 5
 ---
 
-## Updates today
+## Updates
 
-Every image is pinned by digest: the erp4us images in `images.lock`, the third-party images in `compose.yaml`. An update means a newer platform checkout. `erpctl up` then pulls the images that changed and recreates their containers. Data volumes stay.
+Every image is pinned by digest: the erp4us images in `images.lock`, the third-party images in `compose.yaml`. A new release is a newer platform checkout, and `erpctl update` brings the installation to it. Data volumes stay.
 
 1. [Make a backup](#backups).
-2. Update the checkouts and `erpctl`:
+2. Get the new release and the matching `erpctl`:
 
    ```sh
    git pull
    cargo install --locked --path crates/erpctl
-   git -C ../erp4us-ui pull
    ```
 
-3. Start again with your usual options:
+3. Apply it:
 
    ```sh
-   erpctl up --ui-from ../erp4us-ui
+   erpctl update
    ```
+
+`update`:
+
+- adds settings that the new release needs and your `.erp4us/stack/compose.env` lacks; existing values stay;
+- gives the administrator `admin` the permissions of the new release; other users keep theirs;
+- pulls the images and recreates the containers of the profiles you started with `erpctl up`, then waits until every health check passes (up to 600 seconds; change with `--wait-timeout`).
+
+It reports the new settings, whether the administrator's permissions changed and which images changed.
+
+## Single services from the administration panel
+
+With the `diagnostics` profile (`erpctl up --profile diagnostics` or `--profile all`), the administration panel lists for each service the installed image, the one in `images.lock` and the previous one. After a confirmation it can restart a service, update it to the image in `images.lock` or roll it back. For this, the host agent must run on the server:
+
+```sh
+erpctl agent
+```
+
+Keep it running, for example as a systemd service of the user who runs `erpctl`; the [platform operations guide](https://github.com/erp4us-org/erp4us-platform/blob/main/docs/operations.md#single-services-from-the-admin-panel) has an example unit. Without the agent, the panel reports that the host is unavailable.
+
+- The agent is off unless you start it. It runs with your Docker access, so it accepts only restart, update and rollback, and only for Master Data, Registry, Documents, the Workspace UI, Sales, Purchasing, Inventory and Manufacturing. Diagnostics, Keycloak and the one-time jobs follow `erpctl update`.
+- It takes the target image from `images.lock` or the recorded previous image, never from the request. Run `git pull` first, so that `images.lock` names the new images.
+- It listens on a Unix socket in `.erp4us/stack/agent/`, not on a network port, and admits only the Diagnostics container.
+- If an updated service does not become healthy, the agent starts the previous image again.
+- It logs every operation with the user who started it; the panel shows the latest 50.
+- A later `erpctl up` or `erpctl update` brings every service back to `images.lock`.
 
 ## Current limits
 
 Be aware of these before you rely on an installation:
 
-- **No release yet.** The platform `main` branch is pinned to tested image sets, but there is no production release and no tested upgrade path from one version to the next.
-- **New secrets.** A newer `compose.yaml` can need a password or key that your `.erp4us/stack/compose.env` doesn't have yet, for example for a new service. `erpctl up` then stops with Compose's message `required variable … is missing a value: Run erpctl init`. Running `erpctl init` again does **not** add it: on an existing installation it reports `unchanged`. Today the only way forward is a new installation with a new deployment directory. Don't make up values by hand.
-- **Updating single services** from the administration panel is planned: [erp4us-platform#262](https://github.com/erp4us-org/erp4us-platform/issues/262). One manifest-driven flow for install, update, backup and restore is tracked in [erp4us-platform#257](https://github.com/erp4us-org/erp4us-platform/issues/257).
+- **No release yet.** The platform `main` branch is pinned to tested image sets, but there is no production release with version numbers yet.
 - **Certificates.** The site certificate from `erpctl init` is valid for 825 days. There is no renewal command yet.
-- **No rollback.** To go back, restore a backup; erpctl has no downgrade.
+- **No downgrade.** To go back to an older release, restore a backup made with it.
 
 ## Backups
 
-Back up both together:
+```sh
+erpctl backup create
+```
 
-- **`.erp4us/`**, the deployment directory. It holds every password and key. The data volumes can't be used without it.
-- **The data volumes** of the Compose project `erp4us-<id>`:
+`backup create` stops the stack for the time of the copy, writes `.erp4us/backups/TIMESTAMP/` (mode `0700`) and starts the stack again. erp4us is unavailable while it runs. The bundle holds:
+
+- `stack.tar`: the settings, passwords, keys and certificates from `.erp4us/stack`;
+- one archive per data volume (below);
+- the `images.lock` the installation ran;
+- `backup.json` with the SHA-256 checksum of every file.
 
 | Volume            | Content                                           |
 | ----------------- | ------------------------------------------------- |
@@ -52,31 +80,29 @@ Back up both together:
 | `registry-ledger` | The assistant's budget ledger                     |
 | `identity-keys`   | Public sign-in keys, fetched again at every start |
 
-`erpctl backup` does **not** cover this stack. It belongs to the separate Master Data development install (`erpctl install`) and only saves that database.
-
-### Cold backup
-
-Stopping the stack first gives a consistent copy. erp4us is unavailable while the backup runs.
+Check a copy at any time; this needs no Docker:
 
 ```sh
-erpctl down                                   # containers stop; volumes stay
-docker volume ls --filter name=erp4us-        # shows erp4us-<id>_mongo-data and so on
-PROJECT=erp4us-0123456789abcdef0123456789abcdef  # example: use the prefix from the list
-BACKUP=/srv/backup/erp4us-$(date +%F)
-mkdir -p "$BACKUP"
-for volume in mongo-data object-data keycloak-db jetstream-data registry-ledger identity-keys; do
-  docker run --rm -v "${PROJECT}_${volume}:/data:ro" -v "$BACKUP:/backup" alpine:3 \
-    tar -czf "/backup/${volume}.tar.gz" -C /data .
-done
-tar -czf "$BACKUP/erp4us-dir.tar.gz" .erp4us
-erpctl up --ui-from ../erp4us-ui              # start again with your usual options
+erpctl backup verify .erp4us/backups/TIMESTAMP
 ```
 
-- The archives contain every secret and all business data unencrypted. Encrypt them and keep a copy off the server.
+- The bundle contains every secret and all business data unencrypted. Encrypt it and keep a copy off the server.
 - Never use `erpctl down --volumes` for a backup: it deletes the data.
 
 ### Restore
 
-A restore procedure for this stack is **not documented or tested yet**. A restore needs the `.erp4us/` directory from the same backup, because the volumes only work with its passwords. Practise any restore on a separate machine before you depend on it.
+A restore goes into a new, empty deployment directory:
+
+```sh
+erpctl --root /srv/erp4us-restore backup restore /srv/backup/TIMESTAMP
+```
+
+- It checks the bundle first.
+- The platform checkout must have the same `images.lock` as the backup. If not, it stops: check out the erp4us-platform revision of the backup (its `images.lock` is in the bundle), restore, then `git pull` and `erpctl update`.
+- It refuses a deployment directory or volumes that already exist, so it never overwrites data.
+- It restores the settings, secrets and volumes and starts the profiles that ran at backup time. Users sign in with the passwords they had then.
+- Pass the same `--root` to every later command.
+
+To restore on the same server, run `erpctl down` for the old deployment first. Its data stays until `erpctl down --volumes`.
 
 Next: [Troubleshooting](../troubleshooting/).

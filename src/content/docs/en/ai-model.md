@@ -52,7 +52,7 @@ The gateway speaks to any **OpenAI-compatible** endpoint: a provider on the inte
 
    ```sh
    erpctl down
-   erpctl up --ui-from ../erp4us-ui
+   erpctl up
    ```
 
 Questions and the business data needed to answer them go to the model you configured. Choose a provider that meets your data protection requirements, or a server in your own network. The gateway configuration turns off LiteLLM's message logging, telemetry and caching.

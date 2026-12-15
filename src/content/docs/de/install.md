@@ -20,12 +20,6 @@ erpctl version
 
 Führe jeden `erpctl`-Befehl in diesem Verzeichnis aus. Von anderswo gibst du `--platform-dir /pfad/zu/erp4us-platform` an.
 
-Solange das Image der Workspace-Oberfläche nicht veröffentlicht ist ([erp4us-ui#328](https://github.com/erp4us-org/erp4us-ui/issues/328)), klonst du die Oberfläche daneben:
-
-```sh
-git clone https://github.com/erp4us-org/erp4us-ui ../erp4us-ui
-```
-
 ## 2. Installation erzeugen: `erpctl init`
 
 ```sh
@@ -53,8 +47,6 @@ Beispiel für einen Server im Büronetz:
 erpctl init --host erp.example.com --listen 0.0.0.0
 ```
 
-Lass `init --profile` und `init --channel` auf ihren Standardwerten. Sie halten Release-Metadaten fest und sind nicht die Geschäftsprofile von `erpctl up`.
-
 Die Einstellungen stehen nach dem Erzeugen fest. Ein erneutes `erpctl init` mit denselben Einstellungen ändert nichts; mit anderen bricht es mit `the stack was generated for …` ab. Um eine Installation ohne Daten neu anzulegen, führe `erpctl down --volumes` aus, lösche `.erp4us/` und starte `init` erneut.
 
 ### Was init erzeugt
@@ -76,10 +68,10 @@ Der private Schlüssel der lokalen Zertifizierungsstelle wird nicht aufbewahrt. 
 ## 3. Starten: `erpctl up`
 
 ```sh
-erpctl up --ui-from ../erp4us-ui
+erpctl up
 ```
 
-`up` lädt die festgelegten Images, baut das Image der Oberfläche aus dem Checkout, startet den Kern und wartet, bis jede Zustandsprüfung besteht (bis zu 600 Sekunden; änderbar mit `--wait-timeout`). Der erste Lauf dauert einige Minuten.
+`up` lädt die in `images.lock` festgelegten Images, startet den Kern und wartet, bis jede Zustandsprüfung besteht (bis zu 600 Sekunden; änderbar mit `--wait-timeout`). Der erste Lauf dauert einige Minuten.
 
 ```text
 erp4us is running at https://erp4us.localhost
@@ -87,15 +79,13 @@ Sign in as admin; the first-login password is in /srv/erp4us-platform/.erp4us/st
 To avoid browser warnings, trust /srv/erp4us-platform/.erp4us/stack/tls/ca.pem.
 ```
 
-Sobald das Image der Oberfläche veröffentlicht ist, braucht `erpctl up` kein `--ui-from` mehr.
-
 ### Profile
 
 Geschäftsbereiche fügst du mit `--profile` hinzu. Wiederhole die Option oder nutze `all`:
 
 ```sh
-erpctl up --ui-from ../erp4us-ui --profile sales --profile inventory
-erpctl up --ui-from ../erp4us-ui --profile all
+erpctl up --profile sales --profile inventory
+erpctl up --profile all
 ```
 
 Profile: `sales`, `purchasing`, `inventory`, `manufacturing`, `diagnostics`, `all`. Gib bei jedem `up` dieselben Optionen an. Der Einkauf für Aufträge liest den Bestand aus dem Lager: mit `purchasing` und ohne `inventory` antwortet dieser Teil mit einem Fehler.
@@ -120,7 +110,7 @@ Wenn du den Port für ein Netz öffnest (`--listen 0.0.0.0`), halte den Server v
 
 ```sh
 erpctl down                          # Container stoppen und entfernen; Daten bleiben
-erpctl up --ui-from ../erp4us-ui     # wieder starten, mit denselben Optionen wie zuvor
+erpctl up                            # wieder starten, mit denselben Optionen wie zuvor
 erpctl compose -- ps                 # jeder docker-compose-Unterbefehl
 erpctl compose -- logs keycloak
 ```
@@ -128,6 +118,10 @@ erpctl compose -- logs keycloak
 `erpctl down --volumes` löscht alle Datenbanken, Dokumente und Schlüsselspeicher. Das lässt sich nicht rückgängig machen.
 
 Nach einem Neustart des Servers starten die Container von selbst, sobald Docker läuft, außer du hast sie gestoppt.
+
+## Updates
+
+Neue Versionen kommen mit einem neueren Platform-Checkout: `git pull`, dann `erpctl update`. Um einzelne Dienste aus der Verwaltungsoberfläche zu aktualisieren, lässt du `erpctl agent` auf dem Server laufen. Siehe [Updates und Sicherungen](../updates-and-backups/).
 
 ## Weitere Benutzer
 

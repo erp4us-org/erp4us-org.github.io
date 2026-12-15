@@ -52,7 +52,7 @@ Das Gateway spricht mit jedem **OpenAI-kompatiblen** Endpunkt: einem Anbieter im
 
    ```sh
    erpctl down
-   erpctl up --ui-from ../erp4us-ui
+   erpctl up
    ```
 
 Fragen und die Geschäftsdaten, die zur Antwort nötig sind, gehen an das eingerichtete Modell. Wähle einen Anbieter, der deine Datenschutzanforderungen erfüllt, oder einen Server im eigenen Netz. Die Gateway-Konfiguration schaltet bei LiteLLM das Protokollieren von Nachrichten, Telemetrie und Caching ab.

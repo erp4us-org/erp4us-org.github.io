@@ -1,5 +1,5 @@
 ---
-import { path, repo, translate, type Locale } from "../site";
+import { repo, translate, type Locale } from "../site";
 
 const { locale } = Astro.props as { locale: Locale };
 const t = (key: string) => translate(locale, `demos.${key}`);
@@ -82,11 +82,6 @@ const scenarios = [
   <p class="section-note">
     <a href="https://github.com/erp4us-org/erp4us-ui/issues/19">
       {t("recordings.progress")} ↗
-    </a>
-  </p>
-  <p class="section-note">
-    <a href={`${path(locale, "development")}#proof-of-concept`}>
-      {t("recordings.cli")} →
     </a>
   </p>
 </section>
