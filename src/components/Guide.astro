@@ -1,0 +1,46 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import Layout from "./Layout.astro";
+import { guidePath, guides } from "../docs";
+import { path, translate, type Locale } from "../site";
+const { entry, alternatives } = Astro.props as {
+  entry: CollectionEntry<"docs">;
+  alternatives: Partial<Record<Locale, string>>;
+};
+const { data } = entry;
+const { Content } = await render(entry);
+const t = (key: string) => translate(data.locale, key);
+const all = await guides(data.locale);
+const index = all.findIndex(({ id }) => id === entry.id);
+const previous = all[index - 1]?.data;
+const next = all[index + 1]?.data;
+---
+
+<Layout
+  locale={data.locale}
+  page="docs"
+  title={data.title}
+  description={data.description}
+  route={{ url: guidePath(data.locale, data.slug), alternatives }}
+>
+  <article class="article guide">
+    <div class="hero">
+      <a href={path(data.locale, "docs")}>← {t("docs.back")}</a>
+      <h1>{data.title}</h1>
+      <p class="lead">{data.description}</p>
+    </div>
+    <Content />
+    <nav class="guide-pager" aria-label={t("docs.pager")}>
+      {previous && (
+        <a href={guidePath(previous.locale, previous.slug)} rel="prev">
+          ← {previous.title}
+        </a>
+      )}
+      {next && (
+        <a href={guidePath(next.locale, next.slug)} rel="next">
+          {next.title} →
+        </a>
+      )}
+    </nav>
+  </article>
+</Layout>

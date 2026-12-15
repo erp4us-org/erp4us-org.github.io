@@ -35,6 +35,8 @@ try {
       "/development/",
       "/roadmap/",
       "/devlog/",
+      "/docs/",
+      "/docs/install/",
     ]) {
       const response = await page.goto(`${base}${prefix}${route}`);
       assert.equal(response.status(), 200);

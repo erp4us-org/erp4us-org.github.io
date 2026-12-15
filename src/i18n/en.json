@@ -8,7 +8,7 @@
   "nav.community": "Community",
   "nav.contribute": "Contribute",
   "skip": "Skip to content",
-  "docs": "Documentation",
+  "docs": "Developer documentation",
   "theme.label": "Theme",
   "theme.system": "System theme",
   "theme.light": "Light theme",
@@ -581,5 +581,12 @@
   "knowledge.authority": "Current stock and prices still come from authorized ERP functions; a RAG index never replaces a system of record.",
   "product.flow.quotation": "Quotation",
   "product.flow.receipt": "Goods receipt",
-  "product.flow.shipment": "Shipment"
+  "product.flow.shipment": "Shipment",
+  "nav.docs": "Docs",
+  "docs.intro": "Install and run erp4us on your own Linux server. These guides are for the person who looks after the installation in a small business.",
+  "docs.guides": "Guides",
+  "docs.status": "erp4us is in early development and has no production release yet. Use synthetic data only. The guides describe what the erp4us-platform main branch does today.",
+  "docs.source": "Commands and files come from",
+  "docs.back": "All guides",
+  "docs.pager": "Previous and next guide"
 }

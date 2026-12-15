@@ -3,6 +3,22 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 export const collections = {
+  docs: defineCollection({
+    // Locales share slugs, so the ID is the path (en/install), not the slug.
+    loader: glob({
+      pattern: "**/*.md",
+      base: "./src/content/docs",
+      generateId: ({ entry }) => entry.replace(/\.md$/, ""),
+    }),
+    schema: z.object({
+      title: z.string().min(1),
+      description: z.string().min(1),
+      locale: z.enum(["en", "de"]),
+      slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+      translationKey: z.string().min(1),
+      order: z.number().int().positive(),
+    }),
+  }),
   devlog: defineCollection({
     loader: glob({ pattern: "**/*.md", base: "./src/content/devlog" }),
     schema: z.object({

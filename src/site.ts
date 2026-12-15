@@ -7,6 +7,7 @@ export const pages = [
   "home",
   "vision",
   "demos",
+  "docs",
   "architecture",
   "industries",
   "roadmap",
