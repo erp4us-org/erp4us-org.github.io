@@ -16,7 +16,8 @@ Every image is pinned by digest: the erp4us images in `images.lock`, the third-p
 
    ```sh
    git pull
-   cargo install --locked --path crates/erpctl
+   curl -fsSL -o erpctl https://github.com/erp4us-org/erp4us-platform/releases/download/erpctl-latest/erpctl
+   sudo install -m 0755 erpctl /usr/local/bin/erpctl
    ```
 
 3. Apply it:

@@ -1,6 +1,6 @@
 ---
 title: Installieren
-description: erpctl bauen, die Installation mit erpctl init erzeugen, mit erpctl up starten und als Administrator anmelden.
+description: erpctl herunterladen, die Installation mit erpctl init erzeugen, mit erpctl up starten und als Administrator anmelden.
 locale: de
 slug: install
 translationKey: install
@@ -14,7 +14,8 @@ Prüfe zuerst die [Voraussetzungen](../overview/#voraussetzungen). Hostnamen wie
 ```sh
 git clone https://github.com/erp4us-org/erp4us-platform
 cd erp4us-platform
-cargo install --locked --path crates/erpctl
+curl -fsSL -o erpctl https://github.com/erp4us-org/erp4us-platform/releases/download/erpctl-latest/erpctl
+sudo install -m 0755 erpctl /usr/local/bin/erpctl
 erpctl version
 ```
 
