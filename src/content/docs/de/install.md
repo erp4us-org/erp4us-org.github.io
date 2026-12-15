@@ -91,6 +91,8 @@ erpctl up --profile all
 
 Profile: `sales`, `purchasing`, `inventory`, `manufacturing`, `diagnostics`, `all`. Gib bei jedem `up` dieselben Optionen an. Der Einkauf für Aufträge liest den Bestand aus dem Lager: mit `purchasing` und ohne `inventory` antwortet dieser Teil mit einem Fehler.
 
+Zum Ausprobieren füllt `erpctl demo-data` nach `erpctl up --profile all` eine leere Installation mit erfundenen Beispieldaten: Artikel, Partner, Bestand und offene Angebote.
+
 ## 4. Erste Anmeldung
 
 1. Öffne die Adresse, die `erpctl up` ausgegeben hat, zum Beispiel `https://erp4us.localhost`.
