@@ -49,7 +49,7 @@ Der **Kern** läuft immer. **Profile** fügen Geschäftsbereiche hinzu, wenn du 
 
 - **Linux-Server** mit amd64 (x86-64) und einem Benutzer, der Docker verwenden darf.
 - **Docker Engine mit dem Compose-Plugin**, über den lokalen Daemon (`/var/run/docker.sock`). Verwende eine aktuelle Compose-Version: `erpctl` nutzt `docker compose pull --policy` und `docker compose up --wait --wait-timeout`. `erpctl doctor` prüft, ob Compose und Docker erreichbar sind.
-- **Git und eine Rust-Toolchain**, um `erpctl` zu bauen. Ein fertiges `erpctl` zum Herunterladen gibt es noch nicht.
+- **Git und curl** auf einem Linux-x86_64-Server. `erpctl` ist eine einzelne fertige Datei zum Herunterladen; Rust ist nicht nötig.
 - **Internetzugang** beim Installieren und Aktualisieren, um Images von ghcr.io und Docker Hub zu laden.
 - **Einen Hostnamen**, den die Rechner deiner Nutzer auf den Server auflösen, falls nicht nur der Server selbst erp4us nutzen soll.
 
