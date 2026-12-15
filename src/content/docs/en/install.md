@@ -91,6 +91,8 @@ erpctl up --profile all
 
 Profiles: `sales`, `purchasing`, `inventory`, `manufacturing`, `diagnostics`, `all`. Pass the same options every time you run `up`. Purchasing for orders reads stock from Inventory: with `purchasing` and without `inventory`, that part answers with an error.
 
+To try it out, `erpctl demo-data` after `erpctl up --profile all` fills an empty installation with synthetic sample data: articles, partners, stock and open quotations.
+
 ## 4. First sign-in
 
 1. Open the address `erpctl up` printed, for example `https://erp4us.localhost`.
