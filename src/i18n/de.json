@@ -8,7 +8,7 @@
   "nav.community": "Community",
   "nav.contribute": "Mitmachen",
   "skip": "Zum Inhalt",
-  "docs": "Dokumentation",
+  "docs": "Entwicklerdokumentation",
   "theme.label": "Farbschema",
   "theme.system": "Systemeinstellung",
   "theme.light": "Helles Design",
@@ -581,5 +581,12 @@
   "knowledge.authority": "Aktuelle Bestände und Preise kommen weiterhin aus autorisierten ERP-Funktionen; ein RAG-Index ersetzt keine führende Datenquelle.",
   "product.flow.quotation": "Angebot",
   "product.flow.receipt": "Wareneingang",
-  "product.flow.shipment": "Versand"
+  "product.flow.shipment": "Versand",
+  "nav.docs": "Doku",
+  "docs.intro": "erp4us auf dem eigenen Linux-Server installieren und betreiben. Diese Anleitungen richten sich an die Person, die im kleinen Unternehmen die Installation betreut.",
+  "docs.guides": "Anleitungen",
+  "docs.status": "erp4us ist in früher Entwicklung und hat noch keine Produktionsversion. Verwende nur synthetische Daten. Die Anleitungen beschreiben, was der main-Branch von erp4us-platform heute kann.",
+  "docs.source": "Befehle und Dateien stammen aus",
+  "docs.back": "Alle Anleitungen",
+  "docs.pager": "Vorherige und nächste Anleitung"
 }

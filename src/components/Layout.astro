@@ -23,16 +23,24 @@ interface Props {
     image?: string;
     alternatives: Partial<Record<Locale, string>>;
   };
+  /** A subpage of `page` with its own URL and translations, such as a guide. */
+  route?: {
+    url: string;
+    alternatives: Partial<Record<Locale, string>>;
+  };
 }
-const { locale, page, title, description, article } = Astro.props;
+const { locale, page, title, description, article, route } = Astro.props;
 const t = (key: string) => translate(locale, key);
-const url = new URL(article?.url ?? path(locale, page), Astro.site);
+const url = new URL(
+  article?.url ?? route?.url ?? path(locale, page),
+  Astro.site,
+);
 const image = new URL(
   article?.image ?? "/brand/community-social.png",
   Astro.site,
 );
 const alternate = (l: Locale) =>
-  article ? article.alternatives[l] : path(l, page);
+  (article ?? route) ? (article ?? route)!.alternatives[l] : path(l, page);
 const titleTag = `${title} | erp4us`;
 const schema = article
   ? {
@@ -162,6 +170,12 @@ const schema = article
         >
           {t("nav.demos")}
         </a>
+        <a
+          href={path(locale, "docs")}
+          aria-current={page === "docs" ? "page" : undefined}
+        >
+          {t("nav.docs")}
+        </a>
         <a class="header-cta" href={liveDemo}>
           {t("product.launch")} ↗
         </a>
@@ -202,7 +216,7 @@ const schema = article
         {(Object.entries(languages) as [Locale, string][]).map(([l, name]) => (
           <a
             lang={l}
-            href={alternate(l) ?? path(l, "devlog")}
+            href={alternate(l) ?? path(l, page)}
             aria-current={l === locale ? "true" : undefined}
           >
             {name}
@@ -225,6 +239,7 @@ const schema = article
       <strong>{t("slogan")}</strong>
       <nav>
         <a href={path(locale, "community")}>{t("nav.community")}</a>
+        <a href={path(locale, "docs")}>{t("nav.docs")}</a>
         <a href={`${repo}/tree/main/docs`}>{t("docs")}</a>
         <a href={organization}>{t("github")} ↗</a>
         <a href={sponsors}>{t("sponsor.footer")}</a>

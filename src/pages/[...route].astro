@@ -3,6 +3,7 @@ import Layout from "../components/Layout.astro";
 import ProjectData from "../components/ProjectData.astro";
 import ContributorWall from "../components/ContributorWall.astro";
 import Article from "../components/Article.astro";
+import Guide from "../components/Guide.astro";
 import AnswerFirst from "../components/AnswerFirst.astro";
 import CentralSearch from "../components/CentralSearch.astro";
 import LiveDemo from "../components/LiveDemo.astro";
@@ -14,6 +15,7 @@ import DesignReferences from "../components/DesignReferences.astro";
 import CardIcon from "../components/CardIcon.astro";
 import type { CollectionEntry } from "astro:content";
 import { posts, articlePath } from "../devlog";
+import { guidePath, guides } from "../docs";
 import {
   areaLinks,
   catalogs,
@@ -31,6 +33,7 @@ import {
 
 export async function getStaticPaths() {
   const published = await posts();
+  const manual = await guides();
   const locales = Object.keys(catalogs) as Locale[];
   const routes = locales.flatMap((locale) =>
     pages.map((page) => ({
@@ -66,17 +69,42 @@ export async function getStaticPaths() {
         ),
       },
     })),
+    ...manual.map((guide) => ({
+      params: {
+        route: guidePath(guide.data.locale, guide.data.slug)
+          .split("/")
+          .filter(Boolean)
+          .join("/"),
+      },
+      props: {
+        locale: guide.data.locale,
+        page: "docs",
+        guide,
+        alternatives: Object.fromEntries(
+          manual
+            .filter(
+              ({ data }) => data.translationKey === guide.data.translationKey,
+            )
+            .map(({ data }) => [
+              data.locale,
+              guidePath(data.locale, data.slug),
+            ]),
+        ),
+      },
+    })),
   ];
 }
 const {
   locale,
   page,
   entry,
+  guide,
   alternatives = {},
 } = Astro.props as {
   locale: Locale;
   page: Page;
   entry?: CollectionEntry<"devlog">;
+  guide?: CollectionEntry<"docs">;
   alternatives?: Partial<Record<Locale, string>>;
 };
 const t = (key: string) => translate(locale, key);
@@ -90,6 +118,7 @@ const intro = t(
   home ? "subtitle" : page === "roadmap" ? "roadintro" : `${page}.intro`,
 );
 const entries = page === "devlog" ? await posts(locale) : [];
+const manual = page === "docs" && !guide ? await guides(locale) : [];
 const roadmapSteps = [
   "active",
   "experimental",
@@ -118,6 +147,8 @@ const knowledge = {
 
 {entry ? (
   <Article {entry} {alternatives} />
+) : guide ? (
+  <Guide entry={guide} {alternatives} />
 ) : (
   <Layout {locale} {page} {title} description={intro}>
     <section class:list={["hero", { home }]}>
@@ -536,6 +567,26 @@ const knowledge = {
         </section>
         <TerminalDemos {locale} />
       </>
+    )}
+    {page === "docs" && (
+      <section class="panel" aria-labelledby="guides-title">
+        <h2 id="guides-title">{t("docs.guides")}</h2>
+        <p class="section-note">{t("docs.status")}</p>
+        <ol class="entry-list">
+          {manual.map(({ data }) => (
+            <li>
+              <h3>
+                <a href={guidePath(data.locale, data.slug)}>{data.title}</a>
+              </h3>
+              <p>{data.description}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="section-note">
+          {t("docs.source")}{" "}
+          <a href={`${organization}/erp4us-platform`}>erp4us-platform ↗</a>
+        </p>
+      </section>
     )}
     {page === "devlog" && (
       <section class="panel" aria-labelledby="devlog-list">
