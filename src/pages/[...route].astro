@@ -5,12 +5,9 @@ import ContributorWall from "../components/ContributorWall.astro";
 import Article from "../components/Article.astro";
 import Guide from "../components/Guide.astro";
 import AnswerFirst from "../components/AnswerFirst.astro";
-import CentralSearch from "../components/CentralSearch.astro";
 import LiveDemo from "../components/LiveDemo.astro";
-import CentralSearchScreenshots from "../components/CentralSearchScreenshots.astro";
 import ProductFlow from "../components/ProductFlow.astro";
-import ProductDemos from "../components/ProductDemos.astro";
-import DesignReferences from "../components/DesignReferences.astro";
+import ProductTour from "../components/ProductTour.astro";
 import CardIcon from "../components/CardIcon.astro";
 import type { CollectionEntry } from "astro:content";
 import { posts, articlePath } from "../devlog";
@@ -120,14 +117,14 @@ const entries = page === "devlog" ? await posts(locale) : [];
 const manual = page === "docs" && !guide ? await guides(locale) : [];
 const roadmapSteps = [
   "active",
-  "experimental",
-  "experimental",
-  "experimental",
-  "experimental",
-  "experimental",
-  "experimental",
-  "experimental",
-  "planned",
+  "available",
+  "available",
+  "available",
+  "available",
+  "available",
+  "available",
+  "available",
+  "available",
 ] as const;
 const knowledge = {
   title: t("knowledge.title"),
@@ -174,9 +171,9 @@ const knowledge = {
 
     {home && (
       <>
-        <CentralSearch {locale} />
-        {/* On narrow screens the showcase precedes the process card; only one copy is rendered visibly. */}
+        {/* On narrow screens the process card follows the hero text; only one copy is rendered visibly. */}
         <ProductFlow {locale} class="flow-narrow" />
+        <ProductTour {locale} />
         <section class="panel" aria-labelledby="showcase-title">
           <h2 id="showcase-title">{t("showcase.start")}</h2>
           <ul class="cards">
@@ -261,7 +258,6 @@ const knowledge = {
     {page === "vision" && (
       <>
         <AnswerFirst {locale} />
-        <DesignReferences {locale} />
         <section class="panel">
           <h2>{t("principles")}</h2>
           <ul class="cards">
@@ -278,8 +274,7 @@ const knowledge = {
     {page === "demos" && (
       <>
         <LiveDemo {locale} />
-        <CentralSearchScreenshots {locale} />
-        <ProductDemos {locale} />
+        <ProductTour {locale} full />
       </>
     )}
     {page === "architecture" && (
@@ -320,14 +315,6 @@ const knowledge = {
               <a href={`${repo}/blob/main/docs/architecture/technology.md`}>
                 {t("architecture.link.technology")} ↗
               </a>
-            </li>
-            <li>
-              <a href={`${repo}/issues/235`}>
-                {t("architecture.link.model")} ↗
-              </a>
-            </li>
-            <li>
-              <a href={`${repo}/issues/248`}>{t("architecture.link.rag")} ↗</a>
             </li>
           </ul>
         </section>
@@ -372,9 +359,6 @@ const knowledge = {
               <p>{t("repositories.platform")}</p>
             </li>
           </ul>
-          <p>
-            <a href={`${repo}/issues/190`}>{t("repositories.progress")} ↗</a>
-          </p>
         </section>
         <section class="panel" aria-labelledby="technology-stack">
           <h2 id="technology-stack">{t("stack.heading")}</h2>

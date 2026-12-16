@@ -1,0 +1,210 @@
+---
+import { Picture } from "astro:assets";
+import type { ImageOutputFormat } from "astro";
+import { path, translate, type Locale } from "../site";
+import assistant from "../assets/screens/assistant.webp";
+import assistantDark from "../assets/screens/assistant-dark.webp";
+import quotation from "../assets/screens/quotation.webp";
+import quotationDark from "../assets/screens/quotation-dark.webp";
+import purchaseOrder from "../assets/screens/purchase-order.webp";
+import reorder from "../assets/screens/reorder.webp";
+import roles from "../assets/screens/roles.webp";
+import users from "../assets/screens/users.webp";
+import mail from "../assets/screens/mail.webp";
+import system from "../assets/screens/system.webp";
+import version from "../assets/screens/version.webp";
+import phone from "../assets/screens/phone.webp";
+
+interface Props {
+  locale: Locale;
+  /** The home page shows a selection; the Demos page shows every screen. */
+  full?: boolean;
+}
+const { locale, full = false } = Astro.props;
+const t = (key: string) => translate(locale, `tour.${key}`);
+const formats: ImageOutputFormat[] = ["avif", "webp"];
+const cards = [
+  { key: "quotation", image: quotation, dark: quotationDark },
+  { key: "purchase-order", image: purchaseOrder },
+  { key: "reorder", image: reorder },
+  { key: "roles", image: roles },
+  { key: "system", image: system },
+  { key: "phone", image: phone, narrow: true },
+  ...(full
+    ? [
+        { key: "users", image: users },
+        { key: "mail", image: mail },
+        { key: "version", image: version },
+      ]
+    : []),
+];
+---
+
+<section
+  class="panel tour reveal"
+  id="product-tour"
+  aria-labelledby="tour-title"
+>
+  <div class="tour-intro">
+    <p class="eyebrow">{t("eyebrow")}</p>
+    <h2 id="tour-title">{t("title")}</h2>
+    <p class="lead">{t("intro")}</p>
+    <ul class="tour-points">
+      {["ask", "table", "confirm"].map((key) => (
+        <li>{t(`point.${key}`)}</li>
+      ))}
+    </ul>
+  </div>
+  <figure class="tour-hero">
+    <a href={assistant.src} class="shot themed">
+      <Picture
+        src={assistant}
+        {formats}
+        widths={[640, 1280, 1920]}
+        sizes="(min-width: 76rem) 70rem, 92vw"
+        alt={t("assistant.alt")}
+        class="light-only"
+      />
+      <Picture
+        src={assistantDark}
+        {formats}
+        widths={[640, 1280, 1920]}
+        sizes="(min-width: 76rem) 70rem, 92vw"
+        alt={t("assistant.alt")}
+        class="dark-only"
+        loading="lazy"
+      />
+    </a>
+    <figcaption>{t("assistant")}</figcaption>
+  </figure>
+  <h3 class="tour-subtitle">{t("cards")}</h3>
+  <ul class="tour-grid">
+    {cards.map(({ key, image, dark, narrow }) => (
+      <li class:list={["reveal", { narrow }]}>
+        <a
+          href={image.src}
+          class:list={["shot", { themed: dark }]}
+          aria-label={`${t(`${key}.title`)}: ${t("open")}`}
+        >
+          <Picture
+            src={image}
+            {formats}
+            widths={narrow ? [390, 780] : [640, 1280]}
+            sizes={narrow ? "12rem" : "(min-width: 60rem) 34rem, 92vw"}
+            alt={t(`${key}.alt`)}
+            class:list={{ "light-only": dark }}
+          />
+          {dark && (
+            <Picture
+              src={dark}
+              {formats}
+              widths={[640, 1280]}
+              sizes="(min-width: 60rem) 34rem, 92vw"
+              alt={t(`${key}.alt`)}
+              class="dark-only"
+            />
+          )}
+        </a>
+        <h4>{t(`${key}.title`)}</h4>
+        <p>{t(`${key}.text`)}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="section-note">
+    {t("note")}
+    {!full && (
+      <>
+        {" "}
+        <a href={`${path(locale, "demos")}#product-tour`}>{t("more")} →</a>
+      </>
+    )}
+  </p>
+</section>
+
+<style>
+  .tour {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .tour-intro {
+    max-width: 72ch;
+  }
+  .tour-points {
+    margin: 1rem 0 0;
+    padding-inline-start: 1.2rem;
+    color: var(--muted);
+  }
+  figure {
+    margin: 0;
+  }
+  .shot {
+    display: block;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .shot:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgb(0 0 0 / 0.1);
+  }
+  .shot :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .tour-hero .shot {
+    box-shadow: 0 18px 48px rgb(0 0 0 / 0.12);
+  }
+  .tour-hero figcaption {
+    margin-block-start: 0.6rem;
+  }
+  .tour-subtitle {
+    margin: 0.5rem 0 0;
+    font-size: 1.25rem;
+  }
+  .tour-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .tour-grid h4 {
+    margin: 0.75rem 0 0.25rem;
+    font-size: 1.05rem;
+  }
+  .tour-grid .narrow .shot {
+    width: min(12rem, 60%);
+  }
+  /* Themed screenshots follow the site theme: data-theme first, else the system setting. */
+  .themed :global(.dark-only) {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(html:not([data-theme="light"])) .themed :global(.dark-only) {
+      display: block;
+    }
+    :global(html:not([data-theme="light"])) .themed :global(.light-only) {
+      display: none;
+    }
+  }
+  :global(html[data-theme="dark"]) .themed :global(.dark-only) {
+    display: block;
+  }
+  :global(html[data-theme="dark"]) .themed :global(.light-only) {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shot {
+      transition: none;
+    }
+    .shot:hover {
+      transform: none;
+    }
+  }
+</style>

@@ -3,10 +3,6 @@ import { liveDemo, translate, type Locale } from "../site";
 
 const { locale } = Astro.props as { locale: Locale };
 const t = (key: string) => translate(locale, `demos.${key}`);
-const roles = [
-  { key: "viewer", account: "demo" },
-  { key: "production", account: "production" },
-];
 ---
 
 <section class="panel live-demo" aria-labelledby="live-demo-title">
@@ -15,16 +11,28 @@ const roles = [
   <div class="buttons">
     <a href={liveDemo}>{t("live.open")} ↗</a>
   </div>
-  <ul class="cards role-cards">
-    {roles.map(({ key, account }) => (
+  <ol class="steps live-steps">
+    {["signin", "ask", "process", "reset"].map((key) => (
       <li>
-        <h3>{t(`live.${key}`)}</h3>
-        <p>
-          <code>{`${account} / ${account}`}</code>
-        </p>
-        <p class="section-note">{t(`live.${key}.task`)}</p>
+        <strong>{t(`live.${key}.title`)}</strong>
+        <p>{t(`live.${key}`)}</p>
       </li>
     ))}
-  </ul>
-  <p class="section-note">{t("live.switch")}</p>
+  </ol>
 </section>
+
+<style>
+  .live-steps {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    margin-block: 1.25rem 0;
+  }
+  .live-steps li {
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--bg);
+    padding: 1rem;
+  }
+  .live-steps p {
+    margin-block-start: 0.35rem;
+  }
+</style>

@@ -14,7 +14,7 @@ const flowSteps = ["quotation", "order", "purchase", "receipt", "shipment"];
   <h2>{t("product.flow.title")}</h2>
   <ol class="flow-steps">
     {flowSteps.map((step, index) => (
-      <li>
+      <li style={`--step: ${index}`}>
         <span class="flow-number" aria-hidden="true">
           {String(index + 1).padStart(2, "0")}
         </span>
