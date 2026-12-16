@@ -1,6 +1,6 @@
 ---
 title: Updates and backups
-description: Update an installation with erpctl update, update single services from the administration panel, and back up and restore the whole installation.
+description: Update an installation with one click or with erpctl update, update single services from the administration panel, and back up and restore the whole installation.
 locale: en
 slug: updates-and-backups
 translationKey: updates-and-backups
@@ -8,6 +8,21 @@ order: 5
 ---
 
 ## Updates
+
+Every release is named by its date, such as `2026.12.16.1`, and comes with a changelog. The Workspace footer shows the running release; `erpctl status` shows it on the server.
+
+### With one click
+
+When the host agent runs (see [below](#single-services-from-the-administration-panel)), it looks for a newer release every hour. Administration → System then shows the new release and what’s new in it. After you confirm, the agent:
+
+1. checks that 4 GiB of disk space are free;
+2. makes a backup with `erpctl backup create`;
+3. moves the platform checkout to the new release and downloads the matching `erpctl`;
+4. runs `erpctl update` and waits until every service is ready.
+
+If a step after the backup fails, it goes back to the previous release. The backup stays. Point the agent’s systemd unit at `.erp4us/stack/bin/erpctl` so that it restarts with the new `erpctl`.
+
+### By hand
 
 Every image is pinned by digest: the erp4us images in `images.lock`, the third-party images in `compose.yaml`. A new release is a newer platform checkout, and `erpctl update` brings the installation to it. Data volumes stay.
 
@@ -55,7 +70,7 @@ Keep it running, for example as a systemd service of the user who runs `erpctl`;
 
 Be aware of these before you rely on an installation:
 
-- **No release yet.** The platform `main` branch is pinned to tested image sets, but there is no production release with version numbers yet.
+- **No production release yet.** Every release on the platform `main` branch is a tested image set, but none is meant for real business data yet.
 - **Certificates.** The site certificate from `erpctl init` is valid for 825 days. There is no renewal command yet.
 - **No downgrade.** To go back to an older release, restore a backup made with it.
 

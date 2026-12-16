@@ -19,6 +19,8 @@ sudo install -m 0755 erpctl /usr/local/bin/erpctl
 erpctl version
 ```
 
+`erpctl` is a single static file, built from the platform `main` branch.
+
 Run every `erpctl` command in this directory. Elsewhere, pass `--platform-dir /path/to/erp4us-platform`.
 
 ## 2. Generate the installation: `erpctl init`
@@ -124,10 +126,10 @@ The containers restart on their own after a reboot when Docker starts, unless yo
 
 ## Updates
 
-Later releases come with a newer platform checkout: `git pull`, then `erpctl update`. To update single services from the administration panel, run `erpctl agent` on the server. See [Updates and backups](../updates-and-backups/).
+When a newer release is out, Administration → System shows it with its changelog and updates the whole installation with one click, as long as `erpctl agent` runs on the server. By hand: make a backup, `git pull`, download `erpctl` again and run `erpctl update`. See [Updates and backups](../updates-and-backups/).
 
 ## More users
 
-A new user needs a Keycloak account in the `erp4us` realm and an entry with permissions in `.erp4us/stack/identity-policy.json`. There is no command for this yet; see [Self-hosted install](https://github.com/erp4us-org/erp4us-platform/blob/main/docs/operations.md#self-hosted-install) in the platform operations guide.
+Add people in Administration → Users and choose what each role may do in Administration → Roles. To load many users at once, `erpctl demo-data --users FILE` reads them from a file; see [Self-hosted install](https://github.com/erp4us-org/erp4us-platform/blob/main/docs/operations.md#self-hosted-install) in the platform operations guide.
 
 Next: [Connect an AI model](../ai-model/).

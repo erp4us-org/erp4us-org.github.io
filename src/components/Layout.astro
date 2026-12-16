@@ -10,6 +10,7 @@ import {
   type Locale,
   type Page,
 } from "../site";
+import { ClientRouter } from "astro:transitions";
 import "../style.css";
 interface Props {
   locale: Locale;
@@ -103,14 +104,27 @@ const schema = article
     <link rel="icon" href="/brand/favicon.svg" />
     <link rel="stylesheet" href="/brand/tokens.css" />
     <script is:inline>
-      try {
-        const theme = localStorage.getItem("erp4us.site.theme");
-        if (theme === "light" || theme === "dark")
-          document.documentElement.dataset.theme = theme;
-      } catch {
-        /* Follow system preference. */
+      {
+        const applyTheme = (root = document.documentElement) => {
+          try {
+            const theme = localStorage.getItem("erp4us.site.theme");
+            if (theme === "light" || theme === "dark")
+              root.dataset.theme = theme;
+          } catch {
+            /* Follow system preference. */
+          }
+        };
+        applyTheme();
+        if (!window.erp4usTheme) {
+          window.erp4usTheme = true;
+          // Page transitions swap the document; keep the chosen theme.
+          document.addEventListener("astro:before-swap", (event) =>
+            applyTheme(event.newDocument.documentElement),
+          );
+        }
       }
     </script>
+    <ClientRouter />
     <meta property="og:type" content={article ? "article" : "website"} />
     <meta property="og:site_name" content="erp4us" />
     <meta property="og:title" content={titleTag} />
@@ -143,7 +157,7 @@ const schema = article
     <a class="skip" href="#content">
       {t("skip")}
     </a>
-    <header>
+    <header transition:name="site-header">
       <a class="word" href={path(locale, "home")} aria-label="erp4us">
         <img src="/brand/symbol.svg" alt="" width="36" height="36" /> erp
         <b>4</b>us
@@ -243,36 +257,63 @@ const schema = article
       </nav>
     </footer>
     <script>
-      const select = document.querySelector<HTMLSelectElement>("#site-theme");
-      if (select) {
-        const root = document.documentElement;
-        select.value = root.dataset.theme ?? "system";
-        select.hidden = false;
-        select.addEventListener("change", () => {
-          if (select.value === "system") delete root.dataset.theme;
-          else root.dataset.theme = select.value;
-          try {
-            localStorage.setItem("erp4us.site.theme", select.value);
-          } catch {
-            /* The theme still applies. */
-          }
-        });
-      }
-      const groups =
+      const groups = () =>
         document.querySelectorAll<HTMLDetailsElement>(".nav-group");
       document.addEventListener("click", (event) => {
-        for (const group of groups)
+        for (const group of groups())
           if (event.target instanceof Node && !group.contains(event.target))
             group.open = false;
       });
       document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
-        for (const group of groups) {
+        for (const group of groups()) {
           if (!group.open) continue;
           group.open = false;
           if (group.contains(document.activeElement))
             group.querySelector("summary")?.focus();
         }
+      });
+      // Sections fade in on scroll. Browsers with scroll-driven animations use
+      // CSS alone (style.css); the others use this observer. Reduced motion: none.
+      const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+      const reveal =
+        motion.matches &&
+        !CSS.supports("animation-timeline: view()") &&
+        "IntersectionObserver" in window;
+      const observer = reveal
+        ? new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries)
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("shown");
+                  observer?.unobserve(entry.target);
+                }
+            },
+            { rootMargin: "0px 0px -8% 0px" },
+          )
+        : undefined;
+      document.addEventListener("astro:page-load", () => {
+        const select = document.querySelector<HTMLSelectElement>("#site-theme");
+        if (select) {
+          const root = document.documentElement;
+          select.value = root.dataset.theme ?? "system";
+          select.hidden = false;
+          select.addEventListener("change", () => {
+            if (select.value === "system") delete root.dataset.theme;
+            else root.dataset.theme = select.value;
+            try {
+              localStorage.setItem("erp4us.site.theme", select.value);
+            } catch {
+              /* The theme still applies. */
+            }
+          });
+        }
+        if (!observer) return;
+        document.documentElement.classList.add("io-reveal");
+        for (const element of document.querySelectorAll(
+          ".reveal, main > .panel",
+        ))
+          observer.observe(element);
       });
     </script>
   </body>

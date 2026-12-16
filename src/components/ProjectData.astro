@@ -185,25 +185,27 @@ const date = (value: string) =>
   )}
 </section>
 <script>
-  const filter = document.querySelector<HTMLSelectElement>("#area-filter");
-  const items = document.querySelectorAll<HTMLElement>(
-    "#opportunity-list [data-areas]",
-  );
-  const empty = document.querySelector<HTMLElement>("#filter-empty");
-  if (filter && empty) {
-    filter.closest<HTMLElement>(".filter")?.removeAttribute("hidden");
-    const apply = () => {
-      let matches = 0;
-      for (const item of items) {
-        item.hidden = Boolean(
-          filter.value &&
-          !item.dataset.areas?.split(" ").includes(filter.value),
-        );
-        if (!item.hidden) matches++;
-      }
-      empty.hidden = matches > 0;
-    };
-    filter.addEventListener("change", apply);
-    apply();
-  }
+  document.addEventListener("astro:page-load", () => {
+    const filter = document.querySelector<HTMLSelectElement>("#area-filter");
+    const items = document.querySelectorAll<HTMLElement>(
+      "#opportunity-list [data-areas]",
+    );
+    const empty = document.querySelector<HTMLElement>("#filter-empty");
+    if (filter && empty) {
+      filter.closest<HTMLElement>(".filter")?.removeAttribute("hidden");
+      const apply = () => {
+        let matches = 0;
+        for (const item of items) {
+          item.hidden = Boolean(
+            filter.value &&
+            !item.dataset.areas?.split(" ").includes(filter.value),
+          );
+          if (!item.hidden) matches++;
+        }
+        empty.hidden = matches > 0;
+      };
+      filter.addEventListener("change", apply);
+      apply();
+    }
+  });
 </script>

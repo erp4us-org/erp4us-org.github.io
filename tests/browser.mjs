@@ -97,7 +97,7 @@ try {
       if (route === "/") {
         assert.equal(
           await page
-            .locator(`main a[href="${prefix}/vision/#answer-first"]`)
+            .locator(`main a[href="${prefix}/demos/#product-tour"]`)
             .count(),
           1,
         );
@@ -127,51 +127,19 @@ try {
         );
         await page.locator("#site-theme").selectOption("system");
         assert.equal(
-          await page.evaluate(() => {
-            const flow = [...document.querySelectorAll(".product-flow")].filter(
-              (element) => element.checkVisibility(),
-            );
-            const search = document.querySelector("#central-search");
-            return flow.length === 1 &&
-              search.compareDocumentPosition(flow[0]) &
-                Node.DOCUMENT_POSITION_FOLLOWING
-              ? "search-first"
-              : "flow-first";
-          }),
-          width <= 760 ? "search-first" : "flow-first",
+          await page.evaluate(
+            () =>
+              [...document.querySelectorAll(".product-flow")].filter(
+                (element) => element.checkVisibility(),
+              ).length,
+          ),
+          1,
         );
-        const search = page.locator("#central-search");
-        const stage = search.locator(".cs-stage");
-        assert.equal(await stage.getAttribute("aria-hidden"), "true");
+        const tour = page.locator("#product-tour");
+        assert.equal(await tour.locator(".tour-grid > li").count(), 6);
         assert.equal(
-          await stage.locator("a, button, input, [tabindex]").count(),
+          await tour.locator("img:not([alt]), img[alt='']").count(),
           0,
-        );
-        assert.equal(await search.locator(".cs-steps ol button").count(), 5);
-        const toggle = search.locator(".cs-toggle");
-        if (width <= 390) {
-          assert.match(await toggle.innerText(), /Play|abspielen/);
-          assert.equal(await stage.getAttribute("data-scene"), "find");
-        } else {
-          await stage.scrollIntoViewIfNeeded();
-          await page.waitForFunction(
-            () => document.querySelector(".cs-stage").dataset.scene !== "home",
-            undefined,
-            { timeout: 10000 },
-          );
-          await toggle.click();
-          assert.match(await toggle.innerText(), /Play|abspielen/);
-          const scene = await stage.getAttribute("data-scene");
-          await page.waitForTimeout(3000);
-          assert.equal(await stage.getAttribute("data-scene"), scene);
-        }
-        await search.locator(".cs-steps ol button").nth(4).click();
-        assert.equal(await stage.getAttribute("data-scene"), "talk");
-        assert.equal(
-          await search
-            .locator('.cs-steps ol button[aria-current="step"]')
-            .getAttribute("data-step"),
-          "4",
         );
       }
       if (route === "/vision/") {
@@ -230,47 +198,11 @@ try {
       ),
       `Demo layout overflows at ${width}px`,
     );
-    const walkthroughs = page.locator(".walkthrough");
-    assert.equal(await walkthroughs.count(), 3);
-    for (const walkthrough of await walkthroughs.all()) {
-      const progress = walkthrough.locator("progress");
-      const summary = walkthrough.locator("summary").first();
-      await summary.focus();
-      await page.keyboard.press("Enter");
-      await walkthrough.locator('progress[value="1"]').waitFor();
-      await walkthrough.locator(".reset").click();
-      assert.equal(await progress.evaluate((element) => element.value), 0);
-      await walkthrough.locator(".walkthrough-play").click();
-      assert.equal(await progress.evaluate((element) => element.value), 1);
-      const pause = walkthrough.locator(".walkthrough-pause");
-      await pause.click();
-      assert.match(await pause.innerText(), /Resume|Fortsetzen/);
-      await pause.click();
-      assert.match(await pause.innerText(), /Pause/);
-      await walkthrough.locator(".reset").click();
-      assert.equal(await progress.evaluate((element) => element.value), 0);
-      assert.ok(await pause.isDisabled());
-    }
-    if (width === 1440 || width === 390) {
-      const search = page.locator("#search");
-      await search.locator(".walkthrough-play").click();
-      await page.waitForFunction(
-        () => document.querySelector("#search progress").value === 3,
-        undefined,
-        { timeout: 15000 },
-      );
-      assert.ok(await search.locator(".walkthrough-pause").isDisabled());
-      const recordings = page.locator("#recordings video");
-      assert.equal(await recordings.count(), 4);
-      for (const recording of await recordings.all()) {
-        await recording.evaluate(async (player) => {
-          await player.play();
-          if (player.videoWidth !== 1280 || player.videoHeight !== 800)
-            throw Error("Unexpected UI recording dimensions");
-          player.pause();
-        });
-      }
-    }
+    assert.equal(
+      await page.locator("#product-tour .tour-grid > li").count(),
+      9,
+    );
+    assert.equal(await page.locator("video").count(), 0);
     assert.deepEqual(errors, []);
     await context.close();
   }

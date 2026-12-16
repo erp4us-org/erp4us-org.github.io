@@ -628,17 +628,6 @@ header nav a.header-cta:hover {
   background: var(--accent);
   font: 700 0.85rem var(--font-mono);
 }
-.role-cards h3 {
-  margin-block: 0 0.5rem;
-}
-.role-cards code {
-  display: inline-block;
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-sm);
-  background: var(--accent-soft);
-  color: var(--ink);
-  overflow-wrap: anywhere;
-}
 .stage-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
@@ -658,4 +647,68 @@ header nav a.header-cta:hover {
   display: inline-block;
   margin-block: 0.4rem;
   border: 1px solid var(--edge);
+}
+/* Motion: sections fade and rise into view; the process steps take turns. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main > .panel,
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+  .io-reveal :is(main > .panel, .reveal) {
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+  .io-reveal :is(main > .panel, .reveal):not(.shown) {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  .flow-steps li {
+    animation: flow-step 10s ease-in-out infinite;
+    animation-delay: calc(var(--step) * 2s);
+  }
+  .flow-steps li .flow-number {
+    animation: flow-number 10s ease-in-out infinite;
+    animation-delay: calc(var(--step) * 2s);
+  }
+}
+@keyframes flow-step {
+  0%,
+  28%,
+  100% {
+    border-color: var(--edge);
+    box-shadow: none;
+    transform: none;
+  }
+  5%,
+  20% {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+    transform: translateX(0.35rem);
+  }
+}
+@keyframes flow-number {
+  0%,
+  28%,
+  100% {
+    transform: none;
+  }
+  5%,
+  20% {
+    transform: scale(1.12);
+  }
 }

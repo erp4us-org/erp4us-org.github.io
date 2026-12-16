@@ -1,6 +1,6 @@
 ---
 title: Updates und Sicherungen
-description: Eine Installation mit erpctl update aktualisieren, einzelne Dienste aus der Verwaltungsoberfläche aktualisieren und die ganze Installation sichern und wiederherstellen.
+description: Eine Installation mit einem Klick oder mit erpctl update aktualisieren, einzelne Dienste aus der Verwaltungsoberfläche aktualisieren und die ganze Installation sichern und wiederherstellen.
 locale: de
 slug: updates-and-backups
 translationKey: updates-and-backups
@@ -8,6 +8,21 @@ order: 5
 ---
 
 ## Updates
+
+Jedes Release ist nach seinem Datum benannt, etwa `2026.12.16.1`, und hat einen Changelog. Die Fußzeile des Workspace zeigt das laufende Release; auf dem Server zeigt es `erpctl status`.
+
+### Mit einem Klick
+
+Wenn der Host-Agent läuft (siehe [unten](#einzelne-dienste-aus-der-verwaltungsoberfläche)), sucht er stündlich nach einem neueren Release. Administration → System zeigt dann das neue Release und was darin neu ist. Nach deiner Bestätigung
+
+1. prüft der Agent, ob 4 GiB Speicherplatz frei sind;
+2. legt er mit `erpctl backup create` eine Sicherung an;
+3. bringt er den Platform-Checkout auf das neue Release und lädt das passende `erpctl`;
+4. führt er `erpctl update` aus und wartet, bis jeder Dienst bereit ist.
+
+Schlägt ein Schritt nach der Sicherung fehl, geht er auf das vorige Release zurück. Die Sicherung bleibt. Lass die systemd-Unit des Agenten auf `.erp4us/stack/bin/erpctl` zeigen, damit er mit dem neuen `erpctl` neu startet.
+
+### Von Hand
 
 Jedes Image ist per Digest festgelegt: die erp4us-Images in `images.lock`, die Images von Drittanbietern in `compose.yaml`. Eine neue Version ist ein neuerer Platform-Checkout, und `erpctl update` bringt die Installation auf diesen Stand. Die Daten-Volumes bleiben.
 
@@ -55,7 +70,7 @@ Lass ihn dauerhaft laufen, zum Beispiel als systemd-Dienst des Benutzers, der `e
 
 Beachte diese Punkte, bevor du dich auf eine Installation verlässt:
 
-- **Noch keine Version.** Der `main`-Zweig der Platform ist auf getestete Image-Sätze festgelegt, aber es gibt noch keine Produktionsversion mit Versionsnummern.
+- **Noch kein Produktions-Release.** Jedes Release auf dem `main`-Zweig der Platform ist ein getesteter Image-Satz, aber noch keins ist für echte Geschäftsdaten gedacht.
 - **Zertifikate.** Das Zertifikat aus `erpctl init` gilt 825 Tage. Einen Befehl zum Erneuern gibt es noch nicht.
 - **Kein Downgrade.** Um zu einer älteren Version zurückzukehren, stellst du eine Sicherung wieder her, die mit ihr angelegt wurde.
 
