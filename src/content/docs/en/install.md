@@ -21,7 +21,7 @@ erpctl version
 
 `erpctl` is a single static file, built from the platform `main` branch.
 
-Run every `erpctl` command in this directory. Elsewhere, pass `--platform-dir /path/to/erp4us-platform`.
+Run the following commands in the checkout. Elsewhere, specify both `--platform-dir /path/to/erp4us-platform` and `--root /path/to/erp4us-platform/.erp4us`.
 
 ## 2. Generate the installation: `erpctl init`
 
@@ -63,7 +63,7 @@ Everything goes into `.erp4us/` (mode `0700`, ignored by Git). It is the only co
 | `secrets/keycloak-realm.json` | The Keycloak realm `erp4us` with the Workspace client and the `admin` user              |
 | `secrets/`                    | Object-store keys, model gateway keys and the TLS private keys                          |
 | `tls/ca.pem`, `tls/site.pem`  | A local certificate authority and the site certificate it signed for your host name     |
-| `identity-policy.json`        | What each user may do in erp4us; `admin` gets every permission                          |
+| `identity-policy.json`        | Initial administrator and path to the grants managed by Registry                        |
 | `workspace-models.json`       | Assistant settings: model routes, prices and monthly budget                             |
 
 The private key of the local certificate authority is not kept. The site certificate is valid for 825 days.
@@ -107,9 +107,7 @@ To try it out, `erpctl demo-data` after `erpctl up --profile all` fills an empty
 
 4. Keycloak asks for a new password: at least 12 characters, not the user name. The generated one no longer works afterwards.
 
-The Keycloak administration console is at `https://HOST/admin/`. It uses a separate Keycloak administrator: user `admin` with `KEYCLOAK_ADMIN_PASSWORD` from `.erp4us/stack/compose.env`.
-
-If you open the port to a network (`--listen 0.0.0.0`), keep the server off the public internet: the Keycloak administration console is served on the same address.
+The sign-in administration console uses a separate address: `https://HOST:8444/admin/`. Use the host name from `init`. The console listens on `127.0.0.1` by default, even with `--listen 0.0.0.0`. For remote access, use the [private tunnel in the operations guide](https://github.com/erp4us-org/erp4us-platform/blob/main/docs/operations.md#self-hosted-install). The console account `admin` uses `KEYCLOAK_ADMIN_PASSWORD` from `.erp4us/stack/compose.env`.
 
 ## Stop, start and inspect
 
@@ -126,10 +124,10 @@ The containers restart on their own after a reboot when Docker starts, unless yo
 
 ## Updates
 
-When a newer release is out, Administration → System shows it with its changelog and updates the whole installation with one click, as long as `erpctl agent` runs on the server. By hand: make a backup, `git pull`, download `erpctl` again and run `erpctl update`. See [Updates and backups](../updates-and-backups/).
+With the `diagnostics` profile and `erpctl agent` running, review a newer release in **Administration → System** and confirm the update. For manual steps see [Updates and backups](../updates-and-backups/).
 
 ## More users
 
-Add people in Administration → Users and choose what each role may do in Administration → Roles. To load many users at once, `erpctl demo-data --users FILE` reads them from a file; see [Self-hosted install](https://github.com/erp4us-org/erp4us-platform/blob/main/docs/operations.md#self-hosted-install) in the platform operations guide.
+Use **Administration → Users** to add people and **Roles** to set permissions. On the server, `erpctl user list` and `erpctl role list` show the current assignments and roles.
 
 Next: [Connect an AI model](../ai-model/).

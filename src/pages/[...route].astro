@@ -307,12 +307,14 @@ const knowledge = {
           <p>{knowledge.authority}</p>
           <ul>
             <li>
-              <a href={`${repo}/blob/main/docs/architecture/baseline.md`}>
+              <a href={`${repo}/blob/main/docs/architecture.md`}>
                 {t("architecture.link.baseline")} ↗
               </a>
             </li>
             <li>
-              <a href={`${repo}/blob/main/docs/architecture/technology.md`}>
+              <a
+                href={`${organization}/erp4us-platform/blob/main/docs/operations.md`}
+              >
                 {t("architecture.link.technology")} ↗
               </a>
             </li>
@@ -373,6 +375,7 @@ const knowledge = {
               "compose",
               "nats",
               "identity",
+              "storage",
             ].map((key) => (
               <li>
                 <strong>{t(`stack.${key}.name`)}</strong>
@@ -382,15 +385,6 @@ const knowledge = {
           </ul>
           <h3>{t("active")}</h3>
           <p>{t("stack.activeNote")}</p>
-          <h3>{t("stack.planned")}</h3>
-          <ul class="cards">
-            {["storage", "kubernetes", "mcp"].map((key) => (
-              <li>
-                <strong>{t(`stack.${key}.name`)}</strong>
-                <p>{t(`stack.${key}.detail`)}</p>
-              </li>
-            ))}
-          </ul>
           <h3>{t("stack.discussion")}</h3>
           <p>
             {t("stack.discussionNote")}{" "}
@@ -401,9 +395,7 @@ const knowledge = {
           <h3>{t("stack.sources")}</h3>
           <ul>
             <li>
-              <a href={`${repo}#run-the-first-slice`}>
-                {t("stack.quickstart")}
-              </a>
+              <a href={`${repo}#run-locally`}>{t("stack.quickstart")}</a>
             </li>
             <li>
               <a href={policies.decisions}>{t("stack.decisions")}</a>
@@ -533,8 +525,7 @@ const knowledge = {
           <h2>{t("repositories.map")}</h2>
           <p>{t("repositories.dev")}</p>
           <p>
-            <a href={`${repo}#run-the-first-slice`}>{t("stack.quickstart")}</a>{" "}
-            ·{" "}
+            <a href={`${repo}#run-locally`}>{t("stack.quickstart")}</a> ·{" "}
             <a href={`${path(locale, "architecture")}#repositories`}>
               {t("repositories.map")} →
             </a>

@@ -13,14 +13,14 @@ Every release is named by its date, such as `2026.12.16.1`, and comes with a cha
 
 ### With one click
 
-When the host agent runs (see [below](#single-services-from-the-administration-panel)), it looks for a newer release every hour. Administration → System then shows the new release and what’s new in it. After you confirm, the agent:
+When the `diagnostics` profile is active and the host agent runs (see [below](#single-services-from-the-administration-panel)), it looks for a newer release every hour. Administration → System then shows the new release and what’s new in it. After you confirm, the agent:
 
 1. checks that 4 GiB of disk space are free;
 2. makes a backup with `erpctl backup create`;
-3. moves the platform checkout to the new release and downloads the matching `erpctl`;
+3. moves the platform checkout to the new release and downloads `erpctl-latest` and checks its checksum;
 4. runs `erpctl update` and waits until every service is ready.
 
-If a step after the backup fails, it goes back to the previous release. The backup stays. Point the agent’s systemd unit at `.erp4us/stack/bin/erpctl` so that it restarts with the new `erpctl`.
+If the update fails, the agent attempts to return to the previous release. It keeps the backup. Check `erpctl status` and service health before resuming work. The [example service](https://github.com/erp4us-org/erp4us-platform/blob/main/docs/operations.md#the-whole-stack-to-a-newer-release) starts the agent with the downloaded binary.
 
 ### By hand
 
@@ -59,7 +59,7 @@ erpctl agent
 
 Keep it running, for example as a systemd service of the user who runs `erpctl`; the [platform operations guide](https://github.com/erp4us-org/erp4us-platform/blob/main/docs/operations.md#single-services-from-the-admin-panel) has an example unit. Without the agent, the panel reports that the host is unavailable.
 
-- The agent is off unless you start it. It runs with your Docker access, so it accepts only restart, update and rollback, and only for Master Data, Registry, Documents, the Workspace UI, Sales, Purchasing, Inventory and Manufacturing. Diagnostics, Keycloak and the one-time jobs follow `erpctl update`.
+- Individual actions apply to Master Data, Registry, Documents, the Workspace UI, Sales, Purchasing, Inventory and Manufacturing. Use `erpctl update` for the whole installation, including Diagnostics, sign-in and one-time jobs.
 - It takes the target image from `images.lock` or the recorded previous image, never from the request. Run `git pull` first, so that `images.lock` names the new images.
 - It listens on a Unix socket in `.erp4us/stack/agent/`, not on a network port, and admits only the Diagnostics container.
 - If an updated service does not become healthy, the agent starts the previous image again.
@@ -87,14 +87,15 @@ erpctl backup create
 - the `images.lock` the installation ran;
 - `backup.json` with the SHA-256 checksum of every file.
 
-| Volume            | Content                                           |
-| ----------------- | ------------------------------------------------- |
-| `mongo-data`      | All business data in MongoDB                      |
-| `object-data`     | Documents and article images                      |
-| `keycloak-db`     | Users, passwords and sign-in settings             |
-| `jetstream-data`  | Event streams between the services                |
-| `registry-ledger` | The assistant's budget ledger                     |
-| `identity-keys`   | Public sign-in keys, fetched again at every start |
+| Volume                | Content                                           |
+| --------------------- | ------------------------------------------------- |
+| `mongo-data`          | Business databases                                |
+| `object-data`         | Documents and article images                      |
+| `keycloak-db`         | Users, passwords and sign-in settings             |
+| `jetstream-data`      | Event streams between the services                |
+| `registry-ledger`     | The assistant's budget ledger                     |
+| `identity-principals` | Effective grants managed by Registry              |
+| `identity-keys`       | Public sign-in keys, fetched again at every start |
 
 Check a copy at any time; this needs no Docker:
 

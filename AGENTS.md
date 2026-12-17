@@ -1,6 +1,6 @@
 Use lowercase erp4us. Publish only capability claims supported by the application default branch. Edit stable translation keys rather than embedding copy in components. Keep PR checks credential-free and deployment main-only. Run the README validation sequence; record results and outstanding work in the PR. No production DNS changes or new external services without approval.
 
-Read the [README](README.md) and the applicable contributor and review guidance before making changes. Use the canonical workflow even when an agent cannot discover skills; read the linked standards and relevant skill files directly, without installing remote tooling. Follow the local Astro checks rather than the application's Cargo or Angular commands.
+Read the [README](README.md) and [contribution guide](https://github.com/erp4us-org/.github/blob/main/CONTRIBUTING.md). Use the local site checks. Include one English `Changelog:` sentence in the PR body. Check both versions of a guide against the owning service or command; put plans on the roadmap.
 
 ## Product philosophy
 

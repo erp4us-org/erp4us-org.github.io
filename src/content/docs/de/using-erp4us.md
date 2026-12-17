@@ -7,15 +7,16 @@ translationKey: using-erp4us
 order: 7
 ---
 
-erp4us entsteht zuerst für einen kleinen Maschinenbauer, der alle Teile zukauft: **Angebot → Auftrag → Einkauf → Wareneingang → Versand**. Die [Demos](../../demos/) zeigen jede der folgenden Seiten mit synthetischen Daten.
+Über die Suche oben findest du **Artikel** nach Name oder **Artikelnr.**, öffnest einen Auftrag oder stellst dem Assistenten eine Frage. Für den direkten Weg wählst du in der linken Seitenleiste ein Modul und darunter einen Bereich. Auf dem Handy öffnest du das **Menü**.
 
-## Der Workspace
+## Einen Auftrag bearbeiten
 
-- **Ein Layout.** Das Menü steht in einer Seitenleiste links. Brotkrumen und Prozessleiste bleiben beim Scrollen oben stehen, so siehst du immer, wo ein Datensatz im Ablauf steht.
-- **Arbeitsschritte.** Neben jedem Datensatz zeigen kompakte Arbeitsschritte, was wann und von wem erledigt wurde.
-- **Dokumente per E-Mail.** Angebote, Aufträge und Bestellungen werden PDFs mit deinem Briefkopf und gehen per E-Mail aus dem Firmenpostfach hinaus.
-- **Einkauf.** Nachbestellen schlägt Bestellungen für Artikel unter ihrem Mindestbestand vor, je Hauptlieferant und mit dessen Artikelnummer.
-- **Auf dem Handy.** Dieselben Seiten funktionieren auf einem schmalen Bildschirm; das Menü öffnet sich als Schublade.
+1. Öffne ein Angebot, prüfe Positionen und Preise und stelle es aus. Wandle ein angenommenes Angebot in einen Auftrag um und bestätige ihn.
+2. Prüfe, welche Mengen reserviert sind und was fehlt. Sieh die Einkaufsvorschläge je Lieferant durch und lege Entwürfe an. Das Ausstellen der Bestellung ist ein eigener Schritt.
+3. Vergleiche die bestellte Artikelversion mit der Lieferung. Buche die eingegangenen Mengen. Der **Wareneingang** zeigt die erwarteten Mengen, jede Buchung und den offenen Rest.
+4. Versende die bereitstehenden Mengen. Gib bei Artikeln mit Seriennummernpflicht die Nummern beim Versand ein. Öffne den Lieferschein zur Sendung.
+
+Im Datensatz bleiben Pfad und Prozessleiste oben sichtbar. Auf breiten Bildschirmen stehen die Arbeitsschritte neben dem Inhalt, auf schmalen darüber. Öffne einen Artikel, um Dateien, Versionen und Stückliste zu sehen. Mit der Freigabe wird ein Entwurf zur aktuellen Version. Eine Bestellung behält die bestellte Version.
 
 ## Mit dem Assistenten arbeiten
 
@@ -39,6 +40,6 @@ Administratoren finden diese Bereiche unter **Administration**:
 | Briefkopf    | Firmenname, Adresse und Logo für die PDFs.                                                       |
 | Mail         | Das Firmenpostfach für eingehende (IMAP) und ausgehende (SMTP) Mail.                             |
 | KI & Modelle | Das Modellprofil für Alltags- und Detailfragen wählen; Status und Budget sehen.                  |
-| System       | Prüfungen, das laufende Release, der Changelog und das Update mit einem Klick samt Sicherung.    |
+| System       | Prüfungen und Releases ansehen. Mit Diagnose und Host-Agent ein Update mit Sicherung bestätigen. |
 
 Der Release-Name in der Fußzeile, etwa `2026.12.16.1`, öffnet den Stand jedes Dienstes und was neu ist. Wie Updates und Sicherungen auf dem Server laufen: [Updates und Sicherungen](../updates-and-backups/).

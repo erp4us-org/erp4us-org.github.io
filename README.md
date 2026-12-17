@@ -1,6 +1,6 @@
 # erp4us website
 
-Source of the erp4us organization website, a static [Astro](https://astro.build/) site published to GitHub Pages.
+Static project website and [English and German guides](https://erp4us-org.github.io/docs/).
 
 ## Develop
 
@@ -22,4 +22,4 @@ GITHUB_SNAPSHOT=tests/fixtures/github.json npm run build && npm run links
 
 ## Content
 
-English (`src/i18n/en.json`) is the source catalog; every other catalog in `src/i18n/` must have the same keys. Register new locales in `src/site.ts`. The roadmap page summarizes [ROADMAP.md](https://github.com/erp4us-org/erp4us/blob/main/ROADMAP.md) in the application repository.
+Edit both [guide collections](src/content/docs/) together. Keep `translationKey` and `slug` aligned. English (`src/i18n/en.json`) is the source catalog; every other catalog in `src/i18n/` must have the same keys. Register new locales in `src/site.ts`. The roadmap page summarizes [ROADMAP.md](https://github.com/erp4us-org/erp4us/blob/main/ROADMAP.md) in the application repository.
