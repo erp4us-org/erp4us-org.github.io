@@ -1,46 +1,135 @@
 ---
-import { render, type CollectionEntry } from "astro:content";
-import Layout from "./Layout.astro";
-import { guidePath, guides } from "../docs";
-import { path, translate, type Locale } from "../site";
-const { entry, alternatives } = Astro.props as {
-  entry: CollectionEntry<"docs">;
-  alternatives: Partial<Record<Locale, string>>;
-};
-const { data } = entry;
-const { Content } = await render(entry);
-const t = (key: string) => translate(data.locale, key);
-const all = await guides(data.locale);
-const index = all.findIndex(({ id }) => id === entry.id);
-const previous = all[index - 1]?.data;
-const next = all[index + 1]?.data;
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { render } from "astro:content";
+import { audiences, guidePath, latest, type handbookPaths } from "../docs";
+import { path, translate } from "../site";
+
+type Props = Awaited<ReturnType<typeof handbookPaths>>[number]["props"];
+const { locale, version, versions, entry, guides } = Astro.props;
+const t = (key: string) => translate(locale, key);
+const title = entry?.data.title ?? t("docs.title");
+const description = entry?.data.description ?? t("docs.intro");
+const rendered = entry && (await render(entry));
+const Content = rendered?.Content;
+const sections = audiences.map((audience) => ({
+  id: audience,
+  label: t(`docs.${audience}`),
+  items: guides
+    .filter((g) => g.data.audience === audience)
+    .map(({ data }) => ({
+      label: data.title,
+      slug: data.slug,
+      description: data.description,
+    })),
+}));
+// Starlight prefixes sidebar links with the active locale.
+const sidebar = [
+  { label: t("docs.title"), link: guidePath("en", version) },
+  ...sections.map(({ label, items }) => ({
+    label,
+    items: items.map(({ label, slug }) => ({
+      label,
+      link: guidePath("en", version, slug),
+    })),
+  })),
+  { label: t("nav.roadmap"), link: path("en", "roadmap") },
+];
+const head = [
+  { tag: "link", attrs: { rel: "stylesheet", href: "/brand/tokens.css" } },
+  {
+    tag: "meta",
+    attrs: {
+      property: "og:image",
+      content: new URL("/brand/community-social.png", Astro.site).href,
+    },
+  },
+  {
+    tag: "script",
+    attrs: { type: "application/ld+json" },
+    content: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      inLanguage: locale,
+    }),
+  },
+];
 ---
 
-<Layout
-  locale={data.locale}
-  page="docs"
-  title={data.title}
-  description={data.description}
-  route={{ url: guidePath(data.locale, data.slug), alternatives }}
+<StarlightPage
+  frontmatter={{ title, description, head }}
+  sidebar={sidebar}
+  headings={
+    rendered?.headings ??
+    sections.map(({ id, label }) => ({ depth: 2, slug: id, text: label }))
+  }
 >
-  <article class="article guide">
-    <div class="hero">
-      <a href={path(data.locale, "docs")}>← {t("docs.back")}</a>
-      <h1>{data.title}</h1>
-      <p class="lead">{data.description}</p>
-    </div>
+  <nav aria-label={t("docs.version")}>
+    <details>
+      <summary>
+        {t("docs.version")}: {version || `${t("docs.latest")} · ${latest}`}
+      </summary>
+      {versions.map(({ tag, url, index }) => (
+        <a href={url} aria-current={tag === version ? "page" : undefined}>
+          {tag || t("docs.latest")}
+          {index ? ` · ${t("docs.title")}` : ""}
+        </a>
+      ))}
+    </details>
+  </nav>
+  <p>{description}</p>
+  {Content ? (
     <Content />
-    <nav class="guide-pager" aria-label={t("docs.pager")}>
-      {previous && (
-        <a href={guidePath(previous.locale, previous.slug)} rel="prev">
-          ← {previous.title}
-        </a>
-      )}
-      {next && (
-        <a href={guidePath(next.locale, next.slug)} rel="next">
-          {next.title} →
-        </a>
-      )}
-    </nav>
-  </article>
-</Layout>
+  ) : (
+    <>
+      {sections.map(({ id, label, items }) => (
+        <section>
+          <h2 id={id}>{label}</h2>
+          <ul>
+            {items.map((item) => (
+              <li>
+                <a href={guidePath(locale, version, item.slug)}>{item.label}</a>{" "}
+                — {item.description}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <p>{t("docs.status")}</p>
+    </>
+  )}
+</StarlightPage>
+<style>
+  :global(:root[data-theme]) {
+    --sl-font: var(--font-ui);
+    --sl-color-text-accent: var(--accent);
+    --sl-color-text-invert: var(--on-accent);
+    --sl-color-bg-accent: var(--accent);
+    --sl-color-bg-nav: var(--nav);
+    --sl-color-bg-sidebar: var(--nav);
+    --sl-color-bg: var(--surface);
+    --sl-color-text: var(--ink);
+  }
+  :global(.site-title::before) {
+    content: "";
+    background: url("/brand/symbol.svg") no-repeat center / contain;
+    inline-size: 2rem;
+    block-size: 2rem;
+  }
+  nav details {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.6rem 1rem;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--sl-color-text-accent);
+  }
+  details a {
+    display: block;
+    padding-block: 0.3rem;
+  }
+  section {
+    margin-block: 2rem;
+  }
+</style>

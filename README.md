@@ -23,3 +23,9 @@ GITHUB_SNAPSHOT=tests/fixtures/github.json npm run build && npm run links
 ## Content
 
 Edit both [guide collections](src/content/docs/) together. Keep `translationKey` and `slug` aligned. English (`src/i18n/en.json`) is the source catalog; every other catalog in `src/i18n/` must have the same keys. Register new locales in `src/site.ts`. The roadmap page summarizes [ROADMAP.md](https://github.com/erp4us-org/erp4us/blob/main/ROADMAP.md) in the application repository.
+
+## Publishing a handbook release
+
+Check the Platform tag's `images.lock` against the service and Workspace revisions. Append the tag to [the release list](src/docs.ts) in the same change. The undated guides are the first edition. Put new or changed pages under `{en,de}/YYYY.MM.DD.N/` with the same translation key for revisions. Unchanged pages carry forward. `/docs/` and `/de/docs/` show the newest published edition; a release after `docs/` pins it.
+
+For Workspace help, follow the [goods receipt example](src/content/docs/en/goods-receipt.md). Keep the help ID and anchor stable in both languages. The heading and first plain paragraph after the anchor supply the citation and answer in `/docs/help/<release>/<locale>.json`. Only marked user sections enter this index. Check the link with the matching Workspace change.

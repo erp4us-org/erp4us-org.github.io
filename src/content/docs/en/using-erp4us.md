@@ -5,6 +5,7 @@ locale: en
 slug: using-erp4us
 translationKey: using-erp4us
 order: 7
+audience: user
 ---
 
 Use the search at the top to find an **Article** by name or **Article no.**, open an order or ask the assistant a question. For direct navigation, choose a module and then a section in the left sidebar. On a phone, open **Menu**.
@@ -13,10 +14,10 @@ Use the search at the top to find an **Article** by name or **Article no.**, ope
 
 1. Open a quotation, review the lines and prices and issue it. Convert an accepted quotation to an order and confirm the order.
 2. Check which quantities are reserved and what is missing. Review the proposed purchases by supplier, then create drafts. Issuing a purchase order is a separate action.
-3. Check the ordered article version against the delivery. Record the quantities received. **Goods receipt** shows what was expected, each booking and what is still open.
+3. Check the delivery against the purchase order and record the quantities received. [Goods receipts](../goods-receipt/) shows each booking and what is still open.
 4. Ship the ready quantities. For articles tracked by serial number, enter the numbers when shipping. Open the delivery note for the shipment.
 
-On a record, the breadcrumb and process bar stay above the work. On wide screens the steps stay beside it, on narrow screens they move above it. Open an article to see its files, versions and bill of materials. Releasing a draft makes it the current version; a purchase order keeps the version ordered.
+On a record, the breadcrumb and process bar stay above the work. On wide screens the steps stay beside it, on narrow screens they move above it. Open an article to see its files and bill of materials.
 
 ## Working with the assistant
 

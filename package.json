@@ -23,6 +23,9 @@
   },
   "homepage": "https://github.com/erp4us-org/erp4us-org.github.io#readme",
   "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/mdx": "8.1.1",
+    "@astrojs/starlight": "0.43.3",
     "astro": "7.4.13"
   },
   "devDependencies": {
