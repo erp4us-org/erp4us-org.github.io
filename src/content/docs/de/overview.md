@@ -19,21 +19,21 @@ Installiert und betrieben wird es mit `erpctl`, dem Kommandozeilenwerkzeug aus d
 
 Der **Kern** läuft immer. **Profile** fügen Geschäftsbereiche hinzu, wenn du sie brauchst.
 
-| Bereich           | Dienste                                                                                                  | Gestartet durch           |
-| ----------------- | -------------------------------------------------------------------------------------------------------- | ------------------------- |
-| Zugang            | Caddy, der TLS-Proxy und einzige Dienst mit einem Port auf deinem Server; dahinter der Workspace         | Kern                      |
-| Anmeldung         | Keycloak mit seiner PostgreSQL-Datenbank                                                                 | Kern                      |
-| Daten, Ereignisse | MongoDB (eine Datenbank je Geschäftsdienst) und NATS JetStream                                           | Kern                      |
-| Stammdaten        | Artikel, Partner und Artikelbilder                                                                       | Kern                      |
-| Dokumente         | Hoch- und Herunterladen von Dokumenten, gespeichert in Garage, einem eingebauten S3-kompatiblen Speicher | Kern                      |
-| Assistent         | Registry hinter einem LiteLLM-Modell-Gateway; ein eingebautes Testmodell, bis du ein echtes anbindest    | Kern                      |
-| Verkauf           | Angebote und Aufträge                                                                                    | `--profile sales`         |
-| Einkauf           | Bestellvorschläge, Bestellungen und Lieferantenangebote                                                  | `--profile purchasing`    |
-| Lager             | Bestand, Reservierungen, Wareneingänge und Lieferungen                                                   | `--profile inventory`     |
-| Fertigung         | Produkte, Stücklisten und Fertigungsläufe                                                                | `--profile manufacturing` |
-| Diagnose          | Zustands- und Laufzeitinformationen für Administratoren                                                  | `--profile diagnostics`   |
+| Bereich           | Dienste                                                                                          | Gestartet durch           |
+| ----------------- | ------------------------------------------------------------------------------------------------ | ------------------------- |
+| Zugang            | TLS-Proxy für den Workspace und ein eigener Port für die Verwaltung                              | Kern                      |
+| Anmeldung         | Identitätsdienst mit eigener Datenbank                                                           | Kern                      |
+| Daten, Ereignisse | Eine Datenbank je Dienst und ein gemeinsamer Nachrichtendienst                                   | Kern                      |
+| Stammdaten        | Artikel, Partner und Artikelbilder                                                               | Kern                      |
+| Dokumente         | Hoch- und Herunterladen von Dokumenten, gespeichert in einem eingebauten S3-kompatiblen Speicher | Kern                      |
+| Assistent         | Registry mit einem Modell-Gateway; ein eingebautes Testmodell, bis du ein echtes anbindest       | Kern                      |
+| Verkauf           | Angebote und Aufträge                                                                            | `--profile sales`         |
+| Einkauf           | Bestellvorschläge, Bestellungen und Lieferantenangebote                                          | `--profile purchasing`    |
+| Lager             | Bestand, Reservierungen, Wareneingänge und Lieferungen                                           | `--profile inventory`     |
+| Fertigung         | Artikel, Stücklisten und Fertigungsläufe                                                         | `--profile manufacturing` |
+| Diagnose          | Zustands- und Laufzeitinformationen für Administratoren                                          | `--profile diagnostics`   |
 
-`--profile all` wählt alle Profile. Alle Dienste außer Caddy bleiben in privaten Docker-Netzen.
+`--profile all` wählt alle Profile. Nur der Proxy veröffentlicht Ports auf dem Host.
 
 ## Was zu einer Installation gehört
 
@@ -43,7 +43,7 @@ Der **Kern** läuft immer. **Profile** fügen Geschäftsbereiche hinzu, wenn du 
 | Deployment-Verzeichnis | `.erp4us/` im Checkout                       | Von `erpctl init` angelegt: alle Passwörter, Schlüssel und Zertifikate. Es ist die einzige Kopie.    |
 | Daten-Volumes          | Docker-Volumes mit dem Namen `erp4us-<id>_…` | Datenbanken, Dokumente, Anmeldedaten und Ereignisströme.                                             |
 
-`images.lock` legt jedes erp4us-Image per Digest fest, `compose.yaml` die Images von Drittanbietern. Wer denselben Checkout nutzt, startet dieselben Images.
+`images.lock` legt die erp4us-Images per Digest fest. `erpctl status` zeigt das installierte Release und Dienste mit abweichenden Images.
 
 ## Voraussetzungen
 

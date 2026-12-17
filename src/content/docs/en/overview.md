@@ -19,21 +19,21 @@ You install and operate it with `erpctl`, the command-line tool from the [erp4us
 
 The **core** always runs. **Profiles** add business areas when you need them.
 
-| Area            | Services                                                                                         | Started by                |
-| --------------- | ------------------------------------------------------------------------------------------------ | ------------------------- |
-| Entry point     | Caddy, the TLS proxy and the only service with a port on your server; the Workspace UI behind it | core                      |
-| Sign-in         | Keycloak with its PostgreSQL database                                                            | core                      |
-| Data and events | MongoDB (one database per business service) and NATS JetStream                                   | core                      |
-| Master data     | Articles, partners and article images                                                            | core                      |
-| Documents       | Document upload and download, stored in Garage, a built-in S3-compatible object store            | core                      |
-| Assistant       | Registry behind a LiteLLM model gateway; a built-in test model until you connect a real one      | core                      |
-| Sales           | Quotations and orders                                                                            | `--profile sales`         |
-| Purchasing      | Purchase proposals, purchase orders and supplier quotes                                          | `--profile purchasing`    |
-| Inventory       | Stock, reservations, goods receipts and shipments                                                | `--profile inventory`     |
-| Manufacturing   | Products, bills of materials and production runs                                                 | `--profile manufacturing` |
-| Diagnostics     | Health and runtime information for administrators                                                | `--profile diagnostics`   |
+| Area            | Services                                                                          | Started by                |
+| --------------- | --------------------------------------------------------------------------------- | ------------------------- |
+| Entry point     | TLS proxy for the Workspace and a separate administration port                    | core                      |
+| Sign-in         | Identity service with its own database                                            | core                      |
+| Data and events | One database per service and a shared event broker                                | core                      |
+| Master data     | Articles, partners and article images                                             | core                      |
+| Documents       | Document upload and download, stored in a built-in S3-compatible object store     | core                      |
+| Assistant       | Registry with a model gateway; a built-in test model until you connect a real one | core                      |
+| Sales           | Quotations and orders                                                             | `--profile sales`         |
+| Purchasing      | Purchase proposals, purchase orders and supplier quotes                           | `--profile purchasing`    |
+| Inventory       | Stock, reservations, goods receipts and shipments                                 | `--profile inventory`     |
+| Manufacturing   | Articles, bills of materials and production runs                                  | `--profile manufacturing` |
+| Diagnostics     | Health and runtime information for administrators                                 | `--profile diagnostics`   |
 
-`--profile all` selects every profile. All services except Caddy stay on private Docker networks.
+`--profile all` selects every profile. Only the proxy publishes ports on the host.
 
 ## What an installation contains
 
@@ -43,7 +43,7 @@ The **core** always runs. **Profiles** add business areas when you need them.
 | Deployment directory | `.erp4us/` inside the checkout             | Created by `erpctl init`: every password, key and certificate. It is the only copy.                  |
 | Data volumes         | Docker volumes named `erp4us-<id>_…`       | Databases, documents, sign-in data and event streams.                                                |
 
-`images.lock` pins each erp4us image by digest, and `compose.yaml` pins the third-party images. Everyone who runs the same checkout runs the same images.
+`images.lock` pins the erp4us images by digest. `erpctl status` shows the installed release and any services running a different image.
 
 ## Requirements
 

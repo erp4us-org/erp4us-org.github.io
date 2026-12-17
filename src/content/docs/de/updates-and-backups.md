@@ -13,14 +13,14 @@ Jedes Release ist nach seinem Datum benannt, etwa `2026.12.16.1`, und hat einen 
 
 ### Mit einem Klick
 
-Wenn der Host-Agent läuft (siehe [unten](#einzelne-dienste-aus-der-verwaltungsoberfläche)), sucht er stündlich nach einem neueren Release. Administration → System zeigt dann das neue Release und was darin neu ist. Nach deiner Bestätigung
+Wenn das Profil `diagnostics` aktiv ist und der Host-Agent läuft (siehe [unten](#einzelne-dienste-aus-der-verwaltungsoberfläche)), sucht er stündlich nach einem neueren Release. Administration → System zeigt dann das neue Release und was darin neu ist. Nach deiner Bestätigung
 
 1. prüft der Agent, ob 4 GiB Speicherplatz frei sind;
 2. legt er mit `erpctl backup create` eine Sicherung an;
-3. bringt er den Platform-Checkout auf das neue Release und lädt das passende `erpctl`;
+3. bringt er den Platform-Checkout auf das neue Release und lädt `erpctl-latest` und prüft die Prüfsumme;
 4. führt er `erpctl update` aus und wartet, bis jeder Dienst bereit ist.
 
-Schlägt ein Schritt nach der Sicherung fehl, geht er auf das vorige Release zurück. Die Sicherung bleibt. Lass die systemd-Unit des Agenten auf `.erp4us/stack/bin/erpctl` zeigen, damit er mit dem neuen `erpctl` neu startet.
+Schlägt das Update fehl, versucht der Agent zum vorigen Release zurückzukehren. Die Sicherung bleibt. Prüfe `erpctl status` und den Zustand der Dienste, bevor du weiterarbeitest. Der [Beispieldienst](https://github.com/erp4us-org/erp4us-platform/blob/main/docs/operations.md#the-whole-stack-to-a-newer-release) startet den Agenten mit der heruntergeladenen Datei.
 
 ### Von Hand
 
@@ -59,7 +59,7 @@ erpctl agent
 
 Lass ihn dauerhaft laufen, zum Beispiel als systemd-Dienst des Benutzers, der `erpctl` ausführt; die [Betriebsanleitung der Platform](https://github.com/erp4us-org/erp4us-platform/blob/main/docs/operations.md#single-services-from-the-admin-panel) enthält eine Beispiel-Unit. Ohne den Agenten meldet die Oberfläche, dass der Host nicht erreichbar ist.
 
-- Der Agent läuft nur, wenn du ihn startest. Er arbeitet mit deinem Docker-Zugriff und nimmt deshalb nur Neustart, Update und Zurücksetzen an, und nur für Stammdaten, Registry, Dokumente, die Workspace-Oberfläche, Verkauf, Einkauf, Lager und Fertigung. Diagnose, Keycloak und die einmaligen Jobs folgen `erpctl update`.
+- Einzelaktionen gelten für Stammdaten, Registry, Dokumente, Workspace, Verkauf, Einkauf, Lager und Fertigung. `erpctl update` aktualisiert die gesamte Installation einschließlich Diagnose, Anmeldung und einmaliger Aufgaben.
 - Das Ziel-Image nimmt er aus `images.lock` oder aus dem gespeicherten vorherigen Image, nie aus der Anfrage. Führe zuerst `git pull` aus, damit `images.lock` die neuen Images nennt.
 - Er lauscht auf einem Unix-Socket in `.erp4us/stack/agent/`, nicht auf einem Netzwerkport, und lässt nur den Diagnose-Container zu.
 - Wird ein aktualisierter Dienst nicht gesund, startet der Agent wieder das vorherige Image.
@@ -87,14 +87,15 @@ erpctl backup create
 - die `images.lock`, mit der die Installation lief;
 - `backup.json` mit der SHA-256-Prüfsumme jeder Datei.
 
-| Volume            | Inhalt                                                   |
-| ----------------- | -------------------------------------------------------- |
-| `mongo-data`      | Alle Geschäftsdaten in MongoDB                           |
-| `object-data`     | Dokumente und Artikelbilder                              |
-| `keycloak-db`     | Benutzer, Passwörter und Anmeldeeinstellungen            |
-| `jetstream-data`  | Ereignisströme zwischen den Diensten                     |
-| `registry-ledger` | Das Budgetbuch des Assistenten                           |
-| `identity-keys`   | Öffentliche Anmeldeschlüssel, bei jedem Start neu geholt |
+| Volume                | Inhalt                                                   |
+| --------------------- | -------------------------------------------------------- |
+| `mongo-data`          | Geschäftsdatenbanken                                     |
+| `object-data`         | Dokumente und Artikelbilder                              |
+| `keycloak-db`         | Benutzer, Passwörter und Anmeldeeinstellungen            |
+| `jetstream-data`      | Ereignisströme zwischen den Diensten                     |
+| `registry-ledger`     | Das Budgetbuch des Assistenten                           |
+| `identity-principals` | Von Registry verwaltete Zugriffsrechte                   |
+| `identity-keys`       | Öffentliche Anmeldeschlüssel, bei jedem Start neu geholt |
 
 Eine Kopie prüfst du jederzeit, ohne Docker:
 
