@@ -526,34 +526,6 @@ nav a.header-cta {
   max-width: 100%;
   height: auto;
 }
-.guide table {
-  display: block;
-  overflow-x: auto;
-  border-collapse: collapse;
-  margin-block: 1rem;
-}
-.guide th,
-.guide td {
-  padding: 0.4rem 0.6rem;
-  border: 1px solid var(--edge-strong);
-  text-align: start;
-  vertical-align: top;
-}
-.guide blockquote {
-  margin-inline: 0;
-  padding-inline-start: 1rem;
-  border-inline-start: 3px solid var(--edge-strong);
-}
-.guide-pager {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-block-start: 2.5rem;
-}
-.guide-pager a[rel="next"] {
-  margin-inline-start: auto;
-}
 @media (max-width: 520px) {
   .nav-group > div {
     position: static;

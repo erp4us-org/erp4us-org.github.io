@@ -5,6 +5,7 @@ locale: de
 slug: using-erp4us
 translationKey: using-erp4us
 order: 7
+audience: user
 ---
 
 Über die Suche oben findest du **Artikel** nach Name oder **Artikelnr.**, öffnest einen Auftrag oder stellst dem Assistenten eine Frage. Für den direkten Weg wählst du in der linken Seitenleiste ein Modul und darunter einen Bereich. Auf dem Handy öffnest du das **Menü**.
@@ -13,10 +14,10 @@ order: 7
 
 1. Öffne ein Angebot, prüfe Positionen und Preise und stelle es aus. Wandle ein angenommenes Angebot in einen Auftrag um und bestätige ihn.
 2. Prüfe, welche Mengen reserviert sind und was fehlt. Sieh die Einkaufsvorschläge je Lieferant durch und lege Entwürfe an. Das Ausstellen der Bestellung ist ein eigener Schritt.
-3. Vergleiche die bestellte Artikelversion mit der Lieferung. Buche die eingegangenen Mengen. Der **Wareneingang** zeigt die erwarteten Mengen, jede Buchung und den offenen Rest.
+3. Vergleiche die Lieferung mit der Bestellung und buche die eingegangenen Mengen. Unter [Wareneingänge](../goods-receipt/) siehst du jede Buchung und den offenen Rest.
 4. Versende die bereitstehenden Mengen. Gib bei Artikeln mit Seriennummernpflicht die Nummern beim Versand ein. Öffne den Lieferschein zur Sendung.
 
-Im Datensatz bleiben Pfad und Prozessleiste oben sichtbar. Auf breiten Bildschirmen stehen die Arbeitsschritte neben dem Inhalt, auf schmalen darüber. Öffne einen Artikel, um Dateien, Versionen und Stückliste zu sehen. Mit der Freigabe wird ein Entwurf zur aktuellen Version. Eine Bestellung behält die bestellte Version.
+Im Datensatz bleiben Pfad und Prozessleiste oben sichtbar. Auf breiten Bildschirmen stehen die Arbeitsschritte neben dem Inhalt, auf schmalen darüber. Öffne einen Artikel, um Dateien und Stückliste zu sehen.
 
 ## Mit dem Assistenten arbeiten
 

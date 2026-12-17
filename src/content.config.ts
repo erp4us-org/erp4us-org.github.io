@@ -3,7 +3,9 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 export const collections = {
-  docs: defineCollection({
+  // StarlightPage renders our versioned routes; don't also publish raw file IDs.
+  docs: defineCollection({ loader: async () => [] }),
+  guides: defineCollection({
     // Locales share slugs, so the ID is the path (en/install), not the slug.
     loader: glob({
       pattern: "**/*.md",
@@ -17,6 +19,13 @@ export const collections = {
       slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
       translationKey: z.string().min(1),
       order: z.number().int().positive(),
+      audience: z.enum(["user", "admin", "developer"]).default("admin"),
+      help: z
+        .object({
+          id: z.string().regex(/^[a-z][a-z0-9.-]+$/),
+          anchor: z.string().regex(/^[a-z][a-z0-9-]+$/),
+        })
+        .optional(),
     }),
   }),
   devlog: defineCollection({
