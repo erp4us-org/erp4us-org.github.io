@@ -14,8 +14,8 @@ const browser = await chromium.launch({
 try {
   for (const [width, height, colorScheme, prefix] of [
     [1440, 1000, "light", ""],
-    [768, 1000, "light", "/de"],
-    [390, 844, "dark", "/de"],
+    [768, 1000, "light", "/en"],
+    [390, 844, "dark", "/en"],
     [320, 800, "dark", ""],
   ]) {
     const context = await browser.newContext({
@@ -46,7 +46,7 @@ try {
       assert.equal(response.status(), 200);
       assert.equal(
         await page.locator("html").getAttribute("lang"),
-        prefix ? "de" : "en",
+        prefix ? "en" : "de",
       );
       assert.equal(await page.locator("main h1").count(), 1);
       assert.ok(
@@ -139,6 +139,13 @@ try {
           ),
           1,
         );
+        await page.locator('label[for="walk-products"]').click();
+        await page.keyboard.press("ArrowRight");
+        assert.ok(await page.locator("#walk-motor").isChecked());
+        assert.equal(
+          await page.locator(".walkthrough figure:visible").count(),
+          1,
+        );
         const tour = page.locator("#product-tour");
         assert.equal(await tour.locator(".tour-grid > li").count(), 6);
         assert.equal(
@@ -207,6 +214,14 @@ try {
       9,
     );
     assert.equal(await page.locator("video").count(), 0);
+    if (width === 390) {
+      await page.goto(base + "/de/vision/?from=test#answer-first");
+      await page.waitForURL(base + "/vision/?from=test#answer-first", {
+        timeout: 5000,
+      });
+      await page.locator('a[lang="en"]').first().click();
+      await page.waitForURL(base + "/en/vision/", { timeout: 5000 });
+    }
     assert.deepEqual(errors, []);
     await context.close();
   }

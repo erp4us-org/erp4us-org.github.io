@@ -24,15 +24,15 @@ const sections = audiences.map((audience) => ({
 }));
 // Starlight prefixes sidebar links with the active locale.
 const sidebar = [
-  { label: t("docs.title"), link: guidePath("en", version) },
+  { label: t("docs.title"), link: guidePath("de", version) },
   ...sections.map(({ label, items }) => ({
     label,
     items: items.map(({ label, slug }) => ({
       label,
-      link: guidePath("en", version, slug),
+      link: guidePath("de", version, slug),
     })),
   })),
-  { label: t("nav.roadmap"), link: path("en", "roadmap") },
+  { label: t("nav.roadmap"), link: path("de", "roadmap") },
 ];
 const searchTitle = entry?.data.slug === "install" ? t("seo.install") : title;
 const head = [
@@ -141,3 +141,16 @@ const head = [
     margin-block: 2rem;
   }
 </style>
+<script>
+  // Give keyboard users a scroll target only when a guide table overflows.
+  const tableObserver = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      if (target.scrollWidth > target.clientWidth)
+        target.setAttribute("tabindex", "0");
+      else target.removeAttribute("tabindex");
+    }
+  });
+  document
+    .querySelectorAll("main table")
+    .forEach((table) => tableObserver.observe(table));
+</script>

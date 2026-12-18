@@ -1,7 +1,7 @@
 import en from "./i18n/en.json";
 import de from "./i18n/de.json";
 export const catalogs = { en, de };
-export const languages = { en: "English", de: "Deutsch" };
+export const languages = { de: "Deutsch", en: "English" };
 export type Locale = keyof typeof catalogs;
 export const pages = [
   "home",
@@ -21,7 +21,7 @@ export const pages = [
 ] as const;
 export type Page = (typeof pages)[number];
 export const path = (l: Locale, p: Page) =>
-  `/${l === "en" ? "" : l + "/"}${p === "home" ? "" : p + "/"}`;
+  `/${l === "de" ? "" : l + "/"}${p === "home" ? "" : p + "/"}`;
 export const repo = "https://github.com/erp4us-org/erp4us";
 export const organization = "https://github.com/erp4us-org";
 export const sponsors = "https://github.com/sponsors/erp4us-org";

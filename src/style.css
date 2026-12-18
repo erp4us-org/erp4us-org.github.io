@@ -105,6 +105,8 @@ nav a[aria-current] {
 }
 h1,
 h2 {
+  overflow-wrap: anywhere;
+  hyphens: auto;
   line-height: 1.12;
   text-wrap: balance;
   letter-spacing: -0.042em;
@@ -554,52 +556,6 @@ header nav a.header-cta:hover {
   background: var(--accent-hover);
   color: var(--on-accent);
 }
-.product-flow {
-  margin: 0;
-  padding: clamp(1rem, 3vw, 2rem);
-  border: 1px solid var(--edge);
-  border-radius: var(--radius-lg);
-  background: var(--accent-soft);
-}
-.product-flow.flow-narrow {
-  display: none;
-  margin-block-end: 1.25rem;
-}
-@media (max-width: 760px) {
-  .product-flow.flow-wide {
-    display: none;
-  }
-  .product-flow.flow-narrow {
-    display: block;
-  }
-}
-.flow-steps {
-  display: grid;
-  gap: 0.6rem;
-  list-style: none;
-  padding: 0;
-  margin-block: 1rem;
-}
-.flow-steps li {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  min-height: 3rem;
-  padding: 0.6rem 0.85rem;
-  border: 1px solid var(--edge);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-}
-.flow-number {
-  display: grid;
-  place-items: center;
-  flex: 0 0 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  color: var(--on-accent);
-  background: var(--accent);
-  font: 700 0.85rem var(--font-mono);
-}
 .stage-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
@@ -649,38 +605,138 @@ header nav a.header-cta:hover {
     opacity: 0;
     transform: translateY(1.25rem);
   }
-  .flow-steps li {
-    animation: flow-step 10s ease-in-out infinite;
-    animation-delay: calc(var(--step) * 2s);
+}
+
+.home h1 {
+  max-width: 13ch;
+  font-size: clamp(2.6rem, 5.25vw, 4.7rem);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+.home .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.home .eyebrow::before {
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 0.16rem;
+  background: var(--accent);
+  box-shadow: 0 0 0 0.22rem var(--accent-soft);
+}
+.home .lead {
+  color: var(--ink);
+  line-height: 1.48;
+}
+.home .caution {
+  font-size: 0.85rem;
+}
+.home {
+  isolation: isolate;
+  position: relative;
+}
+.home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at 68% 50%,
+    var(--accent-soft),
+    transparent 68%
+  );
+}
+.path-strip ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 1.2rem 0;
+  margin: 0 0 1.5rem;
+  list-style: none;
+  border-block: 1px solid var(--edge);
+}
+.path-strip li {
+  flex: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+.path-strip li:last-child {
+  flex: 0 1 auto;
+}
+.path-strip li:not(:last-child)::after {
+  content: "";
+  height: 1px;
+  background: var(--edge-strong);
+  flex: 1;
+}
+.path-strip span {
+  font: 600 0.8rem var(--font-mono);
+  color: var(--accent);
+}
+.panel:has(#faq-title) details {
+  border-bottom: 1px solid var(--edge);
+  padding: 0.9rem 0;
+}
+.panel:has(#faq-title) summary {
+  font-weight: 650;
+}
+.panel:has(#faq-title) p {
+  max-width: 70ch;
+  margin-top: 0.7rem;
+}
+@media (max-width: 900px) {
+  .path-strip {
+    display: none;
   }
-  .flow-steps li .flow-number {
-    animation: flow-number 10s ease-in-out infinite;
-    animation-delay: calc(var(--step) * 2s);
+  .home {
+    grid-template-columns: 1fr;
+    padding-block: 2rem;
+  }
+  .home h1 {
+    max-width: 100%;
+    font-size: clamp(2rem, 8vw, 3.8rem);
   }
 }
-@keyframes flow-step {
-  0%,
-  28%,
-  100% {
-    border-color: var(--edge);
-    box-shadow: none;
-    transform: none;
+@media (max-width: 760px) {
+  header {
+    gap: 0.65rem;
+    font-size: 0.84rem;
   }
-  5%,
-  20% {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 1px var(--accent);
-    transform: translateX(0.35rem);
+  header nav:not(.utility) {
+    gap: 0.38rem 0.8rem;
+  }
+  .utility {
+    gap: 0.45rem;
+  }
+  .utility select {
+    max-width: 6.5rem;
+  }
+  header nav a.header-cta {
+    display: none;
+  }
+  .nav-group:last-child > div {
+    right: 0;
+  }
+  .home .buttons {
+    gap: 0.65rem;
+    font-size: 0.9rem;
+  }
+  .home .buttons a {
+    padding: 0.6em 0.7em;
   }
 }
-@keyframes flow-number {
-  0%,
-  28%,
-  100% {
-    transform: none;
+@media (prefers-reduced-motion: no-preference) {
+  .buttons a {
+    transition:
+      transform 0.18s ease,
+      background 0.18s ease;
   }
-  5%,
-  20% {
-    transform: scale(1.12);
+  .buttons a:hover {
+    transform: translateY(-2px);
   }
 }

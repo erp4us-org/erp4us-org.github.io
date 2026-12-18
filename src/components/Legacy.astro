@@ -1,0 +1,23 @@
+---
+const target = Astro.url.pathname.slice(3) || "/";
+const url = new URL(target, Astro.site);
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>erp4us</title>
+    <link rel="canonical" href={url} />
+    <meta http-equiv="refresh" content={"0;url=" + target} />
+    <script is:inline>
+      const dest = document.querySelector('link[rel="canonical"]').href;
+      location.replace(
+        new URL(dest).pathname + location.search + location.hash,
+      );
+    </script>
+  </head>
+  <body>
+    <a href={target}>erp4us</a>
+  </body>
+</html>

@@ -39,6 +39,11 @@ pages = {}
 for f in root.rglob('*.html'):
     parser = Links()
     parser.feed(f.read_text())
+    if f.is_relative_to(root / 'de'):
+        dest = root / f.relative_to(root / 'de')
+        assert urlsplit(parser.canonical).path == '/' + str(dest.relative_to(root)).removesuffix('index.html'), f
+        assert dest.is_file() and 'http-equiv="refresh"' in f.read_text(), f
+        continue
     pages[f] = parser
 assert root / 'index.html' in pages
 def target_of(url):
@@ -46,6 +51,9 @@ def target_of(url):
     return target / 'index.html' if target.is_dir() else target
 
 for f, page in pages.items():
+    assert page.lang == ('en' if f.is_relative_to(root / 'en') else 'de'), f
+    if page.lang == 'de':
+        assert (root / 'de' / f.relative_to(root)).is_file(), f
     assert target_of(page.canonical) == f, (f, page.canonical)
     assert page.meta['og:url'] == page.canonical, f
     assert page.meta['description'] and page.meta['og:description'], f
@@ -85,7 +93,7 @@ for urls in (locations(root / 'sitemap.xml'),
              [url for index in locations(root / 'sitemap-index.xml') for url in locations(target_of(index))]):
     assert len(urls) == len(public) and set(urls) == public, set(urls) ^ public
 assert 'Sitemap: ' + urljoin(pages[root / 'index.html'].canonical, 'sitemap.xml') in (root / 'robots.txt').read_text()
-for lang, folder in [('en', root), ('de', root / 'de')]:
+for lang, folder in [('de', root), ('en', root / 'en')]:
     feed = ElementTree.parse(folder / 'devlog/rss.xml')
     assert feed.findtext('./channel/language') == lang
     assert {item.text for item in feed.findall('./channel/item/link')} == {

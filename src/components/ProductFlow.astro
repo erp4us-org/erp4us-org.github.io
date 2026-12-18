@@ -1,29 +1,181 @@
 ---
 import { path, translate, type Locale } from "../site";
-
-interface Props {
-  locale: Locale;
-  class?: string;
-}
-const { locale, class: className } = Astro.props;
-const t = (key: string) => translate(locale, key);
-const flowSteps = ["quotation", "order", "purchase", "receipt", "shipment"];
+const { locale } = Astro.props as { locale: Locale };
+const t = (key: string) => translate(locale, "story." + key);
 ---
 
-<figure class:list={["product-flow", className]}>
-  <h2>{t("product.flow.title")}</h2>
-  <ol class="flow-steps">
-    {flowSteps.map((step, index) => (
-      <li style={`--step: ${index}`}>
-        <span class="flow-number" aria-hidden="true">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-        <strong>{t(`product.flow.${step}`)}</strong>
-      </li>
+<figure class="product-flow">
+  <figcaption>{t("label")}</figcaption>
+  <h2>{t("question")}</h2>
+  <svg
+    viewBox="0 0 480 206"
+    fill="none"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <defs>
+      <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+        <circle cx="8" cy="8" r="0.9" fill="#728eac" opacity=".42" />
+      </pattern>
+      <linearGradient id="steel" x2="0" y2="1">
+        <stop stop-color="#92b5c6" />
+        <stop offset=".23" stop-color="#527489" />
+        <stop offset=".7" stop-color="#21384e" />
+        <stop offset="1" stop-color="#456079" />
+      </linearGradient>
+      <g id="endplate" stroke="#90e4dd" stroke-width="1.5">
+        <path d="M-32 -54H28L40 -43V43L28 54H-32L-42 44V-44Z" fill="#256774" />
+        <path d="M-24 -54H36L48 -43V43L36 54H-24L-34 44V-44Z" fill="#174452" />
+        <ellipse cx="7" rx="31" ry="42" fill="#21636b" />
+        <ellipse cx="7" rx="20" ry="27" fill="#132535" />
+        <ellipse cx="7" rx="12" ry="16" />
+        {[-24, 37].map((x) =>
+          [-41, 41].map((y) => (
+            <ellipse cx={x} cy={y} rx="3" ry="4" fill="#162435" />
+          )),
+        )}
+      </g>
+    </defs>
+    <rect width="480" height="206" fill="url(#grid)" />
+    <g transform="translate(238 101) rotate(-10)">
+      <path d="M-228 0H228" stroke="#acc1d9" stroke-dasharray="7 5" />
+      <g class="rear">
+        <use href="#endplate" x="-159" />
+      </g>
+      <g stroke="#b6cfdf" stroke-width="1.2">
+        <path
+          d="M-53 -59H52A43 59 0 0 1 52 59H-53A43 59 0 0 1-53 -59Z"
+          fill="url(#steel)"
+        />
+        {Array.from({ length: 11 }, (_, i) => {
+          const y = (i - 5) * 10;
+          const x = -57 - 43 * Math.sqrt(1 - (y / 59) ** 2);
+          return (
+            <path d={`M${x} ${y}h100`} stroke="#b2cdd8" stroke-width="3" />
+          );
+        })}
+        <ellipse cx="52" rx="44" ry="59" fill="#30495d" />
+        <ellipse cx="52" rx="36" ry="49" fill="#122338" />
+        <ellipse cx="52" rx="27" ry="37" fill="url(#steel)" />
+        <path d="M52 -13H126V13H52A10 13 0 0 1 52 -13Z" fill="url(#steel)" />
+        <ellipse cx="126" rx="10" ry="13" fill="#283f54" />
+        <path d="M-51 -58V-74L-38 -82H4V-64L-8 -56Z" fill="#416073" />
+        <path d="M-51 -74H-8V-56M-8 -74L4 -82" />
+      </g>
+      <g class="front">
+        <use href="#endplate" x="165" />
+      </g>
+    </g>
+    <path
+      d="M368 142 349 161H281M113 65 134 44H197"
+      stroke="#79d6d1"
+      stroke-dasharray="3 3"
+    />
+    <g fill="#8ae0da">
+      <rect x="278" y="158" width="6" height="6" rx="1" />
+      <rect x="194" y="41" width="6" height="6" rx="1" />
+    </g>
+  </svg>
+  <strong>{t("answer")}</strong>
+  <div class="quantity" aria-hidden="true">
+    {Array.from({ length: 20 }, (_, i) => (
+      <span class:list={{ reserved: i < 8 }} />
     ))}
-  </ol>
-  <figcaption>{t("product.flow.caption")}</figcaption>
-  <p>
-    <a href={path(locale, "roadmap")}>{t("product.proof")} →</a>
-  </p>
+  </div>
+  <div class="legend">
+    {["needed", "reserved", "missing"].map((k) => (
+      <span>{translate(locale, "vision.answerFirst." + k)}</span>
+    ))}
+  </div>
+  <p>{t("next")}</p>
+  <a href={path(locale, "vision") + "#answer-first"}>{t("proof")} →</a>
 </figure>
+<style>
+  figure {
+    margin: 0;
+    padding: clamp(1.1rem, 2.4vw, 2rem);
+    background:
+      radial-gradient(ellipse at 60% 39%, #223e51, transparent 58%), #142131;
+    color: #f4f8fc;
+    border-radius: 1.35rem;
+    box-shadow: 0 20px 50px -23px #071c3090;
+    border: 1px solid #335065;
+  }
+  figcaption {
+    color: #8fdbd8;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.73rem;
+  }
+  h2 {
+    font-size: clamp(1.28rem, 2.2vw, 1.8rem);
+    margin: 0.65rem 0 0;
+    letter-spacing: -0.03em;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    margin: 0.5rem 0;
+  }
+  strong {
+    font-size: 1.15rem;
+  }
+  .quantity {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 4px;
+    margin: 0.65rem 0 0.4rem;
+  }
+  .quantity span {
+    height: 0.65rem;
+    border-radius: 2px;
+    border: 1px solid #7891a9;
+  }
+  .quantity .reserved {
+    background: #75d7cf;
+    border-color: #75d7cf;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    gap: 0.2rem 0.55rem;
+    color: #c3d2e0;
+  }
+  p {
+    color: #d8e2ec;
+    margin: 0.85rem 0 0.55rem;
+    font-size: 0.93rem;
+  }
+  a {
+    color: #8ae0da;
+    font-weight: 650;
+    font-size: 0.9rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rear {
+      --dx: 54px;
+    }
+    .front {
+      --dx: -43px;
+    }
+    .rear,
+    .front {
+      animation: separate 1s 0.16s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .reserved {
+      animation: fill 0.7s 0.25s ease-out backwards;
+    }
+  }
+  @keyframes separate {
+    from {
+      transform: translateX(var(--dx));
+    }
+  }
+  @keyframes fill {
+    from {
+      background: transparent;
+    }
+  }
+</style>

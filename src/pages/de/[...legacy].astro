@@ -1,0 +1,16 @@
+---
+import Legacy from "../../components/Legacy.astro";
+import { pages, path } from "../../site";
+import { posts, articlePath } from "../../devlog";
+export async function getStaticPaths() {
+  const urls = [
+    ...pages.filter((p) => p !== "docs").map((p) => path("de", p)),
+    ...(await posts("de")).map(({ data }) => articlePath("de", data.slug)),
+  ];
+  return urls.map((url) => ({
+    params: { legacy: url.slice(1, -1) || undefined },
+  }));
+}
+---
+
+<Legacy />

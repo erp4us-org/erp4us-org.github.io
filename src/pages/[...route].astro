@@ -5,6 +5,7 @@ import ContributorWall from "../components/ContributorWall.astro";
 import Article from "../components/Article.astro";
 import AnswerFirst from "../components/AnswerFirst.astro";
 import LiveDemo from "../components/LiveDemo.astro";
+import Workflow from "../components/Workflow.astro";
 import ProductFlow from "../components/ProductFlow.astro";
 import ProductTour from "../components/ProductTour.astro";
 import CardIcon from "../components/CardIcon.astro";
@@ -129,30 +130,40 @@ const knowledge = {
   <Layout {locale} {page} title={searchTitle} description={intro}>
     <section class:list={["hero", { home }]}>
       <div>
-        {home && <p class="eyebrow">{t("early")}</p>}
+        {home && <p class="eyebrow">{t("story.eyebrow")}</p>}
         <h1>{title}</h1>
-        <p class="lead">{intro}</p>
+        <p class="lead">{home ? t("story.lead") : intro}</p>
         {home && (
           <>
+            <p class="section-note">{t("hero.stage")}</p>
             <div class="buttons">
               <a href={liveDemo}>
                 {t("product.launch")} <span aria-hidden="true">↗</span>
               </a>
               <a href={path(locale, "demos")}>{t("product.roles")} →</a>
-              <a href={organization}>{t("hero.github")} ↗</a>
             </div>
-            <p class="section-note">{t("product.alpha")}</p>
-            <p class="section-note">{t("hero.stage")}</p>
+            <p class="section-note caution">{t("product.alpha")}</p>
           </>
         )}
       </div>
-      {home && <ProductFlow {locale} class="flow-wide" />}
+      {home && <ProductFlow {locale} />}
     </section>
 
     {home && (
       <>
-        {/* On narrow screens the process card follows the hero text; only one copy is rendered visibly. */}
-        <ProductFlow {locale} class="flow-narrow" />
+        <section class="path-strip" aria-label={t("product.flow.title")}>
+          <ol>
+            {["quotation", "order", "purchase", "receipt", "shipment"].map(
+              (step, i) => (
+                <li>
+                  <span>0{i + 1}</span>
+                  {t("product.flow." + step)}
+                </li>
+              ),
+            )}
+          </ol>
+        </section>
+        <Workflow {locale} />
         <ProductTour {locale} />
         <section class="panel" aria-labelledby="showcase-title">
           <h2 id="showcase-title">{t("showcase.start")}</h2>
@@ -262,6 +273,7 @@ const knowledge = {
     {page === "demos" && (
       <>
         <LiveDemo {locale} />
+        <Workflow {locale} />
         <ProductTour {locale} full />
       </>
     )}
