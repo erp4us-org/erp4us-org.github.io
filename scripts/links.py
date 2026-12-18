@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
 from xml.etree import ElementTree
 import json
+import re
 
 root = Path('dist').resolve()
 class Links(HTMLParser):
@@ -67,8 +68,22 @@ for f, page in pages.items():
     if page.schema['@type'] == 'BlogPosting':
         assert page.schema['datePublished'] and page.meta['article:published_time'], f
 
-sitemap = ElementTree.parse(root / 'sitemap.xml')
-assert {loc.text for loc in sitemap.findall('.//{*}loc')} == {page.canonical for page in pages.values()}
+public = set()
+for page in pages.values():
+    archived = bool(re.search(r'/docs/\d{4}\.\d+\.\d+\.\d+/', page.canonical))
+    assert ('noindex' in page.meta.get('robots', '')) == archived, page.canonical
+    if not archived:
+        public.add(page.canonical)
+    if page.schema['@type'] == 'WebSite':
+        assert page.schema['name'] == 'erp4us'
+        assert page.schema['about']['@type'] == 'SoftwareApplication'
+
+def locations(file):
+    return [loc.text for loc in ElementTree.parse(file).findall('.//{*}loc')]
+
+for urls in (locations(root / 'sitemap.xml'),
+             [url for index in locations(root / 'sitemap-index.xml') for url in locations(target_of(index))]):
+    assert len(urls) == len(public) and set(urls) == public, set(urls) ^ public
 assert 'Sitemap: ' + urljoin(pages[root / 'index.html'].canonical, 'sitemap.xml') in (root / 'robots.txt').read_text()
 for lang, folder in [('en', root), ('de', root / 'de')]:
     feed = ElementTree.parse(folder / 'devlog/rss.xml')

@@ -58,7 +58,18 @@ const schema = article
   : {
       "@context": "https://schema.org",
       "@type": page === "home" ? "WebSite" : "WebPage",
-      name: title,
+      name: page === "home" ? "erp4us" : title,
+      ...(page === "home" && {
+        about: {
+          "@type": "SoftwareApplication",
+          name: "erp4us",
+          applicationCategory: "BusinessApplication",
+          license: repo + "/blob/main/LICENSE",
+          url: url.href,
+          description,
+          offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
+        },
+      }),
       description,
       url: url.href,
       inLanguage: locale,

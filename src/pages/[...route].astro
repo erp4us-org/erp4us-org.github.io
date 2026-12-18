@@ -88,6 +88,14 @@ const title = t(
 const intro = t(
   home ? "subtitle" : page === "roadmap" ? "roadintro" : `${page}.intro`,
 );
+const cases = {
+  "machine-building": "article-versions",
+  manufacturing: "using-erp4us",
+  warehouse: "goods-receipt",
+} as const;
+const examples = Object.keys(cases) as (keyof typeof cases)[];
+const example = examples.find((key) => key === page);
+const searchTitle = "seo." + page in catalogs.en ? t("seo." + page) : title;
 const entries = page === "devlog" ? await posts(locale) : [];
 const roadmapSteps = [
   "active",
@@ -118,7 +126,7 @@ const knowledge = {
 {entry ? (
   <Article {entry} {alternatives} />
 ) : (
-  <Layout {locale} {page} {title} description={intro}>
+  <Layout {locale} {page} title={searchTitle} description={intro}>
     <section class:list={["hero", { home }]}>
       <div>
         {home && <p class="eyebrow">{t("early")}</p>}
@@ -208,9 +216,17 @@ const knowledge = {
           </dl>
           <p class="statement">{t("mission.statement")}</p>
         </details>
-        <section class="panel" aria-labelledby="free-use-title">
-          <h2 id="free-use-title">{t("home.freeUse.question")}</h2>
-          <p>{t("home.freeUse.answer")}</p>
+        <section class="panel" aria-labelledby="faq-title">
+          <h2 id="faq-title">{t("faq.title")}</h2>
+          {["home.freeUse", "faq.ai", "faq.host", "faq.demo"].map((key) => (
+            <details>
+              <summary>{t(key + ".question")}</summary>
+              <p>{t(key + ".answer")}</p>
+            </details>
+          ))}
+          <p>
+            <a href={path(locale, "docs") + "install/"}>{t("seo.install")} →</a>
+          </p>
         </section>
         <section class="panel">
           <p class="eyebrow">{t("nav.community")}</p>
@@ -381,6 +397,39 @@ const knowledge = {
           </ul>
         </section>
       </>
+    )}
+    {example && (
+      <section class="panel">
+        <p class="eyebrow">{t("case.label")}</p>
+        <h2>{t(example + ".question")}</h2>
+        <p>{t(example + ".answer")}</p>
+        <ol>
+          {[1, 2, 3].map((step) => (
+            <li>{t(example + "." + step)}</li>
+          ))}
+        </ol>
+        <div class="buttons">
+          <a href={path(locale, "docs") + cases[example] + "/"}>
+            {t(example + ".guide")} →
+          </a>
+          <a href={path(locale, "demos")}>{t("nav.demos")} →</a>
+        </div>
+      </section>
+    )}
+    {(page === "industries" || example || home) && (
+      <section class="panel">
+        <h2>{t("case.title")}</h2>
+        <ul class="cards">
+          {examples
+            .filter((key) => key !== example)
+            .map((key) => (
+              <li>
+                <a href={path(locale, key)}>{t("nav." + key)} →</a>
+                <p>{t(key + ".question")}</p>
+              </li>
+            ))}
+        </ul>
+      </section>
     )}
     {page === "industries" && (
       <ul class="cards">
