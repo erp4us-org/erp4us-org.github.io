@@ -9,6 +9,11 @@ import Workflow from "../components/Workflow.astro";
 import ProductFlow from "../components/ProductFlow.astro";
 import ProductTour from "../components/ProductTour.astro";
 import CardIcon from "../components/CardIcon.astro";
+import { Picture } from "astro:assets";
+import orderFileHero from "../assets/screens/order-file-hero.webp";
+import orderFileHeroDe from "../assets/screens/de/order-file-hero.webp";
+import orderBoard from "../assets/screens/order-board.webp";
+import orderBoardDe from "../assets/screens/de/order-board.webp";
 import type { CollectionEntry } from "astro:content";
 import { posts, articlePath } from "../devlog";
 import {
@@ -97,6 +102,9 @@ const cases = {
 const examples = Object.keys(cases) as (keyof typeof cases)[];
 const example = examples.find((key) => key === page);
 const searchTitle = "seo." + page in catalogs.en ? t("seo." + page) : title;
+const german = locale === "de";
+const heroShot = german ? orderFileHeroDe : orderFileHero;
+const boardShot = german ? orderBoardDe : orderBoard;
 const entries = page === "devlog" ? await posts(locale) : [];
 const roadmapSteps = [
   "active",
@@ -135,7 +143,22 @@ const knowledge = {
         <p class="lead">{home ? t("story.lead") : intro}</p>
         {home && (
           <>
-            <p class="section-note">{t("hero.stage")}</p>
+            <a class="free-badge" href="#free-forever">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              {t("free.badge")}
+            </a>
             <div class="buttons">
               <a href={liveDemo}>
                 {t("product.launch")} <span aria-hidden="true">↗</span>
@@ -146,38 +169,112 @@ const knowledge = {
           </>
         )}
       </div>
-      {home && <ProductFlow {locale} />}
+      {home && (
+        <figure class="hero-shot">
+          <a href={heroShot.src}>
+            <Picture
+              src={heroShot}
+              formats={["avif", "webp"]}
+              widths={[640, 1060, 1600, 2120]}
+              sizes="(min-width: 76rem) 36rem, (min-width: 900px) 45vw, 92vw"
+              alt={t("hero.shot.alt")}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </a>
+          <figcaption>{t("hero.shot.caption")}</figcaption>
+        </figure>
+      )}
     </section>
 
     {home && (
       <>
         <section class="path-strip" aria-label={t("product.flow.title")}>
           <ol>
-            {["quotation", "order", "purchase", "receipt", "shipment"].map(
-              (step, i) => (
-                <li>
-                  <span>0{i + 1}</span>
-                  {t("product.flow." + step)}
-                </li>
-              ),
-            )}
+            {[
+              "quotation",
+              "order",
+              "purchase",
+              "receipt",
+              "shipment",
+              "invoice",
+            ].map((step, i) => (
+              <li>
+                <span>0{i + 1}</span>
+                {t("product.flow." + step)}
+              </li>
+            ))}
           </ol>
         </section>
         <section class="panel work-examples" aria-labelledby="work-title">
           <p class="eyebrow">{t("work.label")}</p>
           <h2 id="work-title">{t("work.title")}</h2>
-          <div>
-            {["shop", "batch", "team"].map((key) => (
-              <article>
-                <p>{t(`work.${key}.label`)}</p>
-                <h3>{t(`work.${key}.question`)}</h3>
-                <p>{t(`work.${key}.text`)}</p>
-              </article>
+          <p>{t("work.intro")}</p>
+          <ul class="today-list">
+            {["flow", "mail", "assistant", "board"].map((key) => (
+              <li>{t(`work.today.${key}`)}</li>
             ))}
+          </ul>
+          <div>
+            <article>
+              <p>{t("work.team.label")}</p>
+              <h3>{t("work.team.question")}</h3>
+              <p>{t("work.team.text")}</p>
+            </article>
+            <article>
+              <p>{t("work.shop.label")}</p>
+              <h3>{t("work.shop.question")}</h3>
+              <p>{t("work.shop.text")}</p>
+            </article>
+            <a href={boardShot.src} class="board-shot">
+              <Picture
+                src={boardShot}
+                formats={["avif", "webp"]}
+                widths={[720, 1440, 2160]}
+                sizes="(min-width: 76rem) 70rem, 92vw"
+                alt={t("work.team.alt")}
+              />
+            </a>
           </div>
+        </section>
+        <section
+          class="panel free-forever"
+          id="free-forever"
+          aria-labelledby="free-title"
+        >
+          <h2 id="free-title">{t("free.title")}</h2>
+          <p class="lead">{t("free.intro")}</p>
+          <ul>
+            {["edition", "users", "data"].map((key) => (
+              <li>
+                <h3>{t(`free.${key}.title`)}</h3>
+                <p>{t(`free.${key}.text`)}</p>
+              </li>
+            ))}
+          </ul>
+          <p class="section-note">
+            {t("free.hosting")}{" "}
+            <a href={policies.license}>{t("free.license")} ↗</a>
+          </p>
         </section>
         <Workflow {locale} />
         <ProductTour {locale} />
+        <section class="panel outlook" aria-labelledby="outlook-title">
+          <p class="eyebrow">{t("outlook.label")}</p>
+          <h2 id="outlook-title">{t("outlook.title")}</h2>
+          <p>{t("outlook.intro")}</p>
+          <div class="outlook-grid">
+            <ProductFlow {locale} />
+            <article>
+              <p class="eyebrow">{t("work.batch.label")}</p>
+              <h3>{t("work.batch.question")}</h3>
+              <p>{t("work.batch.text")}</p>
+              <p class="section-note">
+                <a href={path(locale, "vision")}>{t("outlook.link")} →</a>
+              </p>
+            </article>
+          </div>
+        </section>
         <section class="panel" aria-labelledby="showcase-title">
           <h2 id="showcase-title">{t("showcase.start")}</h2>
           <ul class="cards">

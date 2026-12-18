@@ -760,3 +760,109 @@ header nav a.header-cta:hover {
   line-height: 1.25;
   text-wrap: balance;
 }
+.free-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-block-start: 1.35rem;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: clamp(1rem, 1.6vw, 1.12rem);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 0 0 0.3rem var(--accent-soft);
+}
+.free-badge:hover {
+  background: var(--accent-hover);
+}
+.free-badge:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+.hero-shot {
+  margin: 0;
+}
+.hero-shot a {
+  display: block;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 20px 50px -23px rgb(7 28 48 / 0.45);
+}
+.hero-shot img,
+.board-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero-shot figcaption {
+  margin-block-start: 0.7rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.today-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem 1.5rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.today-list li {
+  padding-inline-start: 1.6rem;
+  position: relative;
+  color: var(--ink);
+}
+.today-list li::before {
+  content: "✓";
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--accent);
+  font-weight: 800;
+}
+.board-shot {
+  grid-column: 1 / -1;
+  display: block;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.free-forever {
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--accent-soft);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+.free-forever ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem 1.75rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.free-forever h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+}
+.free-forever p {
+  color: var(--ink);
+}
+.outlook-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 3rem);
+  align-items: start;
+  margin-block-start: 1.4rem;
+}
+.outlook-grid h3 {
+  margin: 0.3rem 0 0.6rem;
+}
+@media (max-width: 900px) {
+  .outlook-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -14,6 +14,22 @@ import mail from "../assets/screens/mail.webp";
 import system from "../assets/screens/system.webp";
 import version from "../assets/screens/version.webp";
 import phone from "../assets/screens/phone.webp";
+import orderBoard from "../assets/screens/order-board.webp";
+import orderFile from "../assets/screens/order-file.webp";
+import assistantDe from "../assets/screens/de/assistant.webp";
+import assistantDarkDe from "../assets/screens/de/assistant-dark.webp";
+import quotationDe from "../assets/screens/de/quotation.webp";
+import quotationDarkDe from "../assets/screens/de/quotation-dark.webp";
+import purchaseOrderDe from "../assets/screens/de/purchase-order.webp";
+import reorderDe from "../assets/screens/de/reorder.webp";
+import rolesDe from "../assets/screens/de/roles.webp";
+import usersDe from "../assets/screens/de/users.webp";
+import mailDe from "../assets/screens/de/mail.webp";
+import systemDe from "../assets/screens/de/system.webp";
+import versionDe from "../assets/screens/de/version.webp";
+import phoneDe from "../assets/screens/de/phone.webp";
+import orderBoardDe from "../assets/screens/de/order-board.webp";
+import orderFileDe from "../assets/screens/de/order-file.webp";
 
 interface Props {
   locale: Locale;
@@ -23,18 +39,38 @@ interface Props {
 const { locale, full = false } = Astro.props;
 const t = (key: string) => translate(locale, `tour.${key}`);
 const formats: ImageOutputFormat[] = ["avif", "webp"];
+const de = locale === "de";
+/** German pages show the German Workspace; English pages the English one. */
+const screens = {
+  assistant: de ? assistantDe : assistant,
+  assistantDark: de ? assistantDarkDe : assistantDark,
+  quotation: de ? quotationDe : quotation,
+  quotationDark: de ? quotationDarkDe : quotationDark,
+  purchaseOrder: de ? purchaseOrderDe : purchaseOrder,
+  reorder: de ? reorderDe : reorder,
+  roles: de ? rolesDe : roles,
+  users: de ? usersDe : users,
+  mail: de ? mailDe : mail,
+  system: de ? systemDe : system,
+  version: de ? versionDe : version,
+  phone: de ? phoneDe : phone,
+  orderBoard: de ? orderBoardDe : orderBoard,
+  orderFile: de ? orderFileDe : orderFile,
+};
 const cards = [
-  { key: "quotation", image: quotation, dark: quotationDark },
-  { key: "purchase-order", image: purchaseOrder },
-  { key: "reorder", image: reorder },
-  { key: "roles", image: roles },
-  { key: "system", image: system },
-  { key: "phone", image: phone, narrow: true },
+  { key: "order-board", image: screens.orderBoard },
+  { key: "order-file", image: screens.orderFile },
+  { key: "quotation", image: screens.quotation, dark: screens.quotationDark },
+  { key: "purchase-order", image: screens.purchaseOrder },
+  { key: "reorder", image: screens.reorder },
+  { key: "phone", image: screens.phone, narrow: true },
   ...(full
     ? [
-        { key: "users", image: users },
-        { key: "mail", image: mail },
-        { key: "version", image: version },
+        { key: "roles", image: screens.roles },
+        { key: "system", image: screens.system },
+        { key: "users", image: screens.users },
+        { key: "mail", image: screens.mail },
+        { key: "version", image: screens.version },
       ]
     : []),
 ];
@@ -56,9 +92,9 @@ const cards = [
     </ul>
   </div>
   <figure class="tour-hero">
-    <a href={assistant.src} class="shot themed">
+    <a href={screens.assistant.src} class="shot themed">
       <Picture
-        src={assistant}
+        src={screens.assistant}
         {formats}
         widths={[640, 1280, 1920]}
         sizes="(min-width: 76rem) 70rem, 92vw"
@@ -66,7 +102,7 @@ const cards = [
         class="light-only"
       />
       <Picture
-        src={assistantDark}
+        src={screens.assistantDark}
         {formats}
         widths={[640, 1280, 1920]}
         sizes="(min-width: 76rem) 70rem, 92vw"
