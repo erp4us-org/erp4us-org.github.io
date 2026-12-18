@@ -2,6 +2,8 @@
 
 Static project website and [English and German guides](https://erp4us.org/docs/).
 
+German is served at `/` and English at `/en/`. Legacy `/de/` pages use static redirects. Keep those aliases out of the sitemap.
+
 ## Develop
 
 Use the Node version in `.nvmrc`, npm and Python 3.

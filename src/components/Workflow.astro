@@ -1,0 +1,145 @@
+---
+import { Picture } from "astro:assets";
+import { translate, type Locale } from "../site";
+import search from "../assets/screens/de-search.jpg";
+import products from "../assets/screens/de-products.jpg";
+import motor from "../assets/screens/de-motor.jpg";
+const { locale } = Astro.props as { locale: Locale };
+const t = (key: string) => translate(locale, "walk." + key);
+const screens = [
+  { key: "search", image: search },
+  { key: "products", image: products },
+  { key: "motor", image: motor },
+];
+---
+
+<section class="panel walkthrough">
+  <p class="eyebrow">{t("label")}</p>
+  <h2>{t("title")}</h2>
+  <p>{t("intro")}</p>
+  <fieldset>
+    <legend class="sr-only">{t("title")}</legend>
+    {screens.map(({ key, image }, i) => (
+      <>
+        <input
+          type="radio"
+          name="screens"
+          id={"walk-" + key}
+          checked={i === 0}
+        />
+        <label for={"walk-" + key}>
+          <span>0{i + 1}</span> {t(key)}
+        </label>
+        <figure>
+          <a
+            href={image.src}
+            aria-label={
+              t(key + ".alt") + " · " + translate(locale, "tour.open")
+            }
+          >
+            <Picture
+              src={image}
+              alt={t(key + ".alt")}
+              formats={["avif", "webp"]}
+              widths={[480, 880, 1280]}
+              sizes="(min-width:76rem) 68rem, 90vw"
+              loading="lazy"
+            />
+          </a>
+          <figcaption>{t(key + ".text")}</figcaption>
+        </figure>
+      </>
+    ))}
+  </fieldset>
+</section>
+<style>
+  fieldset {
+    position: relative;
+    min-width: 0;
+    margin: 1.35rem 0 0;
+    padding: 0;
+    border: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  label {
+    cursor: pointer;
+    line-height: 1.3;
+    padding: 0.85rem 0.55rem;
+    border-bottom: 2px solid var(--edge);
+    text-align: center;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  label span {
+    font: 500 0.8rem var(--font-mono);
+    margin-inline-end: 0.4rem;
+  }
+  input:checked + label {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+    border-radius: 0.5rem 0.5rem 0 0;
+  }
+  input:focus-visible + label {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  figure {
+    display: none;
+    margin: 0.65rem 0 0;
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  input:checked + label + figure {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 1rem;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.65rem;
+    border: 1px solid var(--edge);
+  }
+  a {
+    cursor: zoom-in;
+  }
+  figcaption {
+    font-size: 1rem;
+    color: var(--ink);
+    font-weight: 450;
+  }
+  @media (max-width: 640px) {
+    label {
+      font-size: 0.84rem;
+      padding: 0.65rem 0.15rem;
+    }
+    label span {
+      display: block;
+      margin: 0 0 0.25rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    figure {
+      animation: appear 0.24s ease-out;
+    }
+    label {
+      transition: background 0.2s;
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0.5;
+      transform: translateY(0.3rem);
+    }
+  }
+</style>

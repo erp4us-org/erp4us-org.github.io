@@ -4,10 +4,14 @@ import { catalogs, path, translate, type Locale } from "../../../site";
 import { xml, xmlResponse } from "../../../xml";
 
 export const getStaticPaths = () =>
-  (Object.keys(catalogs) as Locale[]).map((locale) => ({
-    params: { lang: locale === "en" ? undefined : locale },
-    props: { locale },
-  }));
+  ([...(Object.keys(catalogs) as Locale[]), "legacy"] as const).map(
+    (locale) => ({
+      params: {
+        lang: locale === "de" ? undefined : locale === "legacy" ? "de" : locale,
+      },
+      props: { locale: locale === "legacy" ? "de" : locale },
+    }),
+  );
 export const GET: APIRoute = async ({ props, site }) => {
   const locale: Locale = props.locale;
   const link = xml(new URL(path(locale, "devlog"), site).href);
