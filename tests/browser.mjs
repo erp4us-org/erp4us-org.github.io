@@ -146,6 +146,7 @@ try {
           await page.locator(".walkthrough figure:visible").count(),
           1,
         );
+        assert.equal(await page.locator(".work-examples article").count(), 3);
         const tour = page.locator("#product-tour");
         assert.equal(await tour.locator(".tour-grid > li").count(), 6);
         assert.equal(

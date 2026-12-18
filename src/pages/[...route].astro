@@ -163,6 +163,19 @@ const knowledge = {
             )}
           </ol>
         </section>
+        <section class="panel work-examples" aria-labelledby="work-title">
+          <p class="eyebrow">{t("work.label")}</p>
+          <h2 id="work-title">{t("work.title")}</h2>
+          <div>
+            {["shop", "batch", "team"].map((key) => (
+              <article>
+                <p>{t(`work.${key}.label`)}</p>
+                <h3>{t(`work.${key}.question`)}</h3>
+                <p>{t(`work.${key}.text`)}</p>
+              </article>
+            ))}
+          </div>
+        </section>
         <Workflow {locale} />
         <ProductTour {locale} />
         <section class="panel" aria-labelledby="showcase-title">

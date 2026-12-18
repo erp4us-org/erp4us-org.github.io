@@ -740,3 +740,23 @@ header nav a.header-cta:hover {
     transform: translateY(-2px);
   }
 }
+.work-examples > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.75rem;
+  margin-top: 1.6rem;
+}
+.work-examples article {
+  border-top: 2px solid var(--accent);
+  padding-top: 1rem;
+}
+.work-examples article p:first-child {
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--accent);
+}
+.work-examples h3 {
+  margin: 0.55rem 0;
+  line-height: 1.25;
+  text-wrap: balance;
+}
