@@ -1,6 +1,6 @@
 # erp4us website
 
-Static project website and [English and German guides](https://erp4us-org.github.io/docs/).
+Static project website and [English and German guides](https://erp4us.org/docs/).
 
 ## Develop
 
