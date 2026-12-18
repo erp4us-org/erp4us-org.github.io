@@ -34,7 +34,15 @@ const sidebar = [
   })),
   { label: t("nav.roadmap"), link: path("en", "roadmap") },
 ];
+const searchTitle = entry?.data.slug === "install" ? t("seo.install") : title;
 const head = [
+  {
+    tag: "title",
+    content: [searchTitle, version, "erp4us"].filter(Boolean).join(" | "),
+  },
+  ...(version
+    ? [{ tag: "meta", attrs: { name: "robots", content: "noindex,follow" } }]
+    : []),
   { tag: "link", attrs: { rel: "stylesheet", href: "/brand/tokens.css" } },
   {
     tag: "meta",

@@ -12,8 +12,9 @@ export const GET: APIRoute = async ({ site }) => {
     ...(await posts()).map(({ data }) => articlePath(data.locale, data.slug)),
   );
   for (const locale of Object.keys(catalogs) as Locale[]) {
-    for (const { params } of await handbookPaths(locale))
-      if (params.guide) routes.push(`${path(locale, "docs")}${params.guide}/`);
+    for (const { params, props } of await handbookPaths(locale))
+      if (!props.version && params.guide)
+        routes.push(`${path(locale, "docs")}${params.guide}/`);
   }
   return xmlResponse(
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes
