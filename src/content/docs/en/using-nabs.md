@@ -1,5 +1,5 @@
 ---
-title: Using NABS
+title: Using Not Another Business System
 description: What the Workspace can do today, how to work with the assistant and where to find the administration.
 locale: en
 slug: using-nabs

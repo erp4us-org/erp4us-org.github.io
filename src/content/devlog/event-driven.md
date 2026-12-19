@@ -2,7 +2,7 @@
 title: Designing an event-driven ERP
 description: Follow an ArticleRegistered event through the local outbox and receipt service.
 date: 2026-11-25
-author: NABS
+author: Not Another Business System
 locale: en
 slug: designing-an-event-driven-erp
 translationKey: event-driven

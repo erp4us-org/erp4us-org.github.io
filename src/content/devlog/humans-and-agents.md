@@ -1,8 +1,8 @@
 ---
 title: How humans and AI agents can build enterprise software together
-description: Separate how we develop NABS from what future product integrations might allow.
+description: Separate how we develop Not Another Business System from what future product integrations might allow.
 date: 2026-11-25
-author: NABS
+author: Not Another Business System
 locale: en
 slug: how-humans-and-ai-agents-can-build-enterprise-software-together
 translationKey: humans-and-agents

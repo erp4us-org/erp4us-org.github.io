@@ -1,6 +1,6 @@
 ---
 title: Document storage (S3)
-description: Where NABS keeps uploaded documents and article images, and what you can configure today.
+description: Where Not Another Business System keeps uploaded documents and article images, and what you can configure today.
 locale: en
 slug: documents-storage
 translationKey: documents-storage

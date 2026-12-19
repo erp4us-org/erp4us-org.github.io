@@ -1,6 +1,6 @@
 ---
 title: Connect an AI model
-description: Run NABS without an AI provider, or connect a local or remote model through the built-in model gateway.
+description: Run Not Another Business System without an AI provider, or connect a local or remote model through the built-in model gateway.
 locale: en
 slug: ai-model
 translationKey: ai-model
@@ -17,7 +17,7 @@ Record search and direct navigation work without a model. A test-model reply is 
 
 ## Connect a model
 
-The gateway speaks to a compatible chat completions endpoint: a provider on the internet or a model server in your own network. NABS uses two model routes, one for the assistant and one for reasoning; you choose which of your models serves each.
+The gateway speaks to a compatible chat completions endpoint: a provider on the internet or a model server in your own network. Not Another Business System uses two model routes, one for the assistant and one for reasoning; you choose which of your models serves each.
 
 1. **Copy the example configuration** into the deployment directory, which Git ignores:
 

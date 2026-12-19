@@ -2,7 +2,7 @@
 title: Why Rust for enterprise software?
 description: What Rust helps express in Master Data and what the type system cannot promise.
 date: 2026-11-25
-author: NABS
+author: Not Another Business System
 locale: en
 slug: why-rust-for-enterprise-software
 translationKey: rust

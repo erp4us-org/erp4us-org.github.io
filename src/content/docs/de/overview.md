@@ -1,17 +1,17 @@
 ---
 title: Überblick und Voraussetzungen
-description: Was NABS ist, welche Dienste laufen, was zu einer Installation gehört und was dein Server braucht.
+description: Was Not Another Business System ist, welche Dienste laufen, was zu einer Installation gehört und was dein Server braucht.
 locale: de
 slug: overview
 translationKey: overview
 order: 1
 ---
 
-> **Frühe Entwicklung.** Es gibt noch keine Produktionsversion. Installiere NABS, um es mit synthetischen Daten auszuprobieren, nicht für dein echtes Geschäft.
+> **Frühe Entwicklung.** Es gibt noch keine Produktionsversion. Installiere Not Another Business System, um es mit synthetischen Daten auszuprobieren, nicht für dein echtes Geschäft.
 
-## Was NABS ist
+## Was Not Another Business System ist
 
-NABS ist ein kostenloses ERP für kleine Unternehmen, das du selbst betreibst. Es läuft als Gruppe von Containern mit Docker Compose auf einem Linux-Server. Nutzer melden sich über [Keycloak](https://www.keycloak.org/) an und arbeiten im Browser im Workspace.
+Not Another Business System ist ein kostenloses ERP für kleine Unternehmen, das du selbst betreibst. Es läuft als Gruppe von Containern mit Docker Compose auf einem Linux-Server. Nutzer melden sich über [Keycloak](https://www.keycloak.org/) an und arbeiten im Browser im Workspace.
 
 Installiert und betrieben wird es mit `nabsctl`, dem Kommandozeilenwerkzeug aus dem Repository [platform](https://github.com/notbs-org/platform). `nabsctl init` erzeugt Passwörter, Schlüssel und Zertifikate. `nabsctl up` startet die Dienste.
 
@@ -43,7 +43,7 @@ Der **Kern** läuft immer. **Profile** fügen Geschäftsbereiche hinzu, wenn du 
 | Deployment-Verzeichnis | `.nabs/` im Checkout                       | Von `nabsctl init` angelegt: alle Passwörter, Schlüssel und Zertifikate. Es ist die einzige Kopie.    |
 | Daten-Volumes          | Docker-Volumes mit dem Namen `nabs-<id>_…` | Datenbanken, Dokumente, Anmeldedaten und Ereignisströme.                                              |
 
-`images.lock` legt die NABS-Images per Digest fest. `nabsctl status` zeigt das installierte Release und Dienste mit abweichenden Images.
+`images.lock` legt die Images von Not Another Business System per Digest fest. `nabsctl status` zeigt das installierte Release und Dienste mit abweichenden Images.
 
 ## Voraussetzungen
 
@@ -51,7 +51,7 @@ Der **Kern** läuft immer. **Profile** fügen Geschäftsbereiche hinzu, wenn du 
 - **Docker Engine mit dem Compose-Plugin**, über den lokalen Daemon (`/var/run/docker.sock`). Verwende eine aktuelle Compose-Version: `nabsctl` nutzt `docker compose pull --policy` und `docker compose up --wait --wait-timeout`. `nabsctl doctor` prüft, ob Compose und Docker erreichbar sind.
 - **Git und curl** auf einem Linux-x86_64-Server. `nabsctl` ist eine einzelne fertige Datei zum Herunterladen; Rust ist nicht nötig.
 - **Internetzugang** beim Installieren und Aktualisieren, um Images von ghcr.io und Docker Hub zu laden.
-- **Einen Hostnamen**, den die Rechner deiner Nutzer auf den Server auflösen, falls nicht nur der Server selbst NABS nutzen soll.
+- **Einen Hostnamen**, den die Rechner deiner Nutzer auf den Server auflösen, falls nicht nur der Server selbst Not Another Business System nutzen soll.
 
 ### Geschätzter Bedarf
 

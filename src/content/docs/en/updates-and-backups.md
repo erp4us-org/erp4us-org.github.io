@@ -24,7 +24,7 @@ If the update fails, the agent attempts to return to the previous release. It ke
 
 ### By hand
 
-Every image is pinned by digest: the NABS images in `images.lock`, the third-party images in `compose.yaml`. A new release is a newer platform checkout, and `nabsctl update` brings the installation to it. Data volumes stay.
+Every image is pinned by digest: the images for Not Another Business System in `images.lock`, the third-party images in `compose.yaml`. A new release is a newer platform checkout, and `nabsctl update` brings the installation to it. Data volumes stay.
 
 1. [Make a backup](#backups).
 2. Get the new release and the matching `nabsctl`:
@@ -80,7 +80,7 @@ Be aware of these before you rely on an installation:
 nabsctl backup create
 ```
 
-`backup create` stops the stack for the time of the copy, writes `.nabs/backups/TIMESTAMP/` (mode `0700`) and starts the stack again. NABS is unavailable while it runs. The bundle holds:
+`backup create` stops the stack for the time of the copy, writes `.nabs/backups/TIMESTAMP/` (mode `0700`) and starts the stack again. Not Another Business System is unavailable while it runs. The bundle holds:
 
 - `stack.tar`: the settings, passwords, keys and certificates from `.nabs/stack`;
 - one archive per data volume (below);

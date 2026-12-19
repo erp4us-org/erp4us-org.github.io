@@ -54,6 +54,6 @@ Ersetze `keycloak` durch den Dienst, der nicht gesund ist. Auf einem langsamen S
 
 ## Weiterhin ratlos?
 
-Frag in den [NABS-Diskussionen](https://github.com/notbs-org/core/discussions) oder eröffne ein Issue in [platform](https://github.com/notbs-org/platform/issues). Veröffentliche nie den Inhalt von `.nabs/`.
+Frag in den [Diskussionen zu Not Another Business System](https://github.com/notbs-org/core/discussions) oder eröffne ein Issue in [platform](https://github.com/notbs-org/platform/issues). Veröffentliche nie den Inhalt von `.nabs/`.
 
-Weiter: [NABS benutzen](../using-nabs/).
+Weiter: [Not Another Business System benutzen](../using-nabs/).
