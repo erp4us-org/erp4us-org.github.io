@@ -12,3 +12,9 @@ Read the [README](README.md) and [contribution guide](https://github.com/erp4us-
 ## Dependency changes
 
 Follow the [monthly maintenance policy](https://github.com/erp4us-org/.github/blob/main/docs/dependency-maintenance.md). Keep alerts and grouped security updates enabled, scheduled version PRs and auto-merge disabled. Preserve lockfiles and pins; review advisories, licenses, migration and rollback, and require passing gates before manual merge. Expedite critical fixes.
+
+## Product principles
+
+[Manifest](https://github.com/erp4us-org/.github/blob/main/MANIFESTO.md) · [Vision](https://github.com/erp4us-org/.github/blob/main/VISION.md) · [English manifesto](https://github.com/erp4us-org/.github/blob/main/MANIFESTO.en.md) · [English vision](https://github.com/erp4us-org/.github/blob/main/VISION.en.md)
+
+Write the German story first and keep English equally useful. Start with a shop-floor question. Distinguish the longer-term vision from features someone can try today.
