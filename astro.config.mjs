@@ -1,17 +1,21 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import sitemap from "@astrojs/sitemap";
+import { renamedGuides } from "./src/renamed.ts";
 export default defineConfig({
   markdown: { shikiConfig: { theme: "github-dark-high-contrast" } },
   integrations: [
     sitemap({
       filter: (url) =>
         !new URL(url).pathname.startsWith("/de/") &&
-        !/\/docs\/\d{4}\.\d+\.\d+\.\d+\//.test(new URL(url).pathname),
+        !/\/docs\/\d{4}\.\d+\.\d+\.\d+\//.test(new URL(url).pathname) &&
+        !Object.keys(renamedGuides).some((old) =>
+          new URL(url).pathname.endsWith(`/docs/${old}/`),
+        ),
       i18n: { defaultLocale: "root", locales: { root: "de", en: "en" } },
     }),
     starlight({
-      title: "erp4us",
+      title: "NABS",
       favicon: "/brand/favicon.svg",
       defaultLocale: "root",
       locales: {
@@ -24,7 +28,7 @@ export default defineConfig({
       credits: false,
     }),
   ],
-  site: process.env.SITE_URL || "https://erp4us.org",
+  site: process.env.SITE_URL || "https://notbs.org",
   output: "static",
   trailingSlash: "always",
 });

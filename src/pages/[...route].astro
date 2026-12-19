@@ -96,7 +96,7 @@ const intro = t(
 );
 const cases = {
   "machine-building": "article-versions",
-  manufacturing: "using-erp4us",
+  manufacturing: "using-nabs",
   warehouse: "goods-receipt",
 } as const;
 const examples = Object.keys(cases) as (keyof typeof cases)[];
@@ -339,12 +339,14 @@ const knowledge = {
         </details>
         <section class="panel" aria-labelledby="faq-title">
           <h2 id="faq-title">{t("faq.title")}</h2>
-          {["home.freeUse", "faq.ai", "faq.host", "faq.demo"].map((key) => (
-            <details>
-              <summary>{t(key + ".question")}</summary>
-              <p>{t(key + ".answer")}</p>
-            </details>
-          ))}
+          {["home.freeUse", "faq.ai", "faq.host", "faq.demo", "faq.name"].map(
+            (key) => (
+              <details>
+                <summary>{t(key + ".question")}</summary>
+                <p>{t(key + ".answer")}</p>
+              </details>
+            ),
+          )}
           <p>
             <a href={path(locale, "docs") + "install/"}>{t("seo.install")} →</a>
           </p>
@@ -422,9 +424,7 @@ const knowledge = {
               </a>
             </li>
             <li>
-              <a
-                href={`${organization}/erp4us-platform/blob/main/docs/operations.md`}
-              >
+              <a href={`${organization}/platform/blob/main/docs/operations.md`}>
                 {t("architecture.link.technology")} ↗
               </a>
             </li>
@@ -447,26 +447,26 @@ const knowledge = {
           <p>{t("repositories.intro")}</p>
           <ul class="cards">
             <li>
-              <a href={`${organization}/erp4us`}>
-                <strong>erp4us</strong>
+              <a href={`${organization}/core`}>
+                <strong>core</strong>
               </a>
               <p>{t("repositories.core")}</p>
             </li>
             <li>
-              <a href={`${organization}/erp4us-ui`}>
-                <strong>erp4us-ui</strong>
+              <a href={`${organization}/ui`}>
+                <strong>ui</strong>
               </a>
               <p>{t("repositories.ui")}</p>
             </li>
             <li>
-              <a href={`${organization}/erp4us-sdk`}>
-                <strong>erp4us-sdk</strong>
+              <a href={`${organization}/sdk`}>
+                <strong>sdk</strong>
               </a>
               <p>{t("repositories.sdk")}</p>
             </li>
             <li>
-              <a href={`${organization}/erp4us-platform`}>
-                <strong>erp4us-platform</strong>
+              <a href={`${organization}/platform`}>
+                <strong>platform</strong>
               </a>
               <p>{t("repositories.platform")}</p>
             </li>

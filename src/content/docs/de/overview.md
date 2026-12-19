@@ -1,19 +1,19 @@
 ---
 title: Überblick und Voraussetzungen
-description: Was erp4us ist, welche Dienste laufen, was zu einer Installation gehört und was dein Server braucht.
+description: Was NABS ist, welche Dienste laufen, was zu einer Installation gehört und was dein Server braucht.
 locale: de
 slug: overview
 translationKey: overview
 order: 1
 ---
 
-> **Frühe Entwicklung.** Es gibt noch keine Produktionsversion. Installiere erp4us, um es mit synthetischen Daten auszuprobieren, nicht für dein echtes Geschäft.
+> **Frühe Entwicklung.** Es gibt noch keine Produktionsversion. Installiere NABS, um es mit synthetischen Daten auszuprobieren, nicht für dein echtes Geschäft.
 
-## Was erp4us ist
+## Was NABS ist
 
-erp4us ist ein kostenloses ERP für kleine Unternehmen, das du selbst betreibst. Es läuft als Gruppe von Containern mit Docker Compose auf einem Linux-Server. Nutzer melden sich über [Keycloak](https://www.keycloak.org/) an und arbeiten im Browser im Workspace.
+NABS ist ein kostenloses ERP für kleine Unternehmen, das du selbst betreibst. Es läuft als Gruppe von Containern mit Docker Compose auf einem Linux-Server. Nutzer melden sich über [Keycloak](https://www.keycloak.org/) an und arbeiten im Browser im Workspace.
 
-Installiert und betrieben wird es mit `erpctl`, dem Kommandozeilenwerkzeug aus dem Repository [erp4us-platform](https://github.com/erp4us-org/erp4us-platform). `erpctl init` erzeugt Passwörter, Schlüssel und Zertifikate. `erpctl up` startet die Dienste.
+Installiert und betrieben wird es mit `nabsctl`, dem Kommandozeilenwerkzeug aus dem Repository [platform](https://github.com/notbs-org/platform). `nabsctl init` erzeugt Passwörter, Schlüssel und Zertifikate. `nabsctl up` startet die Dienste.
 
 ## Die Dienste im Überblick
 
@@ -37,21 +37,21 @@ Der **Kern** läuft immer. **Profile** fügen Geschäftsbereiche hinzu, wenn du 
 
 ## Was zu einer Installation gehört
 
-| Teil                   | Ort                                          | Was es ist                                                                                           |
-| ---------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Platform-Checkout      | das geklonte Verzeichnis `erp4us-platform`   | `compose.yaml`, `images.lock` und die Dienstkonfiguration. `erpctl` liest sie; behalte den Checkout. |
-| Deployment-Verzeichnis | `.erp4us/` im Checkout                       | Von `erpctl init` angelegt: alle Passwörter, Schlüssel und Zertifikate. Es ist die einzige Kopie.    |
-| Daten-Volumes          | Docker-Volumes mit dem Namen `erp4us-<id>_…` | Datenbanken, Dokumente, Anmeldedaten und Ereignisströme.                                             |
+| Teil                   | Ort                                        | Was es ist                                                                                            |
+| ---------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| Platform-Checkout      | das geklonte Verzeichnis `platform`        | `compose.yaml`, `images.lock` und die Dienstkonfiguration. `nabsctl` liest sie; behalte den Checkout. |
+| Deployment-Verzeichnis | `.nabs/` im Checkout                       | Von `nabsctl init` angelegt: alle Passwörter, Schlüssel und Zertifikate. Es ist die einzige Kopie.    |
+| Daten-Volumes          | Docker-Volumes mit dem Namen `nabs-<id>_…` | Datenbanken, Dokumente, Anmeldedaten und Ereignisströme.                                              |
 
-`images.lock` legt die erp4us-Images per Digest fest. `erpctl status` zeigt das installierte Release und Dienste mit abweichenden Images.
+`images.lock` legt die NABS-Images per Digest fest. `nabsctl status` zeigt das installierte Release und Dienste mit abweichenden Images.
 
 ## Voraussetzungen
 
 - **Linux-Server** mit amd64 (x86-64) und einem Benutzer, der Docker verwenden darf.
-- **Docker Engine mit dem Compose-Plugin**, über den lokalen Daemon (`/var/run/docker.sock`). Verwende eine aktuelle Compose-Version: `erpctl` nutzt `docker compose pull --policy` und `docker compose up --wait --wait-timeout`. `erpctl doctor` prüft, ob Compose und Docker erreichbar sind.
-- **Git und curl** auf einem Linux-x86_64-Server. `erpctl` ist eine einzelne fertige Datei zum Herunterladen; Rust ist nicht nötig.
+- **Docker Engine mit dem Compose-Plugin**, über den lokalen Daemon (`/var/run/docker.sock`). Verwende eine aktuelle Compose-Version: `nabsctl` nutzt `docker compose pull --policy` und `docker compose up --wait --wait-timeout`. `nabsctl doctor` prüft, ob Compose und Docker erreichbar sind.
+- **Git und curl** auf einem Linux-x86_64-Server. `nabsctl` ist eine einzelne fertige Datei zum Herunterladen; Rust ist nicht nötig.
 - **Internetzugang** beim Installieren und Aktualisieren, um Images von ghcr.io und Docker Hub zu laden.
-- **Einen Hostnamen**, den die Rechner deiner Nutzer auf den Server auflösen, falls nicht nur der Server selbst erp4us nutzen soll.
+- **Einen Hostnamen**, den die Rechner deiner Nutzer auf den Server auflösen, falls nicht nur der Server selbst NABS nutzen soll.
 
 ### Geschätzter Bedarf
 

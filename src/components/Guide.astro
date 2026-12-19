@@ -38,7 +38,7 @@ const searchTitle = entry?.data.slug === "install" ? t("seo.install") : title;
 const head = [
   {
     tag: "title",
-    content: [searchTitle, version, "erp4us"].filter(Boolean).join(" | "),
+    content: [searchTitle, version, "NABS"].filter(Boolean).join(" | "),
   },
   ...(version
     ? [{ tag: "meta", attrs: { name: "robots", content: "noindex,follow" } }]

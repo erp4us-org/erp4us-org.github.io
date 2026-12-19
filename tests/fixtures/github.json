@@ -13,10 +13,10 @@
   },
   "opportunities": [
     {
-      "repo": "erp4us",
+      "repo": "core",
       "title": "Fixture: Review a short description",
       "summary": "<script>document.body.dataset.compromised = 'yes'</script> is escaped.",
-      "url": "https://github.com/erp4us-org/erp4us/issues/1",
+      "url": "https://github.com/notbs-org/core/issues/1",
       "labels": ["good first issue", "documentation"],
       "areas": ["docs"],
       "level": "first",
@@ -27,11 +27,11 @@
   "milestones": [],
   "activity": [
     {
-      "repo": "erp4us",
+      "repo": "core",
       "title": "Fixture: Test a local change",
       "kind": "pull",
       "date": "2026-01-01T00:00:00.000Z",
-      "url": "https://github.com/erp4us-org/erp4us/pull/1"
+      "url": "https://github.com/notbs-org/core/pull/1"
     }
   ]
 }

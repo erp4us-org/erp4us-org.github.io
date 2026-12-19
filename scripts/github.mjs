@@ -2,7 +2,7 @@ import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 
-const org = "erp4us-org";
+const org = "notbs-org";
 const api = "https://api.github.com";
 export const snapshotFile = new URL("../.cache/github.json", import.meta.url);
 export const areas = {
@@ -200,7 +200,7 @@ export async function collect(send, now = new Date()) {
   requireValue(
     repositories.some(
       (repo) =>
-        repo.name === "erp4us" &&
+        repo.name === "core" &&
         repo.private === false &&
         !repo.archived &&
         !repo.fork,

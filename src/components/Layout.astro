@@ -42,7 +42,7 @@ const image = new URL(
 );
 const alternate = (l: Locale) =>
   (article ?? route) ? (article ?? route)!.alternatives[l] : path(l, page);
-const titleTag = `${title} | erp4us`;
+const titleTag = `${title} | NABS`;
 const schema = article
   ? {
       "@context": "https://schema.org",
@@ -58,11 +58,12 @@ const schema = article
   : {
       "@context": "https://schema.org",
       "@type": page === "home" ? "WebSite" : "WebPage",
-      name: page === "home" ? "erp4us" : title,
+      name: page === "home" ? "NABS" : title,
       ...(page === "home" && {
         about: {
           "@type": "SoftwareApplication",
-          name: "erp4us",
+          name: "NABS",
+          alternateName: "Not Another Business System",
           applicationCategory: "BusinessApplication",
           license: repo + "/blob/main/LICENSE",
           url: url.href,
@@ -75,7 +76,7 @@ const schema = article
       inLanguage: locale,
       publisher: {
         "@type": "Organization",
-        name: "erp4us",
+        name: "NABS",
         sameAs: organization,
       },
     };
@@ -118,7 +119,7 @@ const schema = article
       {
         const applyTheme = (root = document.documentElement) => {
           try {
-            const theme = localStorage.getItem("erp4us.site.theme");
+            const theme = localStorage.getItem("nabs.site.theme");
             if (theme === "light" || theme === "dark")
               root.dataset.theme = theme;
           } catch {
@@ -126,8 +127,8 @@ const schema = article
           }
         };
         applyTheme();
-        if (!window.erp4usTheme) {
-          window.erp4usTheme = true;
+        if (!window.nabsTheme) {
+          window.nabsTheme = true;
           // Page transitions swap the document; keep the chosen theme.
           document.addEventListener("astro:before-swap", (event) =>
             applyTheme(event.newDocument.documentElement),
@@ -137,7 +138,7 @@ const schema = article
     </script>
     <ClientRouter />
     <meta property="og:type" content={article ? "article" : "website"} />
-    <meta property="og:site_name" content="erp4us" />
+    <meta property="og:site_name" content="NABS" />
     <meta property="og:title" content={titleTag} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
@@ -169,9 +170,8 @@ const schema = article
       {t("skip")}
     </a>
     <header transition:name="site-header">
-      <a class="word" href={path(locale, "home")} aria-label="erp4us">
-        <img src="/brand/symbol.svg" alt="" width="36" height="36" /> erp
-        <b>4</b>us
+      <a class="word" href={path(locale, "home")} aria-label="NABS">
+        <img src="/brand/symbol.svg" alt="" width="36" height="36" /> NABS
       </a>
       <nav aria-label={t("nav.site")}>
         <details class="nav-group">
@@ -313,7 +313,7 @@ const schema = article
             if (select.value === "system") delete root.dataset.theme;
             else root.dataset.theme = select.value;
             try {
-              localStorage.setItem("erp4us.site.theme", select.value);
+              localStorage.setItem("nabs.site.theme", select.value);
             } catch {
               /* The theme still applies. */
             }

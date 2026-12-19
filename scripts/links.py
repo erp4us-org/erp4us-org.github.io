@@ -35,7 +35,7 @@ class Links(HTMLParser):
         if tag == 'script':
             self.read_schema = False
 
-pages = {}
+pages, redirects = {}, {}
 for f in root.rglob('*.html'):
     parser = Links()
     parser.feed(f.read_text())
@@ -44,11 +44,17 @@ for f in root.rglob('*.html'):
         assert urlsplit(parser.canonical).path == '/' + str(dest.relative_to(root)).removesuffix('index.html'), f
         assert dest.is_file() and 'http-equiv="refresh"' in f.read_text(), f
         continue
+    if 'http-equiv="refresh"' in f.read_text():
+        # Renamed page: the old URL redirects to the page under its new name.
+        redirects[f] = parser.canonical
+        continue
     pages[f] = parser
 assert root / 'index.html' in pages
 def target_of(url):
     target = root / unquote(urlsplit(url).path.lstrip('/'))
     return target / 'index.html' if target.is_dir() else target
+for f, canonical in redirects.items():
+    assert target_of(canonical) in pages, (f, canonical)
 
 for f, page in pages.items():
     assert page.lang == ('en' if f.is_relative_to(root / 'en') else 'de'), f
@@ -83,7 +89,7 @@ for page in pages.values():
     if not archived:
         public.add(page.canonical)
     if page.schema['@type'] == 'WebSite':
-        assert page.schema['name'] == 'erp4us'
+        assert page.schema['name'] == 'NABS'
         assert page.schema['about']['@type'] == 'SoftwareApplication'
 
 def locations(file):
