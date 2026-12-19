@@ -1,6 +1,6 @@
 ---
 title: Install
-description: Download erpctl, generate the installation with erpctl init, start it with erpctl up and sign in as the administrator.
+description: Download nabsctl, generate the installation with nabsctl init, start it with nabsctl up and sign in as the administrator.
 locale: en
 slug: install
 translationKey: install
@@ -9,58 +9,58 @@ order: 2
 
 Check the [requirements](../overview/#requirements) first. Host names below such as `erp.example.com` are examples.
 
-## 1. Get erpctl and the platform files
+## 1. Get nabsctl and the platform files
 
 ```sh
-git clone https://github.com/erp4us-org/erp4us-platform
-cd erp4us-platform
-curl -fsSL -o erpctl https://github.com/erp4us-org/erp4us-platform/releases/download/erpctl-latest/erpctl
-sudo install -m 0755 erpctl /usr/local/bin/erpctl
-erpctl version
+git clone https://github.com/notbs-org/platform
+cd platform
+curl -fsSL -o nabsctl https://github.com/notbs-org/platform/releases/download/nabsctl-latest/nabsctl
+sudo install -m 0755 nabsctl /usr/local/bin/nabsctl
+nabsctl version
 ```
 
-`erpctl` is a single static file, built from the platform `main` branch.
+`nabsctl` is a single static file, built from the platform `main` branch.
 
-Run the following commands in the checkout. Elsewhere, specify both `--platform-dir /path/to/erp4us-platform` and `--root /path/to/erp4us-platform/.erp4us`.
+Run the following commands in the checkout. Elsewhere, specify both `--platform-dir /path/to/platform` and `--root /path/to/platform/.nabs`.
 
-## 2. Generate the installation: `erpctl init`
+## 2. Generate the installation: `nabsctl init`
 
 ```sh
-erpctl init
+nabsctl init
 ```
 
 ```text
 Deployment initialized (production, stable)
-Stack secrets and certificates created in /srv/erp4us-platform/.erp4us/stack
-Next: erpctl up, then open https://erp4us.localhost
+Stack secrets and certificates created in /srv/platform/.nabs/stack
+Next: nabsctl up, then open https://nabs.localhost
 ```
 
-By default erp4us answers at `https://erp4us.localhost` on port 443 and listens on `127.0.0.1` only, so only a browser on the server itself can reach it. Choose the address before the first start:
+By default NABS answers at `https://nabs.localhost` on port 443 and listens on `127.0.0.1` only, so only a browser on the server itself can reach it. Choose the address before the first start:
 
-| Option          | Default            | Use                                                                                                                            |
-| --------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| `--host NAME`   | `erp4us.localhost` | The name users open. A lowercase DNS name with at least one dot. Your DNS must point it to the server.                         |
-| `--port PORT`   | `443`              | The HTTPS port on the server.                                                                                                  |
-| `--listen ADDR` | `127.0.0.1`        | The address the port binds to. Keep loopback for a single machine or behind your own proxy; `0.0.0.0` opens it to the network. |
-| `--root DIR`    | `.erp4us`          | The deployment directory. Its parent directory must exist. Pass the same `--root` to every later command.                      |
+| Option          | Default          | Use                                                                                                                            |
+| --------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `--host NAME`   | `nabs.localhost` | The name users open. A lowercase DNS name with at least one dot. Your DNS must point it to the server.                         |
+| `--port PORT`   | `443`            | The HTTPS port on the server.                                                                                                  |
+| `--listen ADDR` | `127.0.0.1`      | The address the port binds to. Keep loopback for a single machine or behind your own proxy; `0.0.0.0` opens it to the network. |
+| `--root DIR`    | `.nabs`          | The deployment directory. Its parent directory must exist. Pass the same `--root` to every later command.                      |
 
 Example for a server in the office network:
 
 ```sh
-erpctl init --host erp.example.com --listen 0.0.0.0
+nabsctl init --host erp.example.com --listen 0.0.0.0
 ```
 
-The settings are fixed once created. Running `erpctl init` again with the same settings changes nothing; with other settings it stops with `the stack was generated for …`. To start over on an installation without data, run `erpctl down --volumes`, delete `.erp4us/` and run `init` again.
+The settings are fixed once created. Running `nabsctl init` again with the same settings changes nothing; with other settings it stops with `the stack was generated for …`. To start over on an installation without data, run `nabsctl down --volumes`, delete `.nabs/` and run `init` again.
 
 ### What init generates
 
-Everything goes into `.erp4us/` (mode `0700`, ignored by Git). It is the only copy of these secrets: [back it up](../updates-and-backups/#backups) and never share it.
+Everything goes into `.nabs/` (mode `0700`, ignored by Git). It is the only copy of these secrets: [back it up](../updates-and-backups/#backups) and never share it.
 
-| File in `.erp4us/stack/`      | Content                                                                                 |
+| File in `.nabs/stack/`        | Content                                                                                 |
 | ----------------------------- | --------------------------------------------------------------------------------------- |
 | `compose.env`                 | Host, port, listen address and every database, NATS, Keycloak and object-store password |
 | `admin-password`              | One-time password of the first administrator, `admin`                                   |
-| `secrets/keycloak-realm.json` | The Keycloak realm `erp4us` with the Workspace client and the `admin` user              |
+| `secrets/keycloak-realm.json` | The Keycloak realm `nabs` with the Workspace client and the `admin` user                |
 | `secrets/`                    | Object-store keys, model gateway keys and the TLS private keys                          |
 | `tls/ca.pem`, `tls/site.pem`  | A local certificate authority and the site certificate it signed for your host name     |
 | `identity-policy.json`        | Initial administrator and path to the grants managed by Registry                        |
@@ -68,18 +68,18 @@ Everything goes into `.erp4us/` (mode `0700`, ignored by Git). It is the only co
 
 The private key of the local certificate authority is not kept. The site certificate is valid for 825 days.
 
-## 3. Start: `erpctl up`
+## 3. Start: `nabsctl up`
 
 ```sh
-erpctl up
+nabsctl up
 ```
 
 `up` pulls the images pinned in `images.lock`, starts the core and waits until every health check passes (up to 600 seconds; change with `--wait-timeout`). The first run takes several minutes.
 
 ```text
-erp4us is running at https://erp4us.localhost
-Sign in as admin; the first-login password is in /srv/erp4us-platform/.erp4us/stack/admin-password (Keycloak asks you to replace it).
-To avoid browser warnings, trust /srv/erp4us-platform/.erp4us/stack/tls/ca.pem.
+NABS is running at https://nabs.localhost
+Sign in as admin; the first-login password is in /srv/platform/.nabs/stack/admin-password (Keycloak asks you to replace it).
+To avoid browser warnings, trust /srv/platform/.nabs/stack/tls/ca.pem.
 ```
 
 ### Profiles
@@ -87,47 +87,47 @@ To avoid browser warnings, trust /srv/erp4us-platform/.erp4us/stack/tls/ca.pem.
 Add business areas with `--profile`. Repeat it or use `all`:
 
 ```sh
-erpctl up --profile sales --profile inventory
-erpctl up --profile all
+nabsctl up --profile sales --profile inventory
+nabsctl up --profile all
 ```
 
 Profiles: `sales`, `purchasing`, `inventory`, `manufacturing`, `diagnostics`, `all`. Pass the same options every time you run `up`. Purchasing for orders reads stock from Inventory: with `purchasing` and without `inventory`, that part answers with an error.
 
-To try it out, `erpctl demo-data` after `erpctl up --profile all` fills an empty installation with synthetic sample data: articles, partners, stock and open quotations.
+To try it out, `nabsctl demo-data` after `nabsctl up --profile all` fills an empty installation with synthetic sample data: articles, partners, stock and open quotations.
 
 ## 4. First sign-in
 
-1. Open the address `erpctl up` printed, for example `https://erp4us.localhost`.
-2. Your browser warns about the certificate because the local certificate authority is new to it. Import `.erp4us/stack/tls/ca.pem` as a trusted authority in the browser or operating system of each computer that uses erp4us. Alternatively put a TLS proxy with a trusted certificate in front.
+1. Open the address `nabsctl up` printed, for example `https://nabs.localhost`.
+2. Your browser warns about the certificate because the local certificate authority is new to it. Import `.nabs/stack/tls/ca.pem` as a trusted authority in the browser or operating system of each computer that uses NABS. Alternatively put a TLS proxy with a trusted certificate in front.
 3. Sign in as `admin` with the password from the server:
 
    ```sh
-   cat .erp4us/stack/admin-password
+   cat .nabs/stack/admin-password
    ```
 
 4. Keycloak asks for a new password: at least 12 characters, not the user name. The generated one no longer works afterwards.
 
-The sign-in administration console uses a separate address: `https://HOST:8444/admin/`. Use the host name from `init`. The console listens on `127.0.0.1` by default, even with `--listen 0.0.0.0`. For remote access, use the [private tunnel in the operations guide](https://github.com/erp4us-org/erp4us-platform/blob/main/docs/operations.md#self-hosted-install). The console account `admin` uses `KEYCLOAK_ADMIN_PASSWORD` from `.erp4us/stack/compose.env`.
+The sign-in administration console uses a separate address: `https://HOST:8444/admin/`. Use the host name from `init`. The console listens on `127.0.0.1` by default, even with `--listen 0.0.0.0`. For remote access, use the [private tunnel in the operations guide](https://github.com/notbs-org/platform/blob/main/docs/operations.md#self-hosted-install). The console account `admin` uses `KEYCLOAK_ADMIN_PASSWORD` from `.nabs/stack/compose.env`.
 
 ## Stop, start and inspect
 
 ```sh
-erpctl down                          # stop and remove the containers; data stays
-erpctl up                            # start again, with the same options as before
-erpctl compose -- ps                 # any docker compose subcommand
-erpctl compose -- logs keycloak
+nabsctl down                          # stop and remove the containers; data stays
+nabsctl up                            # start again, with the same options as before
+nabsctl compose -- ps                 # any docker compose subcommand
+nabsctl compose -- logs keycloak
 ```
 
-`erpctl down --volumes` deletes every database, document and key store. It cannot be undone.
+`nabsctl down --volumes` deletes every database, document and key store. It cannot be undone.
 
 The containers restart on their own after a reboot when Docker starts, unless you stopped them.
 
 ## Updates
 
-With the `diagnostics` profile and `erpctl agent` running, review a newer release in **Administration → System** and confirm the update. For manual steps see [Updates and backups](../updates-and-backups/).
+With the `diagnostics` profile and `nabsctl agent` running, review a newer release in **Administration → System** and confirm the update. For manual steps see [Updates and backups](../updates-and-backups/).
 
 ## More users
 
-Use **Administration → Users** to add people and **Roles** to set permissions. On the server, `erpctl user list` and `erpctl role list` show the current assignments and roles.
+Use **Administration → Users** to add people and **Roles** to set permissions. On the server, `nabsctl user list` and `nabsctl role list` show the current assignments and roles.
 
 Next: [Connect an AI model](../ai-model/).

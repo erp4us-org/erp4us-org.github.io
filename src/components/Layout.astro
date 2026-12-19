@@ -63,6 +63,7 @@ const schema = article
         about: {
           "@type": "SoftwareApplication",
           name: "Not Another Business System",
+          alternateName: "NABS",
           applicationCategory: "BusinessApplication",
           license: repo + "/blob/main/LICENSE",
           url: url.href,
@@ -120,7 +121,7 @@ const schema = article
       {
         const applyTheme = (root = document.documentElement) => {
           try {
-            const theme = localStorage.getItem("erp4us.site.theme");
+            const theme = localStorage.getItem("nabs.site.theme");
             if (theme === "light" || theme === "dark")
               root.dataset.theme = theme;
           } catch {
@@ -128,8 +129,8 @@ const schema = article
           }
         };
         applyTheme();
-        if (!window.erp4usTheme) {
-          window.erp4usTheme = true;
+        if (!window.nabsTheme) {
+          window.nabsTheme = true;
           // Page transitions swap the document; keep the chosen theme.
           document.addEventListener("astro:before-swap", (event) =>
             applyTheme(event.newDocument.documentElement),
@@ -350,7 +351,7 @@ const schema = article
             if (select.value === "system") delete root.dataset.theme;
             else root.dataset.theme = select.value;
             try {
-              localStorage.setItem("erp4us.site.theme", select.value);
+              localStorage.setItem("nabs.site.theme", select.value);
             } catch {
               /* The theme still applies. */
             }

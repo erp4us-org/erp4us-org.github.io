@@ -1,6 +1,6 @@
-# Not Another Business System
+# NABS website
 
-Static project website and [English and German guides](https://erp4us.org/docs/).
+Static project website and [English and German guides](https://notbs.org/docs/).
 
 German is served at `/` and English at `/en/`. Legacy `/de/` pages use static redirects. Keep those aliases out of the sitemap.
 

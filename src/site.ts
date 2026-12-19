@@ -25,7 +25,7 @@ export const path = (l: Locale, p: Page) =>
 export const repo = "https://github.com/notbs-org/core";
 export const organization = "https://github.com/notbs-org";
 export const sponsors = "https://github.com/sponsors/notbs-org";
-export const liveDemo = "https://demo.erp4us.cloud/";
+export const liveDemo = "https://demo.notbs.org/";
 const forum = repo + "/discussions";
 const guide = repo + "/blob/main/CONTRIBUTING.md";
 export const actions = {

@@ -100,9 +100,6 @@ nav a[aria-current] {
 .word img {
   margin-inline-end: 0.38rem;
 }
-.word b {
-  color: var(--accent);
-}
 h1,
 h2 {
   overflow-wrap: anywhere;

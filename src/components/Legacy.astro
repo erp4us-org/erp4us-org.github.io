@@ -1,5 +1,6 @@
 ---
-const target = Astro.url.pathname.slice(3) || "/";
+const { to } = Astro.props as { to?: string };
+const target = to ?? (Astro.url.pathname.slice(3) || "/");
 const url = new URL(target, Astro.site);
 ---
 

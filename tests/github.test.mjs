@@ -166,7 +166,7 @@ test("opportunities reject assigned, locked and blocked issues and validate link
 });
 
 test("empty activity is valid; a failed refresh cannot replace the last good snapshot", async () => {
-  const dir = await mkdtemp(join(tmpdir(), "erp4us-test-"));
+  const dir = await mkdtemp(join(tmpdir(), "nabs-test-"));
   try {
     const file = pathToFileURL(join(dir, "github.json"));
     const empty = await collect(

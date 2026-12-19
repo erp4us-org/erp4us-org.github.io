@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { path, type Locale } from "./site";
+import { renamedGuides } from "./renamed";
 
 // Platform tags, oldest first. Each tag identifies one immutable images.lock.
 export const releases = ["2026.12.16.35", "2026.12.16.36"];
@@ -76,4 +77,14 @@ export async function handbookPaths(locale: Locale) {
       },
     }));
   });
+}
+
+/** Redirect stubs for renamed guides in every edition, pointing at `target`. */
+export function renamedGuidePaths(target: Locale) {
+  return ["", ...releases].flatMap((version) =>
+    Object.entries(renamedGuides).map(([old, slug]) => ({
+      params: { version: version || undefined, old },
+      props: { to: guidePath(target, version, slug) },
+    })),
+  );
 }

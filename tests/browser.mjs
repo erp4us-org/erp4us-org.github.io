@@ -93,7 +93,7 @@ try {
         await page.screenshot({
           path: join(
             screenshots,
-            `erp4us-${route.replaceAll("/", "") || "home"}-${width}.png`,
+            `nabs-${route.replaceAll("/", "") || "home"}-${width}.png`,
           ),
           fullPage: true,
         });
