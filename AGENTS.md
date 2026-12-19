@@ -1,6 +1,6 @@
-Use lowercase erp4us. Publish only capability claims supported by the application default branch. Edit stable translation keys rather than embedding copy in components. Keep PR checks credential-free and deployment main-only. Run the README validation sequence; record results and outstanding work in the PR. No production DNS changes or new external services without approval.
+Write the product name as NABS (long form: Not Another Business System). Publish only capability claims supported by the application default branch. Edit stable translation keys rather than embedding copy in components. Keep PR checks credential-free and deployment main-only. Run the README validation sequence; record results and outstanding work in the PR. No production DNS changes or new external services without approval.
 
-Read the [README](README.md) and [contribution guide](https://github.com/erp4us-org/.github/blob/main/CONTRIBUTING.md). Use the local site checks. Include one English `Changelog:` sentence in the PR body. Check both versions of a guide against the owning service or command; put plans on the roadmap.
+Read the [README](README.md) and [contribution guide](https://github.com/notbs-org/.github/blob/main/CONTRIBUTING.md). Use the local site checks. Include one English `Changelog:` sentence in the PR body. Check both versions of a guide against the owning service or command; put plans on the roadmap.
 
 ## Product philosophy
 
@@ -11,10 +11,10 @@ Read the [README](README.md) and [contribution guide](https://github.com/erp4us-
 
 ## Dependency changes
 
-Follow the [monthly maintenance policy](https://github.com/erp4us-org/.github/blob/main/docs/dependency-maintenance.md). Keep alerts and grouped security updates enabled, scheduled version PRs and auto-merge disabled. Preserve lockfiles and pins; review advisories, licenses, migration and rollback, and require passing gates before manual merge. Expedite critical fixes.
+Follow the [monthly maintenance policy](https://github.com/notbs-org/.github/blob/main/docs/dependency-maintenance.md). Keep alerts and grouped security updates enabled, scheduled version PRs and auto-merge disabled. Preserve lockfiles and pins; review advisories, licenses, migration and rollback, and require passing gates before manual merge. Expedite critical fixes.
 
 ## Product principles
 
-[Manifest](https://github.com/erp4us-org/.github/blob/main/MANIFESTO.md) · [Vision](https://github.com/erp4us-org/.github/blob/main/VISION.md) · [English manifesto](https://github.com/erp4us-org/.github/blob/main/MANIFESTO.en.md) · [English vision](https://github.com/erp4us-org/.github/blob/main/VISION.en.md)
+[Manifest](https://github.com/notbs-org/.github/blob/main/MANIFESTO.md) · [Vision](https://github.com/notbs-org/.github/blob/main/VISION.md) · [English manifesto](https://github.com/notbs-org/.github/blob/main/MANIFESTO.en.md) · [English vision](https://github.com/notbs-org/.github/blob/main/VISION.en.md)
 
 Write the German story first and keep English equally useful. Start with a shop-floor question. Distinguish the longer-term vision from features someone can try today.

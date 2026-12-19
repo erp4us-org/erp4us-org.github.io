@@ -1,9 +1,9 @@
 ---
-title: erp4us benutzen
+title: NABS benutzen
 description: Was der Workspace heute kann, wie du mit dem Assistenten arbeitest und wo du die Administration findest.
 locale: de
-slug: using-erp4us
-translationKey: using-erp4us
+slug: using-nabs
+translationKey: using-nabs
 order: 7
 audience: user
 ---

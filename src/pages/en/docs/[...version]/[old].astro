@@ -1,0 +1,7 @@
+---
+import Legacy from "../../../../components/Legacy.astro";
+import { renamedGuidePaths } from "../../../../docs";
+export const getStaticPaths = () => renamedGuidePaths("en");
+---
+
+<Legacy to={Astro.props.to} />
