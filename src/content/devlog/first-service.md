@@ -2,7 +2,7 @@
 title: Building our first working microservice
 description: What the local Master Data slice can demonstrate with synthetic records.
 date: 2026-11-25
-author: NABS
+author: Not Another Business System
 locale: en
 slug: building-our-first-working-microservice
 translationKey: first-service

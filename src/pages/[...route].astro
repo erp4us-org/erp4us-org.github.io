@@ -1,4 +1,5 @@
 ---
+import workshop from "../assets/workshop.webp";
 import Layout from "../components/Layout.astro";
 import ProjectData from "../components/ProjectData.astro";
 import ContributorWall from "../components/ContributorWall.astro";
@@ -139,7 +140,10 @@ const knowledge = {
     <section class:list={["hero", { home }]}>
       <div>
         {home && <p class="eyebrow">{t("story.eyebrow")}</p>}
-        <h1>{title}</h1>
+        <h1>
+          {title}
+          {home && <span class="punch">{t("origin.punch")}</span>}
+        </h1>
         <p class="lead">{home ? t("story.lead") : intro}</p>
         {home && (
           <>
@@ -166,6 +170,9 @@ const knowledge = {
               <a href={path(locale, "demos")}>{t("product.roles")} →</a>
             </div>
             <p class="section-note caution">{t("product.alpha")}</p>
+            <a class="story-link" href="#story">
+              {t("origin.label")} ↓
+            </a>
           </>
         )}
       </div>
@@ -206,6 +213,39 @@ const knowledge = {
             ))}
           </ol>
         </section>
+        <section
+          class="origin reveal"
+          aria-labelledby="origin-title"
+          id="story"
+        >
+          <div class="workshop">
+            <Picture
+              src={workshop}
+              widths={[480, 800, 1200]}
+              formats={["avif", "webp"]}
+              sizes="(max-width: 900px) 92vw, 560px"
+              alt={t("origin.alt")}
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <p class="eyebrow">{t("origin.label")}</p>
+            <h2 id="origin-title">{t("origin.title")}</h2>
+            <p>{t("origin.start")}</p>
+            <p>{t("origin.end")}</p>
+            <a
+              href={
+                organization +
+                "/.github/blob/main/MANIFESTO" +
+                (german ? "" : ".en") +
+                ".md"
+              }
+            >
+              {t("origin.manifest")} ↗
+            </a>
+            <a href={path(locale, "contribute")}>{t("join")} →</a>
+          </div>
+        </section>
         <section class="panel work-examples" aria-labelledby="work-title">
           <p class="eyebrow">{t("work.label")}</p>
           <h2 id="work-title">{t("work.title")}</h2>
@@ -225,6 +265,11 @@ const knowledge = {
               <p>{t("work.shop.label")}</p>
               <h3>{t("work.shop.question")}</h3>
               <p>{t("work.shop.text")}</p>
+            </article>
+            <article>
+              <p>{t("work.series.label")}</p>
+              <h3>{t("work.series.question")}</h3>
+              <p>{t("work.series.text")}</p>
             </article>
             <a href={boardShot.src} class="board-shot">
               <Picture

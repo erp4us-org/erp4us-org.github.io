@@ -24,7 +24,7 @@ Schlägt das Update fehl, versucht der Agent zum vorigen Release zurückzukehren
 
 ### Von Hand
 
-Jedes Image ist per Digest festgelegt: die NABS-Images in `images.lock`, die Images von Drittanbietern in `compose.yaml`. Eine neue Version ist ein neuerer Platform-Checkout, und `nabsctl update` bringt die Installation auf diesen Stand. Die Daten-Volumes bleiben.
+Jedes Image ist per Digest festgelegt: die Images von Not Another Business System in `images.lock`, die Images von Drittanbietern in `compose.yaml`. Eine neue Version ist ein neuerer Platform-Checkout, und `nabsctl update` bringt die Installation auf diesen Stand. Die Daten-Volumes bleiben.
 
 1. [Lege eine Sicherung an](#sicherungen).
 2. Hol die neue Version und das passende `nabsctl`:
@@ -80,7 +80,7 @@ Beachte diese Punkte, bevor du dich auf eine Installation verlässt:
 nabsctl backup create
 ```
 
-`backup create` stoppt den Stack für die Dauer der Kopie, schreibt `.nabs/backups/ZEITSTEMPEL/` (Modus `0700`) und startet den Stack wieder. Solange es läuft, ist NABS nicht erreichbar. Die Sicherung enthält:
+`backup create` stoppt den Stack für die Dauer der Kopie, schreibt `.nabs/backups/ZEITSTEMPEL/` (Modus `0700`) und startet den Stack wieder. Solange es läuft, ist Not Another Business System nicht erreichbar. Die Sicherung enthält:
 
 - `stack.tar`: die Einstellungen, Passwörter, Schlüssel und Zertifikate aus `.nabs/stack`;
 - ein Archiv je Daten-Volume (unten);

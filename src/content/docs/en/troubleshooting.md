@@ -54,6 +54,6 @@ Replace `keycloak` with the service that is not healthy. On a slow server, give 
 
 ## Still stuck?
 
-Ask in the [NABS discussions](https://github.com/notbs-org/core/discussions) or open an issue in [platform](https://github.com/notbs-org/platform/issues). Never post the contents of `.nabs/`.
+Ask in the [Not Another Business System discussions](https://github.com/notbs-org/core/discussions) or open an issue in [platform](https://github.com/notbs-org/platform/issues). Never post the contents of `.nabs/`.
 
-Next: [Using NABS](../using-nabs/).
+Next: [Using Not Another Business System](../using-nabs/).

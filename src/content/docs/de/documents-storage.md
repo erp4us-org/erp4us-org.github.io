@@ -1,6 +1,6 @@
 ---
 title: Dokumentenspeicher (S3)
-description: Wo NABS hochgeladene Dokumente und Artikelbilder ablegt und was du heute einstellen kannst.
+description: Wo Not Another Business System hochgeladene Dokumente und Artikelbilder ablegt und was du heute einstellen kannst.
 locale: de
 slug: documents-storage
 translationKey: documents-storage

@@ -2,7 +2,7 @@
 title: What should a modern ERP look like?
 description: Use a short-stock order to discuss what the interface must make explicit.
 date: 2026-11-25
-author: NABS
+author: Not Another Business System
 locale: en
 slug: what-should-a-modern-erp-look-like
 translationKey: modern-erp

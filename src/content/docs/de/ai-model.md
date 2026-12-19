@@ -1,6 +1,6 @@
 ---
 title: Ein KI-Modell anbinden
-description: NABS ohne KI-Anbieter betreiben oder ein lokales oder entferntes Modell über das eingebaute Modell-Gateway anbinden.
+description: Not Another Business System ohne KI-Anbieter betreiben oder ein lokales oder entferntes Modell über das eingebaute Modell-Gateway anbinden.
 locale: de
 slug: ai-model
 translationKey: ai-model
@@ -17,7 +17,7 @@ Datensuche und direkte Navigation funktionieren ohne Modell. Eine Testantwort is
 
 ## Ein Modell anbinden
 
-Das Gateway spricht mit einem kompatiblen Endpunkt für Chat-Anfragen: einem Anbieter im Internet oder einem Modellserver in deinem eigenen Netz. NABS nutzt zwei Modellrouten, eine für den Assistenten und eine für Schlussfolgerungen; du legst fest, welches deiner Modelle jede bedient.
+Das Gateway spricht mit einem kompatiblen Endpunkt für Chat-Anfragen: einem Anbieter im Internet oder einem Modellserver in deinem eigenen Netz. Not Another Business System nutzt zwei Modellrouten, eine für den Assistenten und eine für Schlussfolgerungen; du legst fest, welches deiner Modelle jede bedient.
 
 1. **Kopiere die Beispielkonfiguration** in das Deployment-Verzeichnis, das Git ignoriert:
 

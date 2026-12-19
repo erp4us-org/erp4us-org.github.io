@@ -35,7 +35,7 @@ Stack secrets and certificates created in /srv/platform/.nabs/stack
 Next: nabsctl up, then open https://nabs.localhost
 ```
 
-By default NABS answers at `https://nabs.localhost` on port 443 and listens on `127.0.0.1` only, so only a browser on the server itself can reach it. Choose the address before the first start:
+By default Not Another Business System answers at `https://nabs.localhost` on port 443 and listens on `127.0.0.1` only, so only a browser on the server itself can reach it. Choose the address before the first start:
 
 | Option          | Default          | Use                                                                                                                            |
 | --------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -98,7 +98,7 @@ To try it out, `nabsctl demo-data` after `nabsctl up --profile all` fills an emp
 ## 4. First sign-in
 
 1. Open the address `nabsctl up` printed, for example `https://nabs.localhost`.
-2. Your browser warns about the certificate because the local certificate authority is new to it. Import `.nabs/stack/tls/ca.pem` as a trusted authority in the browser or operating system of each computer that uses NABS. Alternatively put a TLS proxy with a trusted certificate in front.
+2. Your browser warns about the certificate because the local certificate authority is new to it. Import `.nabs/stack/tls/ca.pem` as a trusted authority in the browser or operating system of each computer that uses Not Another Business System. Alternatively put a TLS proxy with a trusted certificate in front.
 3. Sign in as `admin` with the password from the server:
 
    ```sh

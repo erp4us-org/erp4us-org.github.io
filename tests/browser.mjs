@@ -212,7 +212,7 @@ try {
     );
     assert.equal(
       await page.locator("#product-tour .tour-grid > li").count(),
-      9,
+      11,
     );
     assert.equal(await page.locator("video").count(), 0);
     if (width === 390) {
