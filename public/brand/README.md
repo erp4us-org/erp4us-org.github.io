@@ -1,7 +1,5 @@
-# erp4us identity
+# Not Another Business System
 
-The connected four uses muted teal against slate. `symbol.svg`, `favicon.svg` and `app-icon.svg` are standalone vectors. Use the horizontal wordmark variant appropriate for the background, `avatar.png` (512 × 512) for profiles and `social.png` (1200 × 630) for Open Graph. The equivalent SVG sources are `symbol.svg` and `social.svg`. Live profile avatar publication is separate from site deployment.
+Logo C and icons are vendored from [the organization brand package](https://github.com/notbs-org/.github/tree/fc80e116dd36294e27cc9f6e0947497024040fc2/brand). Keep files local. The header uses the two-line lockup and the footer uses the one-line wordmark. Re-export social cards at 1200 × 630 after changing the artwork. Keep the existing theme tokens.
 
-This directory vendors [the Workspace brand assets](https://github.com/erp4us-org/erp4us-ui/tree/main/public/brand). For a coordinated update, review an exact Workspace commit, copy its files over the corresponding names here without reformatting, and record its SHA in the website changes. Run the website checks. Do not fetch mutable `main` or web fonts at runtime.
-
-Asset source revision: `f57e1c0945fe9db98a3222cd68164e23bc1f6e9a`.
+The workshop scene in `src/assets/workshop.webp` is an AI-generated editorial illustration of a fictional scene. It does not depict actual project members.

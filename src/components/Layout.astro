@@ -42,7 +42,7 @@ const image = new URL(
 );
 const alternate = (l: Locale) =>
   (article ?? route) ? (article ?? route)!.alternatives[l] : path(l, page);
-const titleTag = `${title} | erp4us`;
+const titleTag = `${title} | Not Another Business System`;
 const schema = article
   ? {
       "@context": "https://schema.org",
@@ -58,11 +58,11 @@ const schema = article
   : {
       "@context": "https://schema.org",
       "@type": page === "home" ? "WebSite" : "WebPage",
-      name: page === "home" ? "erp4us" : title,
+      name: page === "home" ? "Not Another Business System" : title,
       ...(page === "home" && {
         about: {
           "@type": "SoftwareApplication",
-          name: "erp4us",
+          name: "Not Another Business System",
           applicationCategory: "BusinessApplication",
           license: repo + "/blob/main/LICENSE",
           url: url.href,
@@ -75,7 +75,7 @@ const schema = article
       inLanguage: locale,
       publisher: {
         "@type": "Organization",
-        name: "erp4us",
+        name: "Not Another Business System",
         sameAs: organization,
       },
     };
@@ -112,7 +112,9 @@ const schema = article
       title={t("nav.devlog")}
       href={`${path(locale, "devlog")}rss.xml`}
     />
-    <link rel="icon" href="/brand/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/brand/tokens.css" />
     <script is:inline>
       {
@@ -137,7 +139,7 @@ const schema = article
     </script>
     <ClientRouter />
     <meta property="og:type" content={article ? "article" : "website"} />
-    <meta property="og:site_name" content="erp4us" />
+    <meta property="og:site_name" content="Not Another Business System" />
     <meta property="og:title" content={titleTag} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
@@ -169,14 +171,31 @@ const schema = article
       {t("skip")}
     </a>
     <header transition:name="site-header">
-      <a class="word" href={path(locale, "home")} aria-label="erp4us">
-        <img src="/brand/symbol.svg" alt="" width="36" height="36" /> erp
-        <b>4</b>us
+      <a
+        class="word"
+        href={path(locale, "home")}
+        aria-label="Not Another Business System"
+      >
+        <img
+          src="/brand/lockup-light.svg"
+          class="on-light"
+          width="186"
+          height="38"
+          alt=""
+        />
+        <img
+          src="/brand/lockup-dark.svg"
+          class="on-dark"
+          width="186"
+          height="38"
+          alt=""
+        />
       </a>
       <nav aria-label={t("nav.site")}>
         <details class="nav-group">
           <summary>{t("nav.product")}</summary>
           <div>
+            <a href={path(locale, "home") + "#story"}>{t("origin.label")}</a>
             {(["vision", "architecture", "industries", "roadmap"] as const).map(
               (p) => (
                 <a
@@ -258,7 +277,25 @@ const schema = article
       <slot />
     </main>
     <footer>
-      <strong>{t("slogan")}</strong>
+      <div class="signature">
+        <img
+          src="/brand/horizontal-light.svg"
+          loading="lazy"
+          class="on-light"
+          width="340"
+          height="34"
+          alt="Not Another Business System"
+        />
+        <img
+          src="/brand/horizontal-dark.svg"
+          loading="lazy"
+          class="on-dark"
+          width="340"
+          height="34"
+          alt="Not Another Business System"
+        />
+        <strong>{t("slogan")}</strong>
+      </div>
       <nav>
         <a href={path(locale, "community")}>{t("nav.community")}</a>
         <a href={path(locale, "docs")}>{t("nav.docs")}</a>

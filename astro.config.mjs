@@ -11,7 +11,7 @@ export default defineConfig({
       i18n: { defaultLocale: "root", locales: { root: "de", en: "en" } },
     }),
     starlight({
-      title: "erp4us",
+      title: "NABS",
       favicon: "/brand/favicon.svg",
       defaultLocale: "root",
       locales: {

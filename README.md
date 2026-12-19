@@ -1,4 +1,4 @@
-# erp4us website
+# Not Another Business System
 
 Static project website and [English and German guides](https://erp4us.org/docs/).
 
@@ -24,7 +24,7 @@ GITHUB_SNAPSHOT=tests/fixtures/github.json npm run build && npm run links
 
 ## Content
 
-Edit both [guide collections](src/content/docs/) together. Keep `translationKey` and `slug` aligned. English (`src/i18n/en.json`) is the source catalog; every other catalog in `src/i18n/` must have the same keys. Register new locales in `src/site.ts`. The roadmap page summarizes [ROADMAP.md](https://github.com/erp4us-org/erp4us/blob/main/ROADMAP.md) in the application repository.
+Edit both [guide collections](src/content/docs/) together. Keep `translationKey` and `slug` aligned. English (`src/i18n/en.json`) is the source catalog; every other catalog in `src/i18n/` must have the same keys. Register new locales in `src/site.ts`. The roadmap page summarizes [ROADMAP.md](https://github.com/notbs-org/core/blob/main/ROADMAP.md) in the application repository.
 
 ## Publishing a handbook release
 

@@ -83,7 +83,7 @@ for page in pages.values():
     if not archived:
         public.add(page.canonical)
     if page.schema['@type'] == 'WebSite':
-        assert page.schema['name'] == 'erp4us'
+        assert page.schema['name'] == 'Not Another Business System'
         assert page.schema['about']['@type'] == 'SoftwareApplication'
 
 def locations(file):

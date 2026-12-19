@@ -12,7 +12,7 @@ import {
   validateSnapshot,
 } from "../scripts/github.mjs";
 
-const source = "https://github.com/erp4us-org/erp4us";
+const source = "https://github.com/notbs-org/core";
 const issue = {
   title: "Try the docs",
   body: "<!-- omit me --> Read [the setup](https://example.org) and report friction.",
@@ -23,7 +23,7 @@ const issue = {
   labels: [{ name: "good first issue" }, { name: "documentation" }],
 };
 const repo = {
-  name: "erp4us",
+  name: "core",
   private: false,
   archived: false,
   fork: false,
@@ -146,21 +146,21 @@ test("collects further discussion pages and aggregates correctly without PRs or 
 
 test("opportunities reject assigned, locked and blocked issues and validate links", () => {
   assert.equal(
-    opportunity(issue, "erp4us").summary,
+    opportunity(issue, "core").summary,
     "Read the setup and report friction.",
   );
-  assert.deepEqual(opportunity(issue, "erp4us").areas, ["docs"]);
-  assert.equal(opportunity({ ...issue, locked: true }, "erp4us"), null);
-  assert.equal(opportunity({ ...issue, assignees: [{}] }, "erp4us"), null);
+  assert.deepEqual(opportunity(issue, "core").areas, ["docs"]);
+  assert.equal(opportunity({ ...issue, locked: true }, "core"), null);
+  assert.equal(opportunity({ ...issue, assignees: [{}] }, "core"), null);
   assert.equal(
     opportunity(
       { ...issue, labels: [...issue.labels, { name: "status:blocked" }] },
-      "erp4us",
+      "core",
     ),
     null,
   );
   assert.throws(
-    () => opportunity({ ...issue, html_url: "javascript:void(0)" }, "erp4us"),
+    () => opportunity({ ...issue, html_url: "javascript:void(0)" }, "core"),
     /organization URL/,
   );
 });
